@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.4 - Trigonometry | Aviation Training</title>
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --text:#26384a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--text);background:#f4f7fb}
+header{background:var(--navy);padding:18px 6%}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#102b4e,#23649c);color:white;padding:45px 6%}
+.hero h1{margin:0 0 8px;font-size:30px}
+.container{max-width:1000px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:24px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
+h3{color:var(--blue)}
+.formula{background:var(--light);padding:12px 18px;border-radius:7px;font-weight:bold;margin:12px 0;overflow-wrap:anywhere}
+.example{border-left:4px solid var(--blue);background:#f7faff;padding:12px 18px;margin:15px 0}
+.question{border:1px solid #d8e2ed;padding:16px;border-radius:8px;margin:15px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+button{background:var(--blue);color:white;border:0;padding:12px 22px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:bold}
+button:hover{background:var(--navy)}
+#result{font-weight:bold;margin-top:15px}
+.note{background:#fff6df;padding:15px;border-radius:8px}
+footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:45px}
+@media(max-width:600px){.hero h1{font-size:25px}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+</header>
+
+<section class="hero">
+<h1>LESSON 1.4 – TRIGONOMETRY</h1>
+<p>MODULE 1 – MATHEMATICS | BASIC B1.1 / B2</p>
+<p>Bài 1.4 – Lượng giác trong đào tạo kỹ thuật bảo dưỡng tàu bay</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>1. Learning Objectives / Mục tiêu học tập</h2>
+<p>After completing this lesson, learners should be able to:</p>
+<ul>
+<li>Identify the sides of a right-angle triangle.</li>
+<li>Understand sine, cosine and tangent.</li>
+<li>Apply the SOH-CAH-TOA relationship.</li>
+<li>Calculate unknown sides and angles in simple right-angle triangles.</li>
+<li>Understand basic vector components.</li>
+</ul>
+<p><strong>Sau khi hoàn thành bài học, học viên có thể:</strong></p>
+<ul>
+<li>Nhận biết các cạnh của tam giác vuông.</li>
+<li>Hiểu các hàm sin, cos và tan.</li>
+<li>Áp dụng mối quan hệ SOH-CAH-TOA.</li>
+<li>Tính cạnh và góc chưa biết trong tam giác vuông đơn giản.</li>
+<li>Hiểu các thành phần cơ bản của vectơ.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>2. Right-angle Triangles / Tam giác vuông</h2>
+<p>A right-angle triangle contains one angle equal to 90 degrees.</p>
+<p>Tam giác vuông có một góc bằng 90 độ.</p>
+
+<ul>
+<li><strong>Hypotenuse:</strong> The longest side, opposite the right angle.<br>Cạnh huyền: Cạnh dài nhất, đối diện góc vuông.</li>
+<li><strong>Opposite:</strong> The side opposite the selected angle.<br>Cạnh đối: Cạnh đối diện với góc đang xét.</li>
+<li><strong>Adjacent:</strong> The side next to the selected angle, excluding the hypotenuse.<br>Cạnh kề: Cạnh nằm cạnh góc đang xét, không phải cạnh huyền.</li>
+</ul>
+
+<div class="example">
+<p><strong>Remember / Ghi nhớ:</strong></p>
+<p>The opposite and adjacent sides depend on which acute angle is selected.</p>
+<p>Cạnh đối và cạnh kề phụ thuộc vào góc nhọn đang được xét.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Sine, Cosine and Tangent / Sin, Cos và Tan</h2>
+
+<h3>Sine – Sin</h3>
+<div class="formula">sin θ = Opposite / Hypotenuse</div>
+<p>Sin của góc bằng cạnh đối chia cho cạnh huyền.</p>
+
+<h3>Cosine – Cos</h3>
+<div class="formula">cos θ = Adjacent / Hypotenuse</div>
+<p>Cos của góc bằng cạnh kề chia cho cạnh huyền.</p>
+
+<h3>Tangent – Tan</h3>
+<div class="formula">tan θ = Opposite / Adjacent</div>
+<p>Tan của góc bằng cạnh đối chia cho cạnh kề.</p>
+
+<div class="formula">
+SOH – CAH – TOA
+<br>
+S = Opposite / Hypotenuse
+<br>
+C = Adjacent / Hypotenuse
+<br>
+T = Opposite / Adjacent
+</div>
+</section>
+
+<section class="card">
+<h2>4. Basic Trigonometric Calculations / Tính toán lượng giác cơ bản</h2>
+
+<div class="example">
+<h3>Example 1 – Calculate the Opposite Side / Tính cạnh đối</h3>
+<p>A right-angle triangle has a hypotenuse of 10 cm and an angle of 30°.</p>
+<p>Một tam giác vuông có cạnh huyền 10 cm và góc 30°.</p>
+<p>sin 30° = Opposite / 10</p>
+<p>Opposite = 10 × sin 30°</p>
+<p>Opposite = 10 × 0.5 = <strong>5 cm</strong></p>
+</div>
+
+<div class="example">
+<h3>Example 2 – Calculate the Adjacent Side / Tính cạnh kề</h3>
+<p>A right-angle triangle has a hypotenuse of 10 cm and an angle of 60°.</p>
+<p>Một tam giác vuông có cạnh huyền 10 cm và góc 60°.</p>
+<p>cos 60° = Adjacent / 10</p>
+<p>Adjacent = 10 × 0.5 = <strong>5 cm</strong></p>
+</div>
+
+<div class="example">
+<h3>Example 3 – Calculate an Angle / Tính góc</h3>
+<p>Opposite side = 3 cm and adjacent side = 4 cm.</p>
+<p>Cạnh đối = 3 cm và cạnh kề = 4 cm.</p>
+<p>tan θ = 3 / 4 = 0.75</p>
+<p>θ = tan⁻¹(0.75) ≈ <strong>36.87°</strong></p>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Vector Components / Các thành phần của vectơ</h2>
+<p>A vector has both magnitude and direction. It can be resolved into perpendicular components.</p>
+<p>Vectơ có cả độ lớn và hướng. Nó có thể được phân tích thành các thành phần vuông góc.</p>
+
+<div class="formula">Fx = F × cos θ</div>
+<div class="formula">Fy = F × sin θ</div>
+
+<p>Where / Trong đó:</p>
+<ul>
+<li>F = Magnitude of the vector / Độ lớn của vectơ</li>
+<li>Fx = Horizontal component / Thành phần theo phương ngang</li>
+<li>Fy = Vertical component / Thành phần theo phương đứng</li>
+<li>θ = Angle measured from the horizontal axis / Góc đo từ trục ngang</li>
+</ul>
+
+<div class="example">
+<strong>Example / Ví dụ:</strong>
+<p>A force of 100 N acts at 30° above the horizontal.</p>
+<p>Một lực 100 N tác dụng theo hướng tạo góc 30° so với phương ngang.</p>
+<p>Fx = 100 × cos 30° ≈ <strong>86.6 N</strong></p>
+<p>Fy = 100 × sin 30° = <strong>50 N</strong></p>
+</div>
+<p>The angle reference and coordinate directions must always be clearly defined.</p>
+<p>Luôn xác định rõ góc tham chiếu và chiều của các trục tọa độ.</p>
+</section>
+
+<section class="card">
+<h2>6. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng tàu bay</h2>
+
+<div class="example">
+<h3>Example 1 – Inclined Component / Thành phần nghiêng</h3>
+<p>A simplified training model uses a 2 m member inclined at 30° to the horizontal.</p>
+<p>Mô hình học tập đơn giản sử dụng một thanh dài 2 m, nghiêng 30° so với phương ngang.</p>
+<p>Horizontal projection = 2 × cos 30° ≈ <strong>1.73 m</strong></p>
+<p>Vertical projection = 2 × sin 30° = <strong>1.00 m</strong></p>
+</div>
+
+<div class="example">
+<h3>Example 2 – Understanding Direction / Hiểu về phương và hướng</h3>
+<p>Trigonometry helps learners understand how a measured length or force is related to an angle and its components.</p>
+<p>Lượng giác giúp học viên hiểu mối quan hệ giữa chiều dài hoặc lực đo được với góc và các thành phần của nó.</p>
+</div>
+
+<p>These are educational examples only. Actual aircraft structural, rigging, loading or maintenance calculations must use approved data and applicable procedures.</p>
+<p>Các ví dụ chỉ phục vụ mục đích đào tạo. Mọi tính toán thực tế liên quan đến kết cấu, điều chỉnh, tải trọng hoặc bảo dưỡng tàu bay phải sử dụng dữ liệu và quy trình được phê chuẩn.</p>
+</section>
+
+<section class="card">
+<h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
+<p>Select one correct answer for each question.</p>
+<p>Chọn một đáp án đúng cho mỗi câu hỏi.</p>
+
+<form id="quiz">
+
+<div class="question">
+<p><strong>Question 1:</strong> Which ratio represents sine?</p>
+<p><em>Tỷ số nào biểu diễn hàm sin?</em></p>
+<label><input type="radio" name="q1" value="a"> A. Adjacent / Hypotenuse</label>
+<label><input type="radio" name="q1" value="b"> B. Opposite / Hypotenuse</label>
+<label><input type="radio" name="q1" value="c"> C. Opposite / Adjacent</label>
+<label><input type="radio" name="q1" value="d"> D. Hypotenuse / Opposite</label>
+</div>
+
+<div class="question">
+<p><strong>Question 2:</strong> What is sin 30°?</p>
+<p><em>Giá trị sin 30° bằng bao nhiêu?</em></p>
+<label><input type="radio" name="q2" value="a"> A. 0.25</label>
+<label><input type="radio" name="q2" value="b"> B. 0.5</label>
+<label><input type="radio" name="q2" value="c"> C. 0.707</label>
+<label><input type="radio" name="q2" value="d"> D. 1</label>
+</div>
+
+<div class="question">
+<p><strong>Question 3:</strong> A vector has a magnitude of 100 N and is at 30° above the horizontal. What is its vertical component?</p>
+<p><em>Vectơ có độ lớn 100 N, tạo góc 30° phía trên phương ngang. Thành phần đứng là bao nhiêu?</em></p>
+<label><input type="radio" name="q3" value="a"> A. 25 N</label>
+<label><input type="radio" name="q3" value="b"> B. 50 N</label>
+<label><input type="radio" name="q3" value="c"> C. 86.6 N</label>
+<label><input type="radio" name="q3" value="d"> D. 100 N</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Answers / Nộp bài</button>
+<p id="result" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="card note">
+<h2>Important Note / Lưu ý</h2>
+<p>This lesson is for educational purposes only. Numerical examples are illustrative and must not be treated as approved aircraft maintenance limits or procedures.</p>
+<p>Bài học chỉ phục vụ mục đích đào tạo. Các ví dụ số liệu chỉ mang tính minh họa, không được xem là giới hạn hoặc quy trình bảo dưỡng tàu bay được phê chuẩn.</p>
+</section>
+
+<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+
+</main>
+
+<footer>
+<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
+<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+</footer>
+
+<script>
+function checkQuiz() {
+  const answers = {q1:"b", q2:"b", q3:"b"};
+  let score = 0;
+  let unanswered = 0;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all questions. / Vui lòng trả lời tất cả câu hỏi.";
+    result.style.color = "#b45309";
+    return;
+  }
+
+  result.textContent =
+    "Your score: " + score + "/3 – " +
+    (score === 3 ? "Excellent! / Xuất sắc!" :
+    score === 2 ? "Good work! / Làm tốt!" :
+    "Please review the lesson. / Hãy ôn tập lại bài học.");
+
+  result.style.color = score >= 2 ? "green" : "#b91c1c";
+}
+</script>
+
+</body>
+</html>
