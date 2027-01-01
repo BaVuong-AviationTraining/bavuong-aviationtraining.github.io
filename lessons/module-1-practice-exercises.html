@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 - Practice Exercises | Aviation Training</title>
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --text:#26384a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--text);background:#f4f7fb}
+header{background:var(--navy);padding:18px 6%}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#102b4e,#23649c);color:white;padding:38px 6%}
+.hero h1{margin:0 0 8px;font-size:28px}
+.container{max-width:1000px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:24px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
+h3{color:var(--blue)}
+.question{border:1px solid #d8e2ed;padding:16px;border-radius:8px;margin:16px 0}
+.question label{display:block;margin:8px 0;cursor:pointer}
+.question input{margin-right:7px}
+.explanation{display:none;background:#f0f8f2;border-left:4px solid #29945b;padding:12px;margin-top:12px;border-radius:5px}
+button{background:var(--blue);color:white;border:0;padding:12px 22px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:bold}
+button:hover{background:var(--navy)}
+#result{font-weight:bold;margin-top:18px;font-size:18px}
+.note{background:#fff6df;padding:15px;border-radius:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#64748b}
+footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:45px}
+@media(max-width:600px){.hero h1{font-size:23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+</header>
+
+<section class="hero">
+<h1>MODULE 1 – PRACTICE EXERCISES</h1>
+<p>MATHEMATICS | BASIC B1.1 / B2</p>
+<p>BÀI TẬP THỰC HÀNH – TOÁN HỌC CƠ BẢN</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>1. Instructions / Hướng dẫn</h2>
+<ul>
+<li>Total questions: 15 multiple-choice questions.</li>
+<li>Each question carries 1 mark.</li>
+<li>Suggested practice time: 25 minutes.</li>
+<li>Select one answer for each question.</li>
+<li>Submit your answers to see your score and explanations.</li>
+</ul>
+<ul>
+<li>Tổng số: 15 câu hỏi trắc nghiệm.</li>
+<li>Mỗi câu được tính 1 điểm.</li>
+<li>Thời gian luyện tập đề xuất: 25 phút.</li>
+<li>Chọn một đáp án cho mỗi câu hỏi.</li>
+<li>Nộp bài để xem điểm và phần giải thích.</li>
+</ul>
+<p><strong>Total marks / Tổng điểm: 15</strong></p>
+</section>
+
+<form id="quiz">
+
+<section class="card">
+<h2>2. Arithmetic / Số học</h2>
+
+<div class="question" data-answer="b">
+<p><strong>Q1.</strong> What is 15% of 200?</p>
+<p><em>15% của 200 bằng bao nhiêu?</em></p>
+<label><input type="radio" name="q1" value="a"> A. 15</label>
+<label><input type="radio" name="q1" value="b"> B. 30</label>
+<label><input type="radio" name="q1" value="c"> C. 35</label>
+<label><input type="radio" name="q1" value="d"> D. 45</label>
+<div class="explanation">
+<strong>Correct answer: B – 30</strong>
+<p>15% × 200 = 0.15 × 200 = 30.</p>
+<p>Giải thích: 15% × 200 = 30.</p>
+</div>
+</div>
+
+<div class="question" data-answer="c">
+<p><strong>Q2.</strong> Convert 2.5 metres into millimetres.</p>
+<p><em>Đổi 2.5 mét sang milimét.</em></p>
+<label><input type="radio" name="q2" value="a"> A. 25 mm</label>
+<label><input type="radio" name="q2" value="b"> B. 250 mm</label>
+<label><input type="radio" name="q2" value="c"> C. 2,500 mm</label>
+<label><input type="radio" name="q2" value="d"> D. 25,000 mm</label>
+<div class="explanation">
+<strong>Correct answer: C – 2,500 mm</strong>
+<p>1 m = 1,000 mm. Therefore, 2.5 × 1,000 = 2,500 mm.</p>
+<p>Giải thích: 1 m = 1,000 mm, do đó 2.5 m = 2,500 mm.</p>
+</div>
+</div>
+
+<div class="question" data-answer="a">
+<p><strong>Q3.</strong> A voltage changes from 28 V to 27.4 V. What is the difference?</p>
+<p><em>Điện áp thay đổi từ 28 V xuống 27.4 V. Độ chênh lệch là bao nhiêu?</em></p>
+<label><input type="radio" name="q3" value="a"> A. 0.6 V</label>
+<label><input type="radio" name="q3" value="b"> B. 1.4 V</label>
+<label><input type="radio" name="q3" value="c"> C. 2.6 V</label>
+<label><input type="radio" name="q3" value="d"> D. 5.4 V</label>
+<div class="explanation">
+<strong>Correct answer: A – 0.6 V</strong>
+<p>Difference = 28 − 27.4 = 0.6 V.</p>
+<p>Giải thích: Độ chênh lệch = 28 − 27.4 = 0.6 V.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Algebra / Đại số</h2>
+
+<div class="question" data-answer="b">
+<p><strong>Q4.</strong> Using Ohm's Law, calculate current when V = 24 V and R = 6 Ω.</p>
+<p><em>Dùng định luật Ohm, tính dòng điện khi V = 24 V và R = 6 Ω.</em></p>
+<label><input type="radio" name="q4" value="a"> A. 2 A</label>
+<label><input type="radio" name="q4" value="b"> B. 4 A</label>
+<label><input type="radio" name="q4" value="c"> C. 6 A</label>
+<label><input type="radio" name="q4" value="d"> D. 8 A</label>
+<div class="explanation">
+<strong>Correct answer: B – 4 A</strong>
+<p>I = V / R = 24 / 6 = 4 A.</p>
+<p>Giải thích: I = V / R = 24 / 6 = 4 A.</p>
+</div>
+</div>
+
+<div class="question" data-answer="c">
+<p><strong>Q5.</strong> Calculate electrical power when V = 12 V and I = 2 A.</p>
+<p><em>Tính công suất điện khi V = 12 V và I = 2 A.</em></p>
+<label><input type="radio" name="q5" value="a"> A. 6 W</label>
+<label><input type="radio" name="q5" value="b"> B. 12 W</label>
+<label><input type="radio" name="q5" value="c"> C. 24 W</label>
+<label><input type="radio" name="q5" value="d"> D. 36 W</label>
+<div class="explanation">
+<strong>Correct answer: C – 24 W</strong>
+<p>P = V × I = 12 × 2 = 24 W.</p>
+<p>Giải thích: Công suất P = 12 × 2 = 24 W.</p>
+</div>
+</div>
+
+<div class="question" data-answer="d">
+<p><strong>Q6.</strong> Solve the equation: x + 7 = 19.</p>
+<p><em>Giải phương trình: x + 7 = 19.</em></p>
+<label><input type="radio" name="q6" value="a"> A. 10</label>
+<label><input type="radio" name="q6" value="b"> B. 11</label>
+<label><input type="radio" name="q6" value="c"> C. 13</label>
+<label><input type="radio" name="q6" value="d"> D. 12</label>
+<div class="explanation">
+<strong>Correct answer: D – 12</strong>
+<p>x = 19 − 7 = 12.</p>
+<p>Giải thích: Chuyển 7 sang vế phải, x = 19 − 7 = 12.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Geometry and Mensuration / Hình học và đo lường</h2>
+
+<div class="question" data-answer="a">
+<p><strong>Q7.</strong> A rectangle has a length of 5 cm and width of 3 cm. Calculate its area.</p>
+<p><em>Hình chữ nhật có chiều dài 5 cm và chiều rộng 3 cm. Tính diện tích.</em></p>
+<label><input type="radio" name="q7" value="a"> A. 15 cm²</label>
+<label><input type="radio" name="q7" value="b"> B. 16 cm²</label>
+<label><input type="radio" name="q7" value="c"> C. 8 cm²</label>
+<label><input type="radio" name="q7" value="d"> D. 30 cm²</label>
+<div class="explanation">
+<strong>Correct answer: A – 15 cm²</strong>
+<p>Area = Length × Width = 5 × 3 = 15 cm².</p>
+<p>Giải thích: Diện tích = 5 × 3 = 15 cm².</p>
+</div>
+</div>
+
+<div class="question" data-answer="c">
+<p><strong>Q8.</strong> A circle has a diameter of 10 cm. Calculate its circumference using π ≈ 3.14.</p>
+<p><em>Hình tròn có đường kính 10 cm. Tính chu vi với π ≈ 3.14.</em></p>
+<label><input type="radio" name="q8" value="a"> A. 15.7 cm</label>
+<label><input type="radio" name="q8" value="b"> B. 20 cm</label>
+<label><input type="radio" name="q8" value="c"> C. 31.4 cm</label>
+<label><input type="radio" name="q8" value="d"> D. 78.5 cm</label>
+<div class="explanation">
+<strong>Correct answer: C – 31.4 cm</strong>
+<p>Circumference = π × d = 3.14 × 10 = 31.4 cm.</p>
+<p>Giải thích: Chu vi = π × đường kính = 31.4 cm.</p>
+</div>
+</div>
+
+<div class="question" data-answer="b">
+<p><strong>Q9.</strong> A rectangular container measures 0.4 m × 0.3 m × 0.2 m. What is its volume in litres?</p>
+<p><em>Một thùng hình hộp chữ nhật có kích thước 0.4 m × 0.3 m × 0.2 m. Thể tích bằng bao nhiêu lít?</em></p>
+<label><input type="radio" name="q9" value="a"> A. 2.4 L</label>
+<label><input type="radio" name="q9" value="b"> B. 24 L</label>
+<label><input type="radio" name="q9" value="c"> C. 240 L</label>
+<label><input type="radio" name="q9" value="d"> D. 2,400 L</label>
+<div class="explanation">
+<strong>Correct answer: B – 24 L</strong>
+<p>Volume = 0.4 × 0.3 × 0.2 = 0.024 m³.</p>
+<p>0.024 m³ × 1,000 = 24 L.</p>
+<p>Giải thích: Thể tích = 0.024 m³ = 24 lít.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Trigonometry / Lượng giác</h2>
+
+<div class="question" data-answer="b">
+<p><strong>Q10.</strong> Which formula represents sine?</p>
+<p><em>Công thức nào biểu diễn hàm sin?</em></p>
+<label><input type="radio" name="q10" value="a"> A. Adjacent / Hypotenuse</label>
+<label><input type="radio" name="q10" value="b"> B. Opposite / Hypotenuse</label>
+<label><input type="radio" name="q10" value="c"> C. Opposite / Adjacent</label>
+<label><input type="radio" name="q10" value="d"> D. Hypotenuse / Adjacent</label>
+<div class="explanation">
+<strong>Correct answer: B – Opposite / Hypotenuse</strong>
+<p>sin θ = Opposite / Hypotenuse.</p>
+<p>Giải thích: Sin của góc bằng cạnh đối chia cho cạnh huyền.</p>
+</div>
+</div>
+
+<div class="question" data-answer="d">
+<p><strong>Q11.</strong> A right-angle triangle has sides 6 cm and 8 cm as its perpendicular sides. Calculate the hypotenuse.</p>
+<p><em>Tam giác vuông có hai cạnh góc vuông dài 6 cm và 8 cm. Tính cạnh huyền.</em></p>
+<label><input type="radio" name="q11" value="a"> A. 8 cm</label>
+<label><input type="radio" name="q11" value="b"> B. 9 cm</label>
+<label><input type="radio" name="q11" value="c"> C. 12 cm</label>
+<label><input type="radio" name="q11" value="d"> D. 10 cm</label>
+<div class="explanation">
+<strong>Correct answer: D – 10 cm</strong>
+<p>c = √(6² + 8²) = √100 = 10 cm.</p>
+<p>Giải thích: Theo định lý Pythagoras, cạnh huyền bằng 10 cm.</p>
+</div>
+</div>
+
+<div class="question" data-answer="a">
+<p><strong>Q12.</strong> A 80 N vector acts at 30° above the horizontal. What is its vertical component?</p>
+<p><em>Một vectơ lực 80 N tạo góc 30° phía trên phương ngang. Thành phần đứng bằng bao nhiêu?</em></p>
+<label><input type="radio" name="q12" value="a"> A. 40 N</label>
+<label><input type="radio" name="q12" value="b"> B. 50 N</label>
+<label><input type="radio" name="q12" value="c"> C. 69.3 N</label>
+<label><input type="radio" name="q12" value="d"> D. 80 N</label>
+<div class="explanation">
+<strong>Correct answer: A – 40 N</strong>
+<p>Fy = F × sin 30° = 80 × 0.5 = 40 N.</p>
+<p>Giải thích: Thành phần đứng = 80 × sin 30° = 40 N.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Graphs and Basic Statistics / Đồ thị và thống kê</h2>
+
+<div class="question" data-answer="c">
+<p><strong>Q13.</strong> Calculate the mean of 4, 6 and 8.</p>
+<p><em>Tính giá trị trung bình của 4, 6 và 8.</em></p>
+<label><input type="radio" name="q13" value="a"> A. 4</label>
+<label><input type="radio" name="q13" value="b"> B. 5</label>
+<label><input type="radio" name="q13" value="c"> C. 6</label>
+<label><input type="radio" name="q13" value="d"> D. 8</label>
+<div class="explanation">
+<strong>Correct answer: C – 6</strong>
+<p>Mean = (4 + 6 + 8) / 3 = 18 / 3 = 6.</p>
+<p>Giải thích: Giá trị trung bình = 18 / 3 = 6.</p>
+</div>
+</div>
+
+<div class="question" data-answer="b">
+<p><strong>Q14.</strong> Find the median of 2, 4, 7, 9 and 11.</p>
+<p><em>Tìm trung vị của 2, 4, 7, 9 và 11.</em></p>
+<label><input type="radio" name="q14" value="a"> A. 4</label>
+<label><input type="radio" name="q14" value="b"> B. 7</label>
+<label><input type="radio" name="q14" value="c"> C. 9</label>
+<label><input type="radio" name="q14" value="d"> D. 11</label>
+<div class="explanation">
+<strong>Correct answer: B – 7</strong>
+<p>The data is already arranged in ascending order. The middle value is 7.</p>
+<p>Giải thích: Dữ liệu đã được sắp xếp tăng dần. Giá trị ở giữa là 7.</p>
+</div>
+</div>
+
+<div class="question" data-answer="d">
+<p><strong>Q15.</strong> What is the range of 5, 8, 10 and 12?</p>
+<p><em>Khoảng biến thiên của 5, 8, 10 và 12 là bao nhiêu?</em></p>
+<label><input type="radio" name="q15" value="a"> A. 5</label>
+<label><input type="radio" name="q15" value="b"> B. 6</label>
+<label><input type="radio" name="q15" value="c"> C. 8</label>
+<label><input type="radio" name="q15" value="d"> D. 7</label>
+<div class="explanation">
+<strong>Correct answer: D – 7</strong>
+<p>Range = Maximum − Minimum = 12 − 5 = 7.</p>
+<p>Giải thích: Khoảng biến thiên = 12 − 5 = 7.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Results / Kết quả</h2>
+<p>Submit your answers to calculate your score and review the explanations.</p>
+<p>Nộp câu trả lời để tính điểm và xem phần giải thích.</p>
+
+<div class="actions">
+<button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
+<button type="button" class="secondary" onclick="resetQuiz()">Try Again / Làm lại</button>
+</div>
+
+<p id="result" aria-live="polite"></p>
+<div id="review"></div>
+</section>
+
+</form>
+
+<section class="card note">
+<h2>Important Disclaimer / Tuyên bố quan trọng</h2>
+<p>These exercises are for educational practice only. They are not official VAR/EASA examination questions and do not represent approved aircraft maintenance data or procedures.</p>
+<p>Các bài tập chỉ phục vụ mục đích luyện tập. Đây không phải câu hỏi thi chính thức của VAR/EASA và không thay thế dữ liệu hoặc quy trình bảo dưỡng tàu bay được phê chuẩn.</p>
+</section>
+
+<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+
+</main>
+
+<footer>
+<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
+<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+</footer>
+
+<script>
+function checkAnswers() {
+  const questions = document.querySelectorAll(".question");
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((question) => {
+    const name = question.querySelector("input").name;
+    const selected = document.querySelector(
+      'input[name="' + name + '"]:checked'
+    );
+    const correct = question.dataset.answer;
+
+    if (!selected) {
+      unanswered++;
+      question.style.borderColor = "#d97706";
+    } else {
+      question.style.borderColor =
+        selected.value === correct ? "#29945b" : "#dc2626";
+
+      if (selected.value === correct) {
+        score++;
+      }
+    }
+
+    question.querySelector(".explanation").style.display = "block";
+  });
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all 15 questions. / Vui lòng trả lời đủ 15 câu hỏi. Unanswered: " + unanswered;
+    result.style.color = "#b45309";
+    return;
+  }
+
+  result.textContent =
+    "Your score: " + score + "/15 (" +
+    Math.round(score / 15 * 100) + "%). " +
+    (score >= 13 ? "Excellent! / Xuất sắc!" :
+     score >= 10 ? "Good work! / Làm tốt!" :
+     "Please review the lessons and try again. / Hãy ôn tập và thử lại.");
+
+  result.style.color = score >= 10 ? "green" : "#b91c1c";
+
+  document.getElementById("review").textContent =
+    "Review the explanations under each question. / Hãy xem phần giải thích bên dưới từng câu hỏi.";
+
+  result.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function resetQuiz() {
+  document.getElementById("quiz").reset();
+
+  document.querySelectorAll(".question").forEach((question) => {
+    question.style.borderColor = "#d8e2ed";
+    question.querySelector(".explanation").style.display = "none";
+  });
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("review").textContent = "";
+}
+</script>
+
+</body>
+</html>
