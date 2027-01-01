@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.5 - Graphs and Basic Statistics | Aviation Training</title>
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --text:#26384a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--text);background:#f4f7fb}
+header{background:var(--navy);padding:18px 6%}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#102b4e,#23649c);color:white;padding:45px 6%}
+.hero h1{margin:0 0 8px;font-size:29px}
+.container{max-width:1000px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:24px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
+h3{color:var(--blue)}
+.formula{background:var(--light);padding:12px 18px;border-radius:7px;font-weight:bold;margin:12px 0}
+.example{border-left:4px solid var(--blue);background:#f7faff;padding:12px 18px;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d8e2ed;padding:10px;text-align:center}
+th{background:var(--light);color:var(--navy)}
+.question{border:1px solid #d8e2ed;padding:16px;border-radius:8px;margin:15px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+button{background:var(--blue);color:white;border:0;padding:12px 22px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:bold}
+button:hover{background:var(--navy)}
+#result{font-weight:bold;margin-top:15px}
+.note{background:#fff6df;padding:15px;border-radius:8px}
+.chart{display:flex;align-items:flex-end;justify-content:space-around;height:190px;border-left:2px solid #52677c;border-bottom:2px solid #52677c;padding:10px 10px 0;margin:20px 5px 35px}
+.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1}
+.bar{background:#2878c8;width:55%;max-width:65px;border-radius:5px 5px 0 0;position:relative}
+.bar span{position:absolute;top:-25px;width:100%;text-align:center;font-size:13px;font-weight:bold}
+.bar-label{font-size:12px;margin-top:5px;text-align:center}
+@media(max-width:600px){.hero h1{font-size:24px}.card{padding:18px}th,td{padding:6px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+</header>
+
+<section class="hero">
+<h1>LESSON 1.5 – GRAPHS AND BASIC STATISTICS</h1>
+<p>MODULE 1 – MATHEMATICS | BASIC B1.1 / B2</p>
+<p>Bài 1.5 – Đồ thị và Thống kê cơ bản</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>1. Learning Objectives / Mục tiêu học tập</h2>
+<p>After completing this lesson, learners should be able to:</p>
+<ul>
+<li>Understand basic types of graphs.</li>
+<li>Read values from axes, scales and labels.</li>
+<li>Calculate mean, median, mode and range.</li>
+<li>Interpret simple numerical trends.</li>
+<li>Understand the use of statistics in aircraft maintenance training.</li>
+</ul>
+<p><strong>Sau khi hoàn thành bài học, học viên có thể:</strong></p>
+<ul>
+<li>Hiểu các dạng biểu đồ cơ bản.</li>
+<li>Đọc giá trị từ trục, tỷ lệ và nhãn biểu đồ.</li>
+<li>Tính giá trị trung bình, trung vị, yếu vị và khoảng biến thiên.</li>
+<li>Phân tích các xu hướng số liệu đơn giản.</li>
+<li>Hiểu ứng dụng thống kê trong đào tạo bảo dưỡng tàu bay.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>2. Basic Types of Graphs / Các dạng biểu đồ cơ bản</h2>
+
+<h3>Line Graph – Biểu đồ đường</h3>
+<p>A line graph shows how a value changes over time or across a sequence.</p>
+<p>Biểu đồ đường thể hiện sự thay đổi của một đại lượng theo thời gian hoặc theo một chuỗi dữ liệu.</p>
+
+<h3>Bar Chart – Biểu đồ cột</h3>
+<p>A bar chart compares quantities between different categories.</p>
+<p>Biểu đồ cột dùng để so sánh số lượng giữa các nhóm hoặc danh mục.</p>
+
+<h3>Pie Chart – Biểu đồ tròn</h3>
+<p>A pie chart shows how a total is divided into proportions or percentages.</p>
+<p>Biểu đồ tròn thể hiện tỷ lệ các phần trong một tổng thể.</p>
+
+<div class="example">
+<strong>Important terms / Các thuật ngữ quan trọng:</strong>
+<ul>
+<li>X-axis: Horizontal axis / Trục ngang.</li>
+<li>Y-axis: Vertical axis / Trục đứng.</li>
+<li>Scale: Measurement intervals / Tỷ lệ chia.</li>
+<li>Data point: A recorded value / Điểm dữ liệu.</li>
+<li>Trend: General direction of change / Xu hướng thay đổi.</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Reading a Simple Graph / Đọc biểu đồ đơn giản</h2>
+<p>The following example shows illustrative training readings recorded over five days.</p>
+<p>Ví dụ dưới đây thể hiện số liệu minh họa được ghi nhận trong năm ngày học tập.</p>
+
+<table>
+<tr><th>Day / Ngày</th><th>Reading / Giá trị</th></tr>
+<tr><td>Monday / Thứ Hai</td><td>40</td></tr>
+<tr><td>Tuesday / Thứ Ba</td><td>42</td></tr>
+<tr><td>Wednesday / Thứ Tư</td><td>41</td></tr>
+<tr><td>Thursday / Thứ Năm</td><td>45</td></tr>
+<tr><td>Friday / Thứ Sáu</td><td>42</td></tr>
+</table>
+
+<div class="chart" aria-label="Bar chart showing five illustrative readings">
+<div class="bar-wrap"><div class="bar" style="height:80%"><span>40</span></div><div class="bar-label">Mon</div></div>
+<div class="bar-wrap"><div class="bar" style="height:84%"><span>42</span></div><div class="bar-label">Tue</div></div>
+<div class="bar-wrap"><div class="bar" style="height:82%"><span>41</span></div><div class="bar-label">Wed</div></div>
+<div class="bar-wrap"><div class="bar" style="height:90%"><span>45</span></div><div class="bar-label">Thu</div></div>
+<div class="bar-wrap"><div class="bar" style="height:84%"><span>42</span></div><div class="bar-label">Fri</div></div>
+</div>
+
+<p><strong>Observation / Nhận xét:</strong></p>
+<ul>
+<li>The highest reading is 45 on Thursday.</li>
+<li>The lowest reading is 40 on Monday.</li>
+<li>The readings fluctuate during the five days.</li>
+</ul>
+<p>Giá trị cao nhất là 45 vào thứ Năm; thấp nhất là 40 vào thứ Hai. Các giá trị có sự dao động trong năm ngày.</p>
+</section>
+
+<section class="card">
+<h2>4. Basic Statistics / Thống kê cơ bản</h2>
+
+<h3>Mean – Giá trị trung bình</h3>
+<p>The mean is calculated by adding all values and dividing by the number of values.</p>
+<p>Giá trị trung bình được tính bằng cách cộng tất cả các giá trị rồi chia cho số lượng giá trị.</p>
+<div class="formula">Mean = Sum of values / Number of values</div>
+<div class="example">
+<p>Example: 40, 42, 41, 45, 42</p>
+<p>Mean = (40 + 42 + 41 + 45 + 42) / 5</p>
+<p>Mean = 210 / 5 = <strong>42</strong></p>
+</div>
+
+<h3>Median – Trung vị</h3>
+<p>The median is the middle value after arranging the data in ascending order.</p>
+<p>Trung vị là giá trị nằm giữa sau khi sắp xếp dữ liệu theo thứ tự tăng dần.</p>
+<div class="example">
+<p>Sorted data: 40, 41, 42, 42, 45</p>
+<p>Median = <strong>42</strong></p>
+</div>
+
+<h3>Mode – Yếu vị</h3>
+<p>The mode is the value that appears most frequently.</p>
+<p>Yếu vị là giá trị xuất hiện nhiều lần nhất.</p>
+<div class="example">
+<p>Data: 40, 42, 41, 45, 42</p>
+<p>Mode = <strong>42</strong></p>
+</div>
+
+<h3>Range – Khoảng biến thiên</h3>
+<p>The range is the difference between the highest and lowest values.</p>
+<p>Khoảng biến thiên là hiệu giữa giá trị lớn nhất và nhỏ nhất.</p>
+<div class="formula">Range = Maximum value − Minimum value</div>
+<div class="example">
+<p>Range = 45 − 40 = <strong>5</strong></p>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Understanding Trends / Hiểu xu hướng dữ liệu</h2>
+<p>A trend describes the general direction of data over time.</p>
+<p>Xu hướng mô tả hướng thay đổi chung của dữ liệu theo thời gian.</p>
+<ul>
+<li><strong>Increasing trend:</strong> Values generally increase. / Xu hướng tăng.</li>
+<li><strong>Decreasing trend:</strong> Values generally decrease. / Xu hướng giảm.</li>
+<li><strong>Stable trend:</strong> Values remain relatively similar. / Xu hướng ổn định.</li>
+<li><strong>Fluctuating trend:</strong> Values move up and down. / Xu hướng dao động.</li>
+</ul>
+<div class="example">
+<strong>Example / Ví dụ:</strong>
+<p>If a series of training measurements changes from 30 to 35, 38 and 42, the general trend is increasing.</p>
+<p>Nếu một chuỗi số liệu học tập thay đổi từ 30 lên 35, 38 và 42, xu hướng chung là tăng.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng tàu bay</h2>
+<p>Basic graphs and statistics can help learners understand how technical data is presented and interpreted.</p>
+<p>Biểu đồ và thống kê cơ bản giúp học viên hiểu cách trình bày và phân tích dữ liệu kỹ thuật.</p>
+
+<ul>
+<li>Comparing illustrative measurement readings.</li>
+<li>Observing changes in recorded values over time.</li>
+<li>Identifying unusual variations for further investigation.</li>
+<li>Summarising groups of training data.</li>
+</ul>
+<ul>
+<li>So sánh các số liệu đo lường minh họa.</li>
+<li>Theo dõi sự thay đổi của giá trị ghi nhận theo thời gian.</li>
+<li>Nhận biết những biến động bất thường để tiếp tục kiểm tra.</li>
+<li>Tóm tắt các nhóm dữ liệu đào tạo.</li>
+</ul>
+
+<div class="note">
+<strong>Important / Lưu ý:</strong>
+<p>Statistical trends alone cannot determine aircraft airworthiness or maintenance actions. Actual technical decisions must follow approved maintenance data and applicable procedures.</p>
+<p>Chỉ dựa vào xu hướng thống kê không thể kết luận tình trạng đủ điều kiện bay hoặc quyết định hành động bảo dưỡng. Các quyết định kỹ thuật thực tế phải tuân theo dữ liệu bảo dưỡng được phê chuẩn và quy trình áp dụng.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
+<p>Select one correct answer for each question.</p>
+<p>Chọn một đáp án đúng cho mỗi câu hỏi.</p>
+
+<form id="quiz">
+
+<div class="question">
+<p><strong>Question 1:</strong> What is the mean of 10, 20 and 30?</p>
+<p><em>Giá trị trung bình của 10, 20 và 30 là bao nhiêu?</em></p>
+<label><input type="radio" name="q1" value="a"> A. 10</label>
+<label><input type="radio" name="q1" value="b"> B. 15</label>
+<label><input type="radio" name="q1" value="c"> C. 20</label>
+<label><input type="radio" name="q1" value="d"> D. 30</label>
+</div>
+
+<div class="question">
+<p><strong>Question 2:</strong> What is the median of 3, 5, 7, 9 and 11?</p>
+<p><em>Trung vị của 3, 5, 7, 9 và 11 là bao nhiêu?</em></p>
+<label><input type="radio" name="q2" value="a"> A. 3</label>
+<label><input type="radio" name="q2" value="b"> B. 5</label>
+<label><input type="radio" name="q2" value="c"> C. 7</label>
+<label><input type="radio" name="q2" value="d"> D. 11</label>
+</div>
+
+<div class="question">
+<p><strong>Question 3:</strong> Which graph is commonly used to show how a value changes over time?</p>
+<p><em>Loại biểu đồ nào thường được sử dụng để thể hiện sự thay đổi của một giá trị theo thời gian?</em></p>
+<label><input type="radio" name="q3" value="a"> A. Pie chart / Biểu đồ tròn</label>
+<label><input type="radio" name="q3" value="b"> B. Line graph / Biểu đồ đường</label>
+<label><input type="radio" name="q3" value="c"> C. Photograph / Ảnh chụp</label>
+<label><input type="radio" name="q3" value="d"> D. Drawing / Bản vẽ</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Submit Answers / Nộp bài</button>
+<p id="result" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="card">
+<h2>8. Important Note / Lưu ý</h2>
+<p>This lesson is for educational purposes only. Examples are illustrative and are not approved aircraft maintenance limits, procedures or technical instructions.</p>
+<p>Bài học chỉ phục vụ mục đích đào tạo. Các ví dụ mang tính minh họa, không phải giới hạn, quy trình hoặc hướng dẫn kỹ thuật bảo dưỡng tàu bay được phê chuẩn.</p>
+</section>
+
+<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+
+</main>
+
+<footer>
+<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
+<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+</footer>
+
+<script>
+function checkQuiz() {
+  const answers = {q1:"c", q2:"c", q3:"b"};
+  let score = 0;
+  let unanswered = 0;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent =
+      "Please answer all questions. / Vui lòng trả lời tất cả câu hỏi.";
+    result.style.color = "#b45309";
+    return;
+  }
+
+  result.textContent =
+    "Your score: " + score + "/3 – " +
+    (score === 3 ? "Excellent! / Xuất sắc!" :
+    score === 2 ? "Good work! / Làm tốt!" :
+    "Please review the lesson. / Hãy ôn tập lại bài học.");
+
+  result.style.color = score >= 2 ? "green" : "#b91c1c";
+}
+</script>
+
+</body>
+</html>
