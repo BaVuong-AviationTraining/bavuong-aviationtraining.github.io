@@ -7,113 +7,86 @@
 <title>Lesson 2.3 - Fluid Dynamics | Aviation Training by Ba Vuong</title>
 
 <style>
-:root {
-  --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --green: #16834a;
-  --red: #c0392b;
+:root{
+  --navy:#102b4e;--blue:#1769aa;--light:#eaf4fc;
+  --bg:#f4f8fc;--text:#263445;--muted:#63758a;
+  --border:#d8e3ee;--green:#16834b;--red:#c0392b;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8fc;
-  color: var(--text);
-  line-height: 1.7;
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 20px;
+header{
+  background:linear-gradient(120deg,#102b4e,#1769aa);
+  color:white;padding:35px 20px
 }
-.header-content, .container {
-  max-width: 1000px;
-  margin: auto;
+.header-inner,main{max-width:1050px;margin:auto}
+header h1{margin:0 0 8px;font-size:29px}
+header p{margin:5px 0}
+nav{background:white;padding:12px 20px;border-bottom:1px solid var(--border)}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold}
+main{padding:25px 18px 55px}
+section{
+  background:white;padding:24px;margin-bottom:20px;
+  border-radius:12px;border:1px solid var(--border)
 }
-header a { color: #b9dcff; text-decoration: none; }
-header h1 { margin: 12px 0 5px; font-size: 30px; }
-header p { margin: 5px 0; color: #dcecff; }
-.container { margin: 28px auto; padding: 0 18px; }
-.card {
-  background: white;
-  padding: 24px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(16,43,78,.07);
+h2{color:var(--navy);margin-top:0;border-bottom:2px solid var(--light);padding-bottom:9px}
+h3{color:var(--blue)}
+.tag{
+  display:inline-block;background:var(--light);color:var(--navy);
+  padding:5px 10px;border-radius:5px;font-size:13px;margin:3px
 }
-h2 {
-  color: var(--navy);
-  border-bottom: 2px solid #d8eafa;
-  padding-bottom: 9px;
-  margin-top: 0;
+.note,.warning{
+  padding:14px 17px;margin:15px 0;border-radius:5px
 }
-h3 { color: var(--blue); margin-top: 22px; }
-.highlight {
-  background: var(--light);
-  border-left: 4px solid var(--blue);
-  padding: 14px 18px;
-  margin: 16px 0;
-  border-radius: 5px;
+.note{background:var(--light);border-left:4px solid var(--blue)}
+.warning{background:#fff5e8;border-left:4px solid #e39a32}
+.formula{
+  background:#f2f7fc;border:1px solid var(--border);
+  border-radius:8px;padding:13px;margin:12px 0;
+  text-align:center;font-weight:bold;color:var(--navy);font-size:19px
 }
-.formula {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 17px;
-  border-radius: 8px;
-  font-size: 21px;
-  font-weight: bold;
-  margin: 16px 0;
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--light);color:var(--navy)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;margin:15px 0
 }
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-th, td { border: 1px solid #d6e0eb; padding: 11px; text-align: left; }
-th { background: var(--light); color: var(--navy); }
-.quiz-question { padding: 16px 0; border-bottom: 1px solid #e1e8f0; }
-.quiz-question p { font-weight: bold; }
-.quiz-question label {
-  display: block;
-  padding: 7px 10px;
-  margin: 5px 0;
-  background: #f5f8fc;
-  border-radius: 5px;
-  cursor: pointer;
+.card{background:#f6faff;border:1px solid var(--border);border-radius:9px;padding:15px}
+.card h3{margin-top:0}
+.diagram{
+  background:#f8fbfe;border:1px solid var(--border);
+  padding:18px;border-radius:9px;margin:15px 0;text-align:center
 }
-.quiz-question label:hover { background: var(--light); }
-button {
-  background: var(--blue);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  margin: 15px 8px 0 0;
+.diagram svg{max-width:100%;height:auto}
+.quiz-question{border:1px solid var(--border);border-radius:9px;padding:17px;margin:17px 0}
+.quiz-question p{font-weight:bold}
+.quiz-question label{
+  display:block;padding:8px 10px;margin:5px 0;
+  background:#f6f9fc;border-radius:5px;cursor:pointer
 }
-button:hover { background: var(--navy); }
-#result {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 8px;
-  display: none;
-  background: var(--light);
+.quiz-question label:hover{background:var(--light)}
+.quiz-question input{margin-right:8px}
+.feedback{margin-top:8px;font-size:14px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+button{
+  background:var(--navy);color:white;border:0;border-radius:7px;
+  padding:12px 22px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 7px 0
 }
-.correct { color: var(--green); font-weight: bold; }
-.incorrect { color: var(--red); font-weight: bold; }
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 40px;
-}
-footer a { color: #b9dcff; text-decoration: none; }
-@media(max-width:600px) {
-  header h1 { font-size: 24px; }
-  .card { padding: 17px; }
-  table { font-size: 14px; }
+button:hover{background:var(--blue)}
+.progress-container{height:10px;background:#e4ebf2;border-radius:10px;overflow:hidden;margin:15px 0}
+#progress{width:0;height:100%;background:var(--blue);transition:width .3s}
+#result{display:none;padding:20px;margin-top:20px;border-radius:9px;background:var(--light)}
+footer{text-align:center;padding:22px;background:var(--navy);color:white;font-size:13px}
+@media(max-width:600px){
+  header h1{font-size:23px}
+  section{padding:17px}
+  main{padding:15px 10px 35px}
+  table{font-size:13px}
+  th,td{padding:7px}
 }
 </style>
 </head>
@@ -121,423 +94,1028 @@ footer a { color: #b9dcff; text-decoration: none; }
 <body>
 
 <header>
-  <div class="header-content">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-    <h1>Lesson 2.3 – Fluid Dynamics</h1>
-    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
-    <p><strong>Bài 2.3 – Động lực học chất lưu</strong></p>
+  <div class="header-inner">
+    <p>AVIATION TRAINING BY BA VUONG</p>
+    <h1>MODULE 2 – PHYSICS</h1>
+    <h2 style="color:white;border:none;padding:0;margin:5px 0">
+      LESSON 2.3 – FLUID DYNAMICS
+    </h2>
+    <p>ĐỘNG LỰC HỌC CHẤT LƯU</p>
+    <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
   </div>
 </header>
 
-<main class="container">
+<nav>
+  <div class="header-inner">
+    <a href="../module-2.html">← Back to Module 2</a>
+  </div>
+</nav>
 
-<section class="card">
-  <h2>1. Learning Objectives / Mục tiêu bài học</h2>
-  <p>After completing this lesson, learners should be able to:</p>
-  <p>Sau khi hoàn thành bài học, học viên có thể:</p>
-  <ul>
-    <li>Define fluids and distinguish liquids from gases. / Định nghĩa chất lưu và phân biệt chất lỏng với chất khí.</li>
-    <li>Explain pressure and calculate basic pressure values. / Giải thích áp suất và tính các giá trị áp suất cơ bản.</li>
-    <li>Understand Pascal's Principle. / Hiểu định luật Pascal.</li>
-    <li>Explain the basic concepts of fluid flow and Bernoulli's Principle. / Giải thích các khái niệm cơ bản về dòng chảy và định luật Bernoulli.</li>
-    <li>Relate fluid principles to aircraft systems. / Liên hệ nguyên lý chất lưu với các hệ thống máy bay.</li>
-  </ul>
-</section>
+<main>
 
-<section class="card">
-  <h2>2. Introduction to Fluids / Giới thiệu về chất lưu</h2>
+<section>
+  <h2>1. Lesson Information – Thông tin bài học</h2>
+  <span class="tag">EASA Part-66 Module 2 – Physics</span>
+  <span class="tag">B1.1 / B2</span>
+  <span class="tag">Fluid Mechanics</span>
+  <span class="tag">FAA General Knowledge</span>
 
-  <p><strong>English:</strong> A fluid is a substance that can flow and continuously deform under an applied shear force. Liquids and gases are both fluids.</p>
-  <p><strong>Tiếng Việt:</strong> Chất lưu là chất có khả năng chảy và liên tục biến dạng dưới tác dụng của lực cắt. Chất lỏng và chất khí đều là chất lưu.</p>
+  <p><strong>Subject:</strong> Fluid Dynamics – Động lực học chất lưu</p>
+  <p><strong>Training level:</strong> Basic Aircraft Maintenance</p>
 
-  <table>
-    <tr>
-      <th>Property / Đặc tính</th>
-      <th>Liquid / Chất lỏng</th>
-      <th>Gas / Chất khí</th>
-    </tr>
-    <tr>
-      <td>Volume / Thể tích</td>
-      <td>Approximately fixed / Gần như xác định</td>
-      <td>Expands to fill its container / Giãn nở chiếm đầy vật chứa</td>
-    </tr>
-    <tr>
-      <td>Shape / Hình dạng</td>
-      <td>Takes container shape / Theo hình dạng vật chứa</td>
-      <td>Takes container shape / Theo hình dạng vật chứa</td>
-    </tr>
-    <tr>
-      <td>Compressibility / Tính chịu nén</td>
-      <td>Generally low / Thường thấp</td>
-      <td>Generally high / Thường cao</td>
-    </tr>
-    <tr>
-      <td>Examples / Ví dụ</td>
-      <td>Hydraulic fluid, fuel / Dầu thủy lực, nhiên liệu</td>
-      <td>Air, nitrogen, oxygen / Không khí, nitơ, oxy</td>
-    </tr>
-  </table>
-
-  <div class="highlight">
-    <strong>Aircraft applications / Ứng dụng hàng không:</strong>
-    <ul>
-      <li>Hydraulic systems use liquids to transmit force. / Hệ thống thủy lực sử dụng chất lỏng để truyền lực.</li>
-      <li>Pneumatic systems use compressed gas. / Hệ thống khí nén sử dụng khí nén.</li>
-      <li>Airflow around the aircraft is important in aerodynamics. / Dòng không khí quanh máy bay có vai trò quan trọng trong khí động học.</li>
-    </ul>
+  <div class="note">
+    This lesson introduces the properties and behaviour of fluids,
+    including liquids and gases. It supports the relevant physics
+    knowledge in EASA Part-66 Module 2 and FAA aviation mechanic
+    general knowledge. The lesson structure is an educational
+    arrangement and is not an official regulatory syllabus mapping.
   </div>
 </section>
 
-<section class="card">
-  <h2>3. Pressure / Áp suất</h2>
+<section>
+  <h2>2. Learning Objectives – Mục tiêu học tập</h2>
+  <p>After completing this lesson, students should be able to:</p>
+  <ol>
+    <li>Define fluids and describe their main properties.
+      <br><em>Định nghĩa chất lưu và mô tả các tính chất chính.</em>
+    </li>
+    <li>Explain density and specific gravity.
+      <br><em>Giải thích khối lượng riêng và tỷ trọng.</em>
+    </li>
+    <li>Explain pressure and calculate basic pressure values.
+      <br><em>Giải thích áp suất và tính các giá trị áp suất cơ bản.</em>
+    </li>
+    <li>Describe Pascal's Law and its hydraulic applications.
+      <br><em>Mô tả định luật Pascal và ứng dụng trong hệ thống thủy lực.</em>
+    </li>
+    <li>Explain buoyancy and Archimedes' Principle.
+      <br><em>Giải thích lực nổi và nguyên lý Archimedes.</em>
+    </li>
+    <li>Describe fluid flow, continuity and Bernoulli's Principle.
+      <br><em>Mô tả dòng chảy, phương trình liên tục và nguyên lý Bernoulli.</em>
+    </li>
+    <li>Explain viscosity and the effects of temperature.
+      <br><em>Giải thích độ nhớt và ảnh hưởng của nhiệt độ.</em>
+    </li>
+    <li>Relate fluid principles to aircraft systems.
+      <br><em>Liên hệ nguyên lý chất lưu với các hệ thống trên tàu bay.</em>
+    </li>
+  </ol>
+</section>
 
-  <p><strong>English:</strong> Pressure is the normal force acting per unit area.</p>
-  <p><strong>Tiếng Việt:</strong> Áp suất là lực tác dụng vuông góc trên một đơn vị diện tích.</p>
+<section>
+  <h2>3. Introduction to Fluids – Giới thiệu về chất lưu</h2>
+
+  <p>
+    A fluid is a substance that can flow and continuously deform
+    under an applied shear force. Fluids include liquids and gases.
+  </p>
+  <p>
+    Chất lưu là chất có khả năng chảy và liên tục biến dạng khi chịu
+    tác dụng của lực cắt. Chất lưu bao gồm chất lỏng và chất khí.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Liquids – Chất lỏng</h3>
+      <ul>
+        <li>Have a relatively fixed volume.</li>
+        <li>Take the shape of their container.</li>
+        <li>Are relatively difficult to compress.</li>
+      </ul>
+      <p><em>Có thể tích tương đối xác định, nhận hình dạng bình chứa
+      và khó bị nén.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Gases – Chất khí</h3>
+      <ul>
+        <li>Have no fixed shape or volume.</li>
+        <li>Expand to fill the available space.</li>
+        <li>Can be compressed significantly.</li>
+      </ul>
+      <p><em>Không có hình dạng và thể tích cố định, giãn nở để chiếm
+      không gian và có thể bị nén đáng kể.</em></p>
+    </div>
+  </div>
+
+  <h3>Examples in aircraft – Ví dụ trên tàu bay</h3>
+  <ul>
+    <li>Hydraulic fluid – Dầu thủy lực.</li>
+    <li>Fuel – Nhiên liệu.</li>
+    <li>Engine oil – Dầu động cơ.</li>
+    <li>Air in pneumatic systems – Không khí trong hệ thống khí nén.</li>
+    <li>Air flowing around the aircraft – Không khí chuyển động quanh tàu bay.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Density and Specific Gravity – Khối lượng riêng và tỷ trọng</h2>
+
+  <h3>4.1 Density – Khối lượng riêng</h3>
+  <p>
+    Density is the mass of a substance per unit volume.
+  </p>
+  <p>
+    Khối lượng riêng là khối lượng của một chất trên một đơn vị thể tích.
+  </p>
+
+  <div class="formula">ρ = m / V</div>
+
+  <ul>
+    <li>ρ (rho) = Density (kg/m³) – Khối lượng riêng.</li>
+    <li>m = Mass (kg) – Khối lượng.</li>
+    <li>V = Volume (m³) – Thể tích.</li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A liquid has a mass of 8 kg and a volume of 0.01 m³.
+    Calculate its density.
+  </p>
+  <div class="formula">ρ = 8 / 0.01 = 800 kg/m³</div>
+
+  <h3>4.2 Specific Gravity – Tỷ trọng</h3>
+  <p>
+    Specific gravity is the ratio of the density of a substance
+    to the density of a reference substance.
+  </p>
+  <p>
+    Tỷ trọng là tỷ số giữa khối lượng riêng của một chất và khối lượng
+    riêng của chất tham chiếu.
+  </p>
+
+  <div class="formula">
+    Specific Gravity = Density of substance / Density of reference
+  </div>
+
+  <p>
+    For liquids and solids, water is commonly used as the reference
+    substance. For gases, the reference is commonly air under
+    specified conditions.
+  </p>
+  <p>
+    Đối với chất lỏng và chất rắn, nước thường được dùng làm chất
+    tham chiếu. Đối với chất khí, không khí thường được dùng làm
+    chất tham chiếu trong các điều kiện xác định.
+  </p>
+
+  <div class="note">
+    Specific gravity is dimensionless because it is a ratio of
+    two quantities with the same units.
+    <br>
+    Tỷ trọng không có đơn vị vì là tỷ số giữa hai đại lượng cùng đơn vị.
+  </div>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A liquid has a density of 800 kg/m³. Taking water density as
+    approximately 1000 kg/m³:
+  </p>
+  <div class="formula">SG = 800 / 1000 = 0.8</div>
+</section>
+
+<section>
+  <h2>5. Pressure – Áp suất</h2>
+
+  <h3>5.1 Definition – Định nghĩa</h3>
+  <p>
+    Pressure is the normal force acting per unit area.
+  </p>
+  <p>
+    Áp suất là lực tác dụng vuông góc trên một đơn vị diện tích.
+  </p>
 
   <div class="formula">P = F / A</div>
 
   <ul>
-    <li>P = pressure / áp suất (Pa)</li>
-    <li>F = normal force / lực vuông góc (N)</li>
-    <li>A = area / diện tích (m²)</li>
+    <li>P = Pressure (Pa) – Áp suất.</li>
+    <li>F = Normal force (N) – Lực vuông góc.</li>
+    <li>A = Area (m²) – Diện tích.</li>
   </ul>
 
-  <p><strong>SI unit:</strong> Pascal (Pa), where 1 Pa = 1 N/m².</p>
-  <p><strong>Đơn vị SI:</strong> Pascal (Pa), trong đó 1 Pa = 1 N/m².</p>
+  <p>
+    One pascal (Pa) is equal to one newton per square metre.
+  </p>
+  <div class="formula">1 Pa = 1 N/m²</div>
 
-  <h3>3.1 Worked Example / Ví dụ minh họa</h3>
+  <h3>5.2 Pressure Units – Đơn vị áp suất</h3>
+  <table>
+    <tr><th>Unit</th><th>Equivalent</th></tr>
+    <tr><td>1 kPa</td><td>1,000 Pa</td></tr>
+    <tr><td>1 MPa</td><td>1,000,000 Pa</td></tr>
+    <tr><td>1 bar</td><td>100,000 Pa</td></tr>
+    <tr><td>1 psi</td><td>Approximately 6,894.76 Pa</td></tr>
+  </table>
 
-  <p>A force of 2,000 N acts normally on an area of 0.01 m². Calculate the pressure.</p>
-  <p>Một lực 2.000 N tác dụng vuông góc lên diện tích 0,01 m². Hãy tính áp suất.</p>
+  <h3>5.3 Example – Ví dụ</h3>
+  <p>
+    A force of 200 N acts normally on an area of 0.02 m².
+    Calculate the pressure.
+  </p>
+  <div class="formula">P = 200 / 0.02 = 10,000 Pa = 10 kPa</div>
 
-  <div class="highlight">
-    <p>P = F / A</p>
-    <p>P = 2,000 / 0.01</p>
-    <p><strong>P = 200,000 Pa = 200 kPa</strong></p>
+  <h3>5.4 Atmospheric, Gauge and Absolute Pressure</h3>
+  <p><em>Áp suất khí quyển, áp suất dư và áp suất tuyệt đối</em></p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Atmospheric Pressure</h3>
+      <p>Pressure exerted by the surrounding atmosphere.</p>
+      <p><em>Áp suất do khí quyển xung quanh tạo ra.</em></p>
+    </div>
+    <div class="card">
+      <h3>Gauge Pressure</h3>
+      <p>Pressure measured relative to local atmospheric pressure.</p>
+      <p><em>Áp suất đo tương đối so với áp suất khí quyển tại nơi đo.</em></p>
+    </div>
+    <div class="card">
+      <h3>Absolute Pressure</h3>
+      <p>Pressure measured relative to a perfect vacuum.</p>
+      <p><em>Áp suất đo so với chân không tuyệt đối.</em></p>
+    </div>
   </div>
 
-  <h3>3.2 Pressure in a Liquid / Áp suất trong chất lỏng</h3>
+  <div class="formula">
+    Absolute Pressure = Gauge Pressure + Atmospheric Pressure
+  </div>
 
-  <p>For a liquid at rest, the gauge pressure due to the liquid column increases with depth.</p>
-  <p>Đối với chất lỏng đứng yên, áp suất dư do cột chất lỏng tạo ra tăng theo độ sâu.</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    If gauge pressure is 200 kPa and atmospheric pressure is
+    approximately 100 kPa:
+  </p>
+  <div class="formula">Absolute pressure = 200 + 100 = 300 kPa</div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 520 180" role="img" aria-label="Pressure scale diagram">
+      <rect x="35" y="45" width="450" height="28" rx="5" fill="#eaf4fc"/>
+      <rect x="35" y="45" width="150" height="28" rx="5" fill="#1769aa"/>
+      <rect x="185" y="45" width="300" height="28" rx="5" fill="#9cc9eb"/>
+      <path d="M35 82 V95 M185 82 V95 M485 82 V95" stroke="#102b4e" stroke-width="2"/>
+      <text x="35" y="115" font-size="12" fill="#102b4e">0</text>
+      <text x="185" y="115" text-anchor="middle" font-size="12" fill="#102b4e">Atmospheric pressure</text>
+      <text x="485" y="115" text-anchor="end" font-size="12" fill="#102b4e">Absolute pressure</text>
+      <text x="260" y="25" text-anchor="middle" font-size="13" fill="#102b4e">
+        Gauge pressure is measured above atmosphere
+      </text>
+      <text x="260" y="150" text-anchor="middle" font-size="12" fill="#63758a">
+        Conceptual illustration – not to scale
+      </text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>6. Pressure in Liquids – Áp suất trong chất lỏng</h2>
+
+  <p>
+    In a stationary liquid of uniform density, pressure increases
+    with depth.
+  </p>
+  <p>
+    Trong chất lỏng đứng yên có khối lượng riêng đồng nhất,
+    áp suất tăng theo độ sâu.
+  </p>
 
   <div class="formula">P = ρ × g × h</div>
 
   <ul>
-    <li>ρ = liquid density / khối lượng riêng chất lỏng (kg/m³)</li>
-    <li>g = gravitational acceleration / gia tốc trọng trường (m/s²)</li>
-    <li>h = liquid depth / chiều cao cột chất lỏng (m)</li>
+    <li>ρ = Liquid density (kg/m³) – Khối lượng riêng chất lỏng.</li>
+    <li>g = Gravitational acceleration (m/s²) – Gia tốc trọng trường.</li>
+    <li>h = Depth (m) – Độ sâu.</li>
   </ul>
 
-  <div class="highlight">
-    <strong>Note / Lưu ý:</strong>
-    <p>This formula gives the hydrostatic gauge pressure relative to the pressure at the liquid surface. Absolute pressure also includes the surface pressure.</p>
-    <p>Công thức này cho áp suất dư do cột chất lỏng tạo ra so với áp suất tại bề mặt. Áp suất tuyệt đối còn bao gồm áp suất tại bề mặt chất lỏng.</p>
+  <p>
+    This equation gives the hydrostatic pressure increase relative
+    to the pressure at the liquid surface.
+  </p>
+  <p>
+    Công thức này tính phần áp suất thủy tĩnh tăng thêm so với
+    áp suất tại bề mặt chất lỏng.
+  </p>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    Calculate the hydrostatic pressure at a depth of 2 m in water.
+    Assume density = 1000 kg/m³ and g = 9.81 m/s².
+  </p>
+  <div class="formula">
+    P = 1000 × 9.81 × 2 = 19,620 Pa
+  </div>
+
+  <div class="note">
+    At the same depth in the same stationary liquid, pressure is
+    the same regardless of the container's shape.
+    <br>
+    Ở cùng độ sâu trong cùng một chất lỏng đứng yên, áp suất như nhau
+    bất kể hình dạng bình chứa.
   </div>
 </section>
 
-<section class="card">
-  <h2>4. Pascal's Principle / Định luật Pascal</h2>
+<section>
+  <h2>7. Pascal's Law – Định luật Pascal</h2>
 
-  <p><strong>English:</strong> A pressure change applied to an enclosed fluid is transmitted undiminished throughout the fluid and to the walls of its container.</p>
-
-  <p><strong>Tiếng Việt:</strong> Sự thay đổi áp suất tác dụng lên một chất lưu được bao kín sẽ được truyền nguyên vẹn qua chất lưu và đến thành bình chứa.</p>
+  <p>
+    Pressure applied to an enclosed fluid is transmitted undiminished
+    throughout the fluid and to the walls of its container.
+  </p>
+  <p>
+    Áp suất tác dụng lên chất lỏng trong một hệ kín được truyền
+    nguyên vẹn đến mọi vị trí trong chất lỏng và thành bình chứa.
+  </p>
 
   <div class="formula">P₁ = P₂</div>
-
-  <p>For an ideal hydraulic system with two pistons:</p>
-  <p>Đối với hệ thống thủy lực lý tưởng có hai piston:</p>
-
   <div class="formula">F₁ / A₁ = F₂ / A₂</div>
 
-  <h3>Worked Example / Ví dụ minh họa</h3>
+  <p>
+    This principle explains how a hydraulic system can transmit
+    force through a confined liquid.
+  </p>
+  <p>
+    Nguyên lý này giải thích cách hệ thống thủy lực truyền lực
+    thông qua chất lỏng được chứa kín.
+  </p>
 
-  <p>A small piston has an area of 2 cm² and is acted upon by a force of 100 N. A large piston has an area of 20 cm². Calculate the output force.</p>
-
-  <p>Một piston nhỏ có diện tích 2 cm² chịu lực 100 N. Piston lớn có diện tích 20 cm². Hãy tính lực đầu ra.</p>
-
-  <div class="highlight">
-    <p>F₂ = F₁ × A₂ / A₁</p>
-    <p>F₂ = 100 × 20 / 2</p>
-    <p><strong>F₂ = 1,000 N</strong></p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 235" role="img" aria-label="Hydraulic press diagram">
+      <rect x="85" y="110" width="130" height="65" fill="#b9d9ef" stroke="#1769aa" stroke-width="2"/>
+      <rect x="305" y="70" width="130" height="105" fill="#b9d9ef" stroke="#1769aa" stroke-width="2"/>
+      <rect x="85" y="90" width="130" height="20" fill="#63758a"/>
+      <rect x="305" y="50" width="130" height="20" fill="#63758a"/>
+      <rect x="140" y="20" width="20" height="70" fill="#1769aa"/>
+      <rect x="360" y="5" width="20" height="45" fill="#1769aa"/>
+      <path d="M150 10 V0 M370 0 V0" stroke="#c0392b" stroke-width="4"/>
+      <path d="M150 10 L142 22 L158 22 Z" fill="#c0392b"/>
+      <path d="M370 0 L362 12 L378 12 Z" fill="#c0392b"/>
+      <path d="M215 140 H305" stroke="#1769aa" stroke-width="5"/>
+      <text x="150" y="200" text-anchor="middle" font-size="13" fill="#102b4e">Small piston</text>
+      <text x="370" y="200" text-anchor="middle" font-size="13" fill="#102b4e">Large piston</text>
+      <text x="260" y="225" text-anchor="middle" font-size="12" fill="#63758a">
+        Confined hydraulic fluid
+      </text>
+    </svg>
+    <small>Conceptual hydraulic press – Sơ đồ nguyên lý máy ép thủy lực.</small>
   </div>
 
-  <p><strong>Aircraft application / Ứng dụng hàng không:</strong></p>
-  <p>Hydraulic principles are used in aircraft systems to transmit force through hydraulic fluid. The actual system design may include pumps, valves, actuators and other components.</p>
-  <p>Nguyên lý thủy lực được sử dụng để truyền lực thông qua dầu thủy lực. Hệ thống thực tế có thể bao gồm bơm, van, cơ cấu chấp hành và các thành phần khác.</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A small piston has an area of 2 cm². A force of 100 N is applied.
+    The larger piston has an area of 10 cm².
+    Calculate the ideal output force.
+  </p>
+  <div class="formula">
+    F₂ = F₁ × A₂ / A₁
+  </div>
+  <div class="formula">
+    F₂ = 100 × 10 / 2 = 500 N
+  </div>
 
-  <div class="highlight">
-    <strong>Important / Lưu ý:</strong>
-    <p>The example is an ideal theoretical model. Real aircraft hydraulic systems have losses, pressure limitations and specific design characteristics.</p>
-    <p>Ví dụ trên là mô hình lý thuyết lý tưởng. Hệ thống thủy lực máy bay thực tế có tổn thất, giới hạn áp suất và đặc điểm thiết kế riêng.</p>
+  <div class="note">
+    The ideal force multiplication is accompanied by a corresponding
+    reduction in output displacement. Real systems also have losses
+    due to friction, leakage and other effects.
+    <br>
+    Sự khuếch đại lực lý tưởng đi kèm với sự giảm tương ứng về
+    quãng dịch chuyển đầu ra. Hệ thống thực tế còn có tổn thất
+    do ma sát, rò rỉ và các yếu tố khác.
+  </div>
+
+  <div class="warning">
+    Aircraft hydraulic systems have specific design, pressure limits,
+    fluid requirements and maintenance procedures. Never use this
+    classroom example to determine aircraft hydraulic pressures,
+    servicing quantities or component limits.
   </div>
 </section>
 
-<section class="card">
-  <h2>5. Fluid Flow / Dòng chảy chất lưu</h2>
+<section>
+  <h2>8. Buoyancy and Archimedes' Principle – Lực nổi và nguyên lý Archimedes</h2>
 
-  <h3>5.1 Types of Flow / Các dạng dòng chảy</h3>
+  <p>
+    An object immersed in a fluid experiences an upward buoyant force
+    equal to the weight of the fluid displaced.
+  </p>
+  <p>
+    Một vật nhúng trong chất lưu chịu lực đẩy hướng lên có độ lớn
+    bằng trọng lượng phần chất lưu bị vật chiếm chỗ.
+  </p>
 
-  <table>
-    <tr>
-      <th>Flow type / Dạng dòng chảy</th>
-      <th>Characteristics / Đặc điểm</th>
-    </tr>
-    <tr>
-      <td>Laminar flow / Dòng chảy tầng</td>
-      <td>Fluid moves in relatively orderly layers. / Chất lưu chuyển động thành các lớp tương đối ổn định.</td>
-    </tr>
-    <tr>
-      <td>Turbulent flow / Dòng chảy rối</td>
-      <td>Fluid motion contains irregular fluctuations and mixing. / Chuyển động có dao động không đều và sự hòa trộn.</td>
-    </tr>
-  </table>
+  <div class="formula">Fᵦ = ρ × g × V</div>
 
-  <h3>5.2 Flow Rate / Lưu lượng</h3>
+  <ul>
+    <li>Fᵦ = Buoyant force (N) – Lực nổi.</li>
+    <li>ρ = Fluid density (kg/m³) – Khối lượng riêng chất lưu.</li>
+    <li>g = Gravitational acceleration (m/s²).</li>
+    <li>V = Displaced fluid volume (m³) – Thể tích chất lưu bị chiếm chỗ.</li>
+  </ul>
 
-  <p>Volumetric flow rate is the volume of fluid passing through a cross-section per unit time.</p>
-  <p>Lưu lượng thể tích là thể tích chất lưu đi qua một tiết diện trong một đơn vị thời gian.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 205" role="img" aria-label="Buoyancy diagram">
+      <rect x="55" y="70" width="410" height="105" fill="#d9effc" stroke="#1769aa"/>
+      <path d="M55 70 Q75 62 95 70 T135 70 T175 70 T215 70 T255 70 T295 70 T335 70 T375 70 T415 70 T455 70"
+            fill="none" stroke="#1769aa" stroke-width="2"/>
+      <rect x="210" y="85" width="100" height="65" rx="7" fill="#e39a32" stroke="#102b4e" stroke-width="2"/>
+      <path d="M260 85 V30" stroke="#16834b" stroke-width="4"/>
+      <path d="M252 43 L260 28 L268 43 Z" fill="#16834b"/>
+      <path d="M260 150 V190" stroke="#c0392b" stroke-width="4"/>
+      <path d="M252 178 L260 193 L268 178 Z" fill="#c0392b"/>
+      <text x="275" y="35" font-size="13" fill="#16834b">Buoyant force</text>
+      <text x="275" y="188" font-size="13" fill="#c0392b">Weight</text>
+      <text x="260" y="120" text-anchor="middle" font-size="13" fill="#102b4e">Object</text>
+    </svg>
+  </div>
+
+  <h3>Floating and sinking – Nổi và chìm</h3>
+  <ul>
+    <li>An object floats when the buoyant force can balance its weight.
+      <br><em>Vật nổi khi lực nổi có thể cân bằng trọng lượng của vật.</em>
+    </li>
+    <li>An object sinks when its weight exceeds the maximum buoyant force available.
+      <br><em>Vật chìm khi trọng lượng lớn hơn lực nổi tối đa có thể tác dụng.</em>
+    </li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    An object displaces 0.002 m³ of water. Calculate the buoyant force.
+    Assume water density = 1000 kg/m³.
+  </p>
+  <div class="formula">
+    Fᵦ = 1000 × 9.81 × 0.002 = 19.62 N
+  </div>
+</section>
+
+<section>
+  <h2>9. Fluid Flow – Dòng chảy chất lưu</h2>
+
+  <h3>9.1 Flow Rate – Lưu lượng</h3>
+  <p>
+    Volumetric flow rate is the volume of fluid passing through
+    a cross-section per unit time.
+  </p>
+  <p>
+    Lưu lượng thể tích là thể tích chất lưu đi qua một tiết diện
+    trong một đơn vị thời gian.
+  </p>
 
   <div class="formula">Q = V / t</div>
 
-  <p>For steady flow through a uniform section:</p>
-  <p>Đối với dòng chảy ổn định qua tiết diện đồng nhất:</p>
-
+  <p>
+    For flow through a uniform cross-section with average velocity:
+  </p>
   <div class="formula">Q = A × v</div>
 
   <ul>
-    <li>Q = volumetric flow rate (m³/s) / lưu lượng thể tích</li>
-    <li>A = cross-sectional area (m²) / diện tích tiết diện</li>
-    <li>v = average flow velocity (m/s) / vận tốc dòng chảy trung bình</li>
+    <li>Q = Volumetric flow rate (m³/s).</li>
+    <li>A = Cross-sectional area (m²).</li>
+    <li>v = Average flow velocity (m/s).</li>
   </ul>
 
-  <h3>5.3 Continuity Equation / Phương trình liên tục</h3>
-
-  <p>For steady incompressible flow:</p>
-  <p>Đối với dòng chảy ổn định của chất lưu không nén được:</p>
+  <h3>9.2 Continuity Equation – Phương trình liên tục</h3>
+  <p>
+    For steady incompressible flow, the volume flow rate remains
+    constant along a flow path when there is no leakage or branching.
+  </p>
+  <p>
+    Đối với dòng chảy ổn định của chất lưu không nén được,
+    lưu lượng thể tích không đổi dọc theo đường dòng khi
+    không có rò rỉ hoặc phân nhánh.
+  </p>
 
   <div class="formula">A₁ × v₁ = A₂ × v₂</div>
 
-  <p>If the flow area decreases, the average flow velocity increases, assuming the flow rate remains constant.</p>
-  <p>Nếu diện tích tiết diện dòng chảy giảm, vận tốc trung bình tăng lên, với giả thiết lưu lượng không đổi.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 185" role="img" aria-label="Continuity equation in a pipe">
+      <path d="M35 35 H160 L225 65 H300 L365 35 H485 V150 H365 L300 120 H225 L160 150 H35 Z"
+            fill="#d9effc" stroke="#1769aa" stroke-width="2"/>
+      <path d="M55 92 H455" stroke="#1769aa" stroke-width="3"/>
+      <path d="M455 92 L440 82 M455 92 L440 102" stroke="#1769aa" stroke-width="3"/>
+      <text x="95" y="22" text-anchor="middle" font-size="13" fill="#102b4e">Large area</text>
+      <text x="260" y="52" text-anchor="middle" font-size="13" fill="#102b4e">Small area</text>
+      <text x="420" y="22" text-anchor="middle" font-size="13" fill="#102b4e">Large area</text>
+      <text x="95" y="175" text-anchor="middle" font-size="12" fill="#63758a">Lower velocity</text>
+      <text x="260" y="175" text-anchor="middle" font-size="12" fill="#63758a">Higher velocity</text>
+      <text x="420" y="175" text-anchor="middle" font-size="12" fill="#63758a">Lower velocity</text>
+    </svg>
+    <small>Conceptual flow through a varying pipe section.</small>
+  </div>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    Fluid flows through a pipe. The inlet area is 0.02 m² and
+    the inlet velocity is 3 m/s. The outlet area is 0.01 m².
+    Calculate the outlet velocity for steady incompressible flow.
+  </p>
+  <div class="formula">
+    v₂ = (A₁ × v₁) / A₂
+  </div>
+  <div class="formula">
+    v₂ = (0.02 × 3) / 0.01 = 6 m/s
+  </div>
+
+  <div class="note">
+    When the cross-sectional area decreases, the flow velocity
+    increases for steady incompressible flow.
+    <br>
+    Khi diện tích tiết diện giảm, vận tốc dòng chảy tăng
+    đối với dòng chảy ổn định không nén được.
+  </div>
 </section>
 
-<section class="card">
-  <h2>6. Bernoulli's Principle / Định luật Bernoulli</h2>
+<section>
+  <h2>10. Bernoulli's Principle – Nguyên lý Bernoulli</h2>
 
-  <p><strong>English:</strong> For steady, incompressible, non-viscous flow along a streamline, the sum of pressure energy, kinetic energy and gravitational potential energy per unit volume remains constant.</p>
-
-  <p><strong>Tiếng Việt:</strong> Đối với dòng chảy ổn định, không nén được, không nhớt dọc theo một đường dòng, tổng áp suất, thành phần động năng và thế năng trên một đơn vị thể tích là không đổi.</p>
+  <p>
+    For steady, incompressible and non-viscous flow along a streamline,
+    the sum of pressure energy, kinetic energy and potential energy
+    per unit volume remains constant.
+  </p>
+  <p>
+    Đối với dòng chảy ổn định, không nén được và không nhớt
+    dọc theo một đường dòng, tổng áp suất, động năng và thế năng
+    trên một đơn vị thể tích được bảo toàn.
+  </p>
 
   <div class="formula">
-    P + ½ρv² + ρgh = constant
+    P + ½ρv² + ρgh = Constant
   </div>
 
+  <p>Where – Trong đó:</p>
   <ul>
-    <li>P = static pressure / áp suất tĩnh (Pa)</li>
-    <li>ρ = density / khối lượng riêng (kg/m³)</li>
-    <li>v = flow velocity / vận tốc dòng chảy (m/s)</li>
-    <li>g = gravitational acceleration / gia tốc trọng trường (m/s²)</li>
-    <li>h = height / độ cao (m)</li>
+    <li>P = Static pressure – Áp suất tĩnh (Pa).</li>
+    <li>ρ = Density – Khối lượng riêng (kg/m³).</li>
+    <li>v = Flow velocity – Vận tốc dòng chảy (m/s).</li>
+    <li>g = Gravitational acceleration – Gia tốc trọng trường (m/s²).</li>
+    <li>h = Height – Độ cao (m).</li>
   </ul>
 
-  <h3>Aircraft Application / Ứng dụng hàng không</h3>
+  <p>
+    If the height is unchanged, an increase in fluid velocity
+    is associated with a decrease in static pressure under
+    the stated ideal-flow assumptions.
+  </p>
+  <p>
+    Nếu độ cao không đổi, vận tốc chất lưu tăng đi kèm với
+    sự giảm áp suất tĩnh theo các giả thiết dòng chảy lý tưởng nêu trên.
+  </p>
 
-  <p>Bernoulli's Principle is one of the fundamental concepts used in introductory aerodynamics. It helps explain relationships between pressure and velocity in certain airflow conditions.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 185" role="img" aria-label="Bernoulli flow illustration">
+      <path d="M35 35 H155 Q210 35 245 65 Q280 95 330 65 Q365 35 485 35
+               V145 H365 Q280 145 245 115 Q210 85 155 115 H35 Z"
+            fill="#eaf4fc" stroke="#1769aa" stroke-width="2"/>
+      <path d="M55 90 H455" stroke="#1769aa" stroke-width="3"/>
+      <path d="M455 90 L440 80 M455 90 L440 100" stroke="#1769aa" stroke-width="3"/>
+      <text x="95" y="22" text-anchor="middle" font-size="13" fill="#102b4e">Lower velocity</text>
+      <text x="260" y="55" text-anchor="middle" font-size="13" fill="#102b4e">Higher velocity</text>
+      <text x="420" y="22" text-anchor="middle" font-size="13" fill="#102b4e">Lower velocity</text>
+      <text x="95" y="170" text-anchor="middle" font-size="12" fill="#63758a">Higher static pressure</text>
+      <text x="260" y="170" text-anchor="middle" font-size="12" fill="#63758a">Lower static pressure</text>
+      <text x="420" y="170" text-anchor="middle" font-size="12" fill="#63758a">Higher static pressure</text>
+    </svg>
+    <small>Idealised flow illustration – Minh họa dòng chảy lý tưởng.</small>
+  </div>
 
-  <p>Định luật Bernoulli là một trong những khái niệm nền tảng trong khí động học cơ bản. Định luật giúp giải thích mối quan hệ giữa áp suất và vận tốc trong một số điều kiện dòng khí.</p>
+  <h3>Aircraft application – Ứng dụng hàng không</h3>
+  <p>
+    Bernoulli's Principle is one of the concepts used to explain
+    pressure and velocity relationships in airflow around an aerofoil.
+    It is not, by itself, a complete explanation of lift.
+  </p>
+  <p>
+    Nguyên lý Bernoulli là một trong những khái niệm giúp giải thích
+    mối quan hệ giữa áp suất và vận tốc của dòng khí quanh cánh.
+    Tuy nhiên, nguyên lý này không phải là lời giải thích đầy đủ
+    duy nhất về lực nâng.
+  </p>
 
-  <div class="highlight">
-    <strong>Important clarification / Làm rõ quan trọng:</strong>
-    <p>In suitable flow conditions, an increase in flow velocity is associated with a decrease in static pressure along a streamline. However, aircraft lift cannot be fully explained by Bernoulli's Principle alone. Airfoil geometry, angle of attack, circulation and the overall flow field must also be considered.</p>
-    <p>Trong điều kiện dòng chảy phù hợp, vận tốc dòng khí tăng thường đi kèm với áp suất tĩnh giảm dọc theo đường dòng. Tuy nhiên, lực nâng máy bay không thể được giải thích đầy đủ chỉ bằng định luật Bernoulli. Cần xem xét cả hình dạng cánh, góc tấn, hoàn lưu và trường dòng chảy tổng thể.</p>
+  <div class="warning">
+    Real aircraft airflow can be compressible, viscous and affected
+    by turbulence, shock waves and boundary layers. The simplified
+    Bernoulli equation must not be applied without checking its assumptions.
+    <br><br>
+    Dòng khí thực tế quanh tàu bay có thể nén được, có độ nhớt và chịu
+    ảnh hưởng của nhiễu loạn, sóng xung kích và lớp biên. Không áp dụng
+    công thức Bernoulli đơn giản khi chưa kiểm tra các giả thiết.
   </div>
 </section>
 
-<section class="card">
-  <h2>7. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng máy bay</h2>
+<section>
+  <h2>11. Viscosity – Độ nhớt</h2>
+
+  <p>
+    Viscosity is a measure of a fluid's resistance to flow or
+    internal deformation.
+  </p>
+  <p>
+    Độ nhớt là đại lượng thể hiện khả năng chống lại sự chảy
+    hoặc biến dạng bên trong của chất lưu.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>High viscosity</h3>
+      <p>Greater resistance to flow.</p>
+      <p><em>Khả năng chống chảy lớn hơn.</em></p>
+      <p>Example: Thick syrup – Ví dụ: si-rô đặc.</p>
+    </div>
+    <div class="card">
+      <h3>Low viscosity</h3>
+      <p>Lower resistance to flow.</p>
+      <p><em>Khả năng chống chảy thấp hơn.</em></p>
+      <p>Example: Water – Ví dụ: nước.</p>
+    </div>
+  </div>
+
+  <h3>Effect of temperature – Ảnh hưởng của nhiệt độ</h3>
+  <p>
+    For most common liquids, viscosity decreases as temperature increases.
+    For gases, dynamic viscosity generally increases with temperature
+    over ordinary engineering ranges.
+  </p>
+  <p>
+    Đối với phần lớn chất lỏng thông dụng, độ nhớt giảm khi nhiệt độ tăng.
+    Đối với chất khí, độ nhớt động lực thường tăng khi nhiệt độ tăng
+    trong phạm vi kỹ thuật thông thường.
+  </p>
+
+  <div class="note">
+    In aircraft systems, fluid viscosity affects flow resistance,
+    lubrication and component operation. The specified fluid type
+    and operating temperature range must always be respected.
+    <br>
+    Trong các hệ thống tàu bay, độ nhớt ảnh hưởng đến sức cản dòng chảy,
+    bôi trơn và hoạt động của các bộ phận. Luôn tuân thủ loại chất lỏng
+    và dải nhiệt độ vận hành được quy định.
+  </div>
+</section>
+
+<section>
+  <h2>12. Aircraft Maintenance Applications</h2>
+  <p><em>Ứng dụng trong bảo dưỡng tàu bay</em></p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Hydraulic Systems</h3>
+      <p>
+        Pressure transmission, fluid properties, flow and viscosity
+        are important concepts in hydraulic systems.
+      </p>
+      <p><em>Truyền áp suất, tính chất chất lỏng, dòng chảy và độ nhớt
+      là các khái niệm quan trọng trong hệ thống thủy lực.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Pneumatic Systems</h3>
+      <p>
+        Gas pressure, compression, density and flow principles
+        help explain pneumatic operation.
+      </p>
+      <p><em>Áp suất khí, sự nén, khối lượng riêng và dòng chảy
+      giúp giải thích hoạt động của hệ thống khí nén.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Fuel Systems</h3>
+      <p>
+        Density, pressure, flow rate and viscosity are relevant
+        to fuel system principles.
+      </p>
+      <p><em>Khối lượng riêng, áp suất, lưu lượng và độ nhớt
+      liên quan đến nguyên lý hệ thống nhiên liệu.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Oil Systems</h3>
+      <p>
+        Viscosity, temperature and pressure influence lubrication
+        system behaviour.
+      </p>
+      <p><em>Độ nhớt, nhiệt độ và áp suất ảnh hưởng đến hoạt động
+      của hệ thống bôi trơn.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Airflow and Aerodynamics</h3>
+      <p>
+        Pressure, velocity, density and compressibility help explain
+        airflow around aircraft.
+      </p>
+      <p><em>Áp suất, vận tốc, khối lượng riêng và tính nén được
+      giúp giải thích dòng khí quanh tàu bay.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Cooling Systems</h3>
+      <p>
+        Fluid flow, heat transfer and viscosity are relevant
+        to cooling system principles.
+      </p>
+      <p><em>Dòng chảy, truyền nhiệt và độ nhớt liên quan đến
+      nguyên lý hệ thống làm mát.</em></p>
+    </div>
+  </div>
+
+  <div class="warning">
+    These are educational examples only. Actual aircraft system
+    pressure limits, fluid specifications, servicing procedures,
+    component identification and troubleshooting must come from
+    the applicable approved maintenance documentation.
+    <br><br>
+    Đây chỉ là các ví dụ học tập. Giới hạn áp suất, yêu cầu chất lỏng,
+    quy trình phục vụ, nhận dạng bộ phận và xử lý sự cố thực tế phải
+    căn cứ vào tài liệu bảo dưỡng được phê chuẩn áp dụng cho tàu bay.
+  </div>
+</section>
+
+<section>
+  <h2>13. Formula Summary – Tổng hợp công thức</h2>
 
   <table>
-    <tr>
-      <th>Aircraft system / Hệ thống máy bay</th>
-      <th>Fluid principle / Nguyên lý chất lưu</th>
-    </tr>
-    <tr>
-      <td>Hydraulic systems / Hệ thống thủy lực</td>
-      <td>Pressure transmission and Pascal's Principle / Truyền áp suất và định luật Pascal</td>
-    </tr>
-    <tr>
-      <td>Pneumatic systems / Hệ thống khí nén</td>
-      <td>Gas pressure, compressibility and flow / Áp suất khí, tính chịu nén và dòng chảy</td>
-    </tr>
-    <tr>
-      <td>Fuel systems / Hệ thống nhiên liệu</td>
-      <td>Fluid pressure, flow rate and density / Áp suất, lưu lượng và khối lượng riêng</td>
-    </tr>
-    <tr>
-      <td>Environmental Control System / Hệ thống điều hòa không khí</td>
-      <td>Airflow, pressure and thermodynamic properties / Dòng khí, áp suất và tính chất nhiệt động</td>
-    </tr>
-    <tr>
-      <td>Aircraft aerodynamics / Khí động học máy bay</td>
-      <td>Airflow, velocity and pressure / Dòng khí, vận tốc và áp suất</td>
-    </tr>
+    <tr><th>Quantity – Đại lượng</th><th>Formula – Công thức</th><th>SI Unit</th></tr>
+    <tr><td>Density – Khối lượng riêng</td><td>ρ = m / V</td><td>kg/m³</td></tr>
+    <tr><td>Specific gravity – Tỷ trọng</td><td>SG = ρ substance / ρ reference</td><td>Dimensionless</td></tr>
+    <tr><td>Pressure – Áp suất</td><td>P = F / A</td><td>Pa</td></tr>
+    <tr><td>Hydrostatic pressure increase</td><td>P = ρgh</td><td>Pa</td></tr>
+    <tr><td>Absolute pressure</td><td>Pabs = Pgauge + Patm</td><td>Pa</td></tr>
+    <tr><td>Hydraulic principle</td><td>F₁/A₁ = F₂/A₂</td><td>Pa</td></tr>
+    <tr><td>Buoyant force – Lực nổi</td><td>Fᵦ = ρgV</td><td>N</td></tr>
+    <tr><td>Flow rate – Lưu lượng</td><td>Q = V/t</td><td>m³/s</td></tr>
+    <tr><td>Flow rate through area</td><td>Q = Av</td><td>m³/s</td></tr>
+    <tr><td>Continuity equation</td><td>A₁v₁ = A₂v₂</td><td>—</td></tr>
+    <tr><td>Bernoulli equation</td><td>P + ½ρv² + ρgh = Constant</td><td>Pa</td></tr>
   </table>
 
-  <div class="highlight">
-    <strong>Maintenance reminder / Nhắc nhở bảo dưỡng:</strong>
-    <p>This lesson provides basic scientific knowledge only. Actual aircraft maintenance, pressure testing, servicing and troubleshooting must follow the applicable approved maintenance data.</p>
-    <p>Bài học chỉ cung cấp kiến thức khoa học cơ bản. Công việc bảo dưỡng, thử áp suất, phục vụ kỹ thuật và xử lý sự cố thực tế phải tuân thủ tài liệu bảo dưỡng được phê chuẩn tương ứng.</p>
+  <div class="note">
+    Always check the assumptions behind an equation, use consistent
+    SI units and distinguish absolute pressure from gauge pressure.
+    <br>
+    Luôn kiểm tra giả thiết của công thức, sử dụng đơn vị SI nhất quán
+    và phân biệt áp suất tuyệt đối với áp suất dư.
   </div>
 </section>
 
-<section class="card">
-  <h2>8. Knowledge Check / Kiểm tra kiến thức</h2>
-  <p>Choose the best answer. / Chọn đáp án đúng nhất.</p>
+<section>
+  <h2>14. Knowledge Check – Kiểm tra kiến thức</h2>
+
+  <p>
+    Answer all 10 questions. Select one correct answer for each question.
+    <br>
+    <em>Trả lời 10 câu hỏi. Chọn một đáp án đúng cho mỗi câu.</em>
+  </p>
+
+  <strong>Progress – Tiến độ:</strong>
+  <div class="progress-container"><div id="progress"></div></div>
+  <p id="progressText">0 / 10 questions answered</p>
 
   <form id="quizForm">
 
-    <div class="quiz-question">
-      <p>Question 1. What is the SI unit of pressure?<br>Câu 1. Đơn vị SI của áp suất là gì?</p>
-      <label><input type="radio" name="q1" value="a"> A. Newton (N)</label>
-      <label><input type="radio" name="q1" value="b"> B. Pascal (Pa)</label>
-      <label><input type="radio" name="q1" value="c"> C. Joule (J)</label>
-      <label><input type="radio" name="q1" value="d"> D. Watt (W)</label>
-      <div id="feedback1"></div>
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Density = mass / volume = 8 / 0.01 = 800 kg/m³.">
+      <p>1. A liquid has a mass of 8 kg and a volume of 0.01 m³. What is its density?</p>
+      <label><input type="radio" name="q1" value="a"> A. 80 kg/m³</label>
+      <label><input type="radio" name="q1" value="b"> B. 800 kg/m³</label>
+      <label><input type="radio" name="q1" value="c"> C. 8,000 kg/m³</label>
+      <label><input type="radio" name="q1" value="d"> D. 0.8 kg/m³</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 2. Which principle explains pressure transmission through an enclosed fluid?<br>Câu 2. Nguyên lý nào giải thích sự truyền áp suất trong chất lưu kín?</p>
-      <label><input type="radio" name="q2" value="a"> A. Newton's First Law / Định luật I Newton</label>
-      <label><input type="radio" name="q2" value="b"> B. Bernoulli's Principle / Định luật Bernoulli</label>
-      <label><input type="radio" name="q2" value="c"> C. Pascal's Principle / Định luật Pascal</label>
-      <label><input type="radio" name="q2" value="d"> D. Ohm's Law / Định luật Ohm</label>
-      <div id="feedback2"></div>
+    <div class="quiz-question" data-answer="c"
+      data-explanation="Specific gravity = 800 / 1000 = 0.8.">
+      <p>2. A liquid has a density of 800 kg/m³. If water density is 1000 kg/m³, what is its specific gravity?</p>
+      <label><input type="radio" name="q2" value="a"> A. 8</label>
+      <label><input type="radio" name="q2" value="b"> B. 1.25</label>
+      <label><input type="radio" name="q2" value="c"> C. 0.8</label>
+      <label><input type="radio" name="q2" value="d"> D. 800</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 3. For steady incompressible flow, what happens to average velocity when the flow area decreases?<br>Câu 3. Với dòng chảy ổn định không nén được, vận tốc trung bình thay đổi thế nào khi tiết diện giảm?</p>
-      <label><input type="radio" name="q3" value="a"> A. It increases / Tăng lên</label>
-      <label><input type="radio" name="q3" value="b"> B. It decreases / Giảm xuống</label>
-      <label><input type="radio" name="q3" value="c"> C. It remains constant / Không đổi</label>
-      <label><input type="radio" name="q3" value="d"> D. It becomes zero / Bằng không</label>
-      <div id="feedback3"></div>
+    <div class="quiz-question" data-answer="a"
+      data-explanation="Pressure = force / area = 200 / 0.02 = 10,000 Pa.">
+      <p>3. A force of 200 N acts on an area of 0.02 m². What is the pressure?</p>
+      <label><input type="radio" name="q3" value="a"> A. 10,000 Pa</label>
+      <label><input type="radio" name="q3" value="b"> B. 1,000 Pa</label>
+      <label><input type="radio" name="q3" value="c"> C. 100 Pa</label>
+      <label><input type="radio" name="q3" value="d"> D. 20,000 Pa</label>
+      <div class="feedback"></div>
     </div>
 
-    <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
-    <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
+    <div class="quiz-question" data-answer="d"
+      data-explanation="Absolute pressure = gauge pressure + atmospheric pressure = 200 + 100 = 300 kPa.">
+      <p>4. Gauge pressure is 200 kPa and atmospheric pressure is 100 kPa. What is absolute pressure?</p>
+      <label><input type="radio" name="q4" value="a"> A. 100 kPa</label>
+      <label><input type="radio" name="q4" value="b"> B. 200 kPa</label>
+      <label><input type="radio" name="q4" value="c"> C. 250 kPa</label>
+      <label><input type="radio" name="q4" value="d"> D. 300 kPa</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Pascal's Law states that pressure applied to an enclosed fluid is transmitted undiminished throughout the fluid.">
+      <p>5. What does Pascal's Law describe?</p>
+      <label><input type="radio" name="q5" value="a"> A. Density changes with volume</label>
+      <label><input type="radio" name="q5" value="b"> B. Transmission of applied pressure in an enclosed fluid</label>
+      <label><input type="radio" name="q5" value="c"> C. Heat transfer in gases</label>
+      <label><input type="radio" name="q5" value="d"> D. Conservation of electrical charge</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="F₂ = F₁ × A₂ / A₁ = 100 × 10 / 2 = 500 N.">
+      <p>6. A hydraulic system has A₁ = 2 cm², A₂ = 10 cm² and F₁ = 100 N. What is the ideal output force?</p>
+      <label><input type="radio" name="q6" value="a"> A. 20 N</label>
+      <label><input type="radio" name="q6" value="b"> B. 100 N</label>
+      <label><input type="radio" name="q6" value="c"> C. 500 N</label>
+      <label><input type="radio" name="q6" value="d"> D. 1,000 N</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a"
+      data-explanation="Buoyant force = density × g × displaced volume = 1000 × 9.81 × 0.002 = 19.62 N.">
+      <p>7. An object displaces 0.002 m³ of water. What is the buoyant force? Use water density = 1000 kg/m³ and g = 9.81 m/s².</p>
+      <label><input type="radio" name="q7" value="a"> A. 19.62 N</label>
+      <label><input type="radio" name="q7" value="b"> B. 2 N</label>
+      <label><input type="radio" name="q7" value="c"> C. 981 N</label>
+      <label><input type="radio" name="q7" value="d"> D. 1.962 N</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="d"
+      data-explanation="For steady incompressible flow, v₂ = A₁v₁/A₂ = 0.02 × 3 / 0.01 = 6 m/s.">
+      <p>8. A₁ = 0.02 m², v₁ = 3 m/s and A₂ = 0.01 m². What is v₂ for steady incompressible flow?</p>
+      <label><input type="radio" name="q8" value="a"> A. 1.5 m/s</label>
+      <label><input type="radio" name="q8" value="b"> B. 3 m/s</label>
+      <label><input type="radio" name="q8" value="c"> C. 4 m/s</label>
+      <label><input type="radio" name="q8" value="d"> D. 6 m/s</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Under Bernoulli's ideal-flow assumptions at unchanged height, higher velocity is associated with lower static pressure.">
+      <p>9. Under Bernoulli's ideal-flow assumptions at unchanged height, what happens to static pressure when velocity increases?</p>
+      <label><input type="radio" name="q9" value="a"> A. It always increases</label>
+      <label><input type="radio" name="q9" value="b"> B. It decreases</label>
+      <label><input type="radio" name="q9" value="c"> C. It remains unchanged in all cases</label>
+      <label><input type="radio" name="q9" value="d"> D. It becomes zero</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="For most common liquids, viscosity decreases as temperature increases.">
+      <p>10. What normally happens to the viscosity of most common liquids when temperature increases?</p>
+      <label><input type="radio" name="q10" value="a"> A. It always becomes infinite</label>
+      <label><input type="radio" name="q10" value="b"> B. It remains exactly constant</label>
+      <label><input type="radio" name="q10" value="c"> C. It decreases</label>
+      <label><input type="radio" name="q10" value="d"> D. It always doubles</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit Answers</button>
+    <button type="button" onclick="resetQuiz()">Try Again</button>
   </form>
 
-  <div id="result"></div>
+  <div id="result" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2>9. Lesson Summary / Tổng kết bài học</h2>
+<section>
+  <h2>15. References and Further Study</h2>
+  <ol>
+    <li>
+      EASA Part-66, Appendix I – Basic Knowledge Requirements,
+      Module 2: Physics.
+      <br>
+      <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules"
+         target="_blank" rel="noopener">EASA Easy Access Rules</a>
+    </li>
+    <li>
+      FAA Aviation Mechanic General, Airframe, and Powerplant
+      Airman Certification Standards.
+      <br>
+      <a href="https://www.faa.gov/training_testing/testing/acs"
+         target="_blank" rel="noopener">FAA Aviation Mechanic ACS</a>
+    </li>
+    <li>
+      FAA Aviation Maintenance Technician Handbook – General.
+      <br>
+      <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+         target="_blank" rel="noopener">FAA Aviation Handbooks</a>
+    </li>
+  </ol>
 
-  <ul>
-    <li>Liquids and gases are fluids. / Chất lỏng và chất khí đều là chất lưu.</li>
-    <li>Pressure is force per unit area. / Áp suất là lực trên một đơn vị diện tích.</li>
-    <li>Pascal's Principle explains pressure transmission in an enclosed fluid. / Định luật Pascal giải thích sự truyền áp suất trong chất lưu kín.</li>
-    <li>Fluid flow can be laminar or turbulent. / Dòng chảy có thể là dòng tầng hoặc dòng rối.</li>
-    <li>The continuity equation relates flow area and velocity for incompressible flow. / Phương trình liên tục liên hệ tiết diện và vận tốc trong dòng chảy không nén được.</li>
-    <li>Bernoulli's Principle relates pressure, velocity and height under specified conditions. / Định luật Bernoulli liên hệ áp suất, vận tốc và độ cao trong các điều kiện xác định.</li>
-  </ul>
-
-  <div class="highlight">
-    <strong>Key Formulas / Các công thức cần nhớ:</strong>
-    <div class="formula">P = F / A</div>
-    <div class="formula">P = ρ × g × h</div>
-    <div class="formula">F₁ / A₁ = F₂ / A₂</div>
-    <div class="formula">Q = A × v</div>
-    <div class="formula">A₁ × v₁ = A₂ × v₂</div>
-    <div class="formula">P + ½ρv² + ρgh = constant</div>
+  <div class="warning">
+    This is an independent educational resource. It is not an
+    EASA-approved or FAA-approved training course and does not
+    replace official regulatory material.
   </div>
-</section>
-
-<section class="card">
-  <h2>Next Lesson / Bài học tiếp theo</h2>
-  <h3>Lesson 2.4 – Thermodynamics / Nhiệt động lực học</h3>
-  <p>Explore temperature, heat, thermal expansion and gas laws.</p>
-  <p>Tìm hiểu về nhiệt độ, nhiệt lượng, sự giãn nở vì nhiệt và các định luật chất khí.</p>
-  <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
-    Back to Module 2 / Quay lại Module 2 →
-  </a>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
-  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
-  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
-  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
-  <p><a href="../index.html">Home / Trang chủ</a></p>
+  AVIATION TRAINING BY BA VUONG
+  <br>
+  Aircraft Maintenance Knowledge and Training
 </footer>
 
 <script>
-const answers = {
-  q1: "b",
-  q2: "c",
-  q3: "a"
-};
+const questions = document.querySelectorAll(".quiz-question");
+const totalQuestions = questions.length;
 
-const explanations = {
-  q1: "Correct. Pressure is measured in Pascal (Pa). 1 Pa = 1 N/m². / Chính xác. Áp suất được đo bằng Pascal.",
-  q2: "Correct. Pascal's Principle describes pressure transmission in an enclosed fluid. / Chính xác. Định luật Pascal mô tả sự truyền áp suất trong chất lưu kín.",
-  q3: "Correct. From Q = A × v, velocity increases when area decreases and flow rate remains constant. / Chính xác. Theo Q = A × v, vận tốc tăng khi tiết diện giảm và lưu lượng không đổi."
-};
+function updateProgress(){
+  let answered = 0;
 
-function checkAnswers() {
-  let score = 0;
-  let unanswered = 0;
-
-  for (let i = 1; i <= 3; i++) {
-    const question = "q" + i;
+  questions.forEach((question,index)=>{
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      'input[name="q'+(index+1)+'"]:checked'
     );
-    const feedback = document.getElementById("feedback" + i);
+    if(selected) answered++;
+  });
 
-    if (!selected) {
-      unanswered++;
-      feedback.innerHTML =
-        '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
-    } else if (selected.value === answers[question]) {
-      score++;
-      feedback.innerHTML =
-        '<p class="correct">Correct! ' + explanations[question] + '</p>';
-    } else {
-      feedback.innerHTML =
-        '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
+  document.getElementById("progress").style.width =
+    (answered/totalQuestions*100)+"%";
+
+  document.getElementById("progressText").textContent =
+    answered+" / "+totalQuestions+" questions answered";
+}
+
+document.querySelectorAll('#quizForm input').forEach(input=>{
+  input.addEventListener("change",updateProgress);
+});
+
+function submitQuiz(){
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((question,index)=>{
+    const number = index+1;
+    const selected = document.querySelector(
+      'input[name="q'+number+'"]:checked'
+    );
+
+    const correct = question.dataset.answer;
+    const feedback = question.querySelector(".feedback");
+
+    if(!selected){
+      feedback.textContent =
+        "Not answered. "+question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+      return;
     }
-  }
 
+    answered++;
+
+    if(selected.value===correct){
+      score++;
+      feedback.textContent =
+        "Correct! "+question.dataset.explanation;
+      feedback.className = "feedback correct";
+    }else{
+      feedback.textContent =
+        "Incorrect. Correct answer: "+correct.toUpperCase()+". "+
+        question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+    }
+  });
+
+  const percentage = Math.round(score/totalQuestions*100);
   const result = document.getElementById("result");
+
   result.style.display = "block";
 
-  if (unanswered > 0) {
-    result.innerHTML =
-      "<strong>Please answer all questions.</strong><br>" +
-      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
-  } else {
-    result.innerHTML =
-      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
-      "<p>" + (score === 3
-        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
-        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
-      "</p>";
-  }
+  const message = percentage>=75
+    ? "Good result! You have achieved the practice benchmark."
+    : "Please review the lesson and try again.";
+
+  result.innerHTML =
+    "<h3>Assessment Result</h3>"+
+    "<p><strong>Score: "+score+" / "+totalQuestions+"</strong></p>"+
+    "<p><strong>Percentage: "+percentage+"%</strong></p>"+
+    "<p>"+message+"</p>"+
+    "<p>Questions answered: "+answered+" / "+totalQuestions+"</p>"+
+    "<small>The 75% benchmark is for practice only. It is not an official EASA or FAA pass mark.</small>";
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function resetQuiz() {
+function resetQuiz(){
   document.getElementById("quizForm").reset();
 
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("feedback" + i).innerHTML = "";
-  }
+  questions.forEach(question=>{
+    const feedback = question.querySelector(".feedback");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
 
   document.getElementById("result").style.display = "none";
+  updateProgress();
+
+  document.getElementById("quizForm").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
 }
+
+updateProgress();
 </script>
 
 </body>
