@@ -4,259 +4,659 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 - Formula Summary | Aviation Training</title>
+<title>Module 1 - Mathematics Formula Summary | Aviation Training by Ba Vuong</title>
+
 <style>
 :root {
-  --navy:#102b4e;
-  --blue:#2878c8;
-  --light:#eaf4fc;
-  --text:#26384a;
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #243447;
+  --muted: #60758a;
+  --border: #d8e4ef;
+  --green: #e8f5ee;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--text);background:#f4f7fb}
-header{background:var(--navy);padding:18px 6%}
-header a{color:white;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(120deg,#102b4e,#23649c);color:white;padding:38px 6%}
-.hero h1{margin:0 0 8px;font-size:29px}
-.container{max-width:1000px;margin:30px auto;padding:0 20px}
-.card{background:white;padding:24px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
-h3{color:var(--blue)}
-.formula{background:var(--light);padding:13px 17px;border-radius:7px;margin:12px 0;font-weight:bold;overflow-wrap:anywhere}
-.example{background:#f7faff;border-left:4px solid var(--blue);padding:12px 18px;margin:15px 0}
-table{width:100%;border-collapse:collapse;margin:15px 0}
-th,td{border:1px solid #d8e2ed;padding:10px;text-align:left}
-th{background:var(--light);color:var(--navy)}
-.note{background:#fff6df;padding:15px;border-radius:8px}
-a.button{display:inline-block;background:var(--blue);color:white;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:bold}
-footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:45px}
-@media(max-width:600px){.hero h1{font-size:24px}.card{padding:18px}th,td{font-size:13px;padding:7px}}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fc;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+header {
+  background: linear-gradient(120deg, var(--navy), #1c568b);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 5px 0;
+  color: #e4f1ff;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+nav {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+.section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(16,43,78,0.04);
+}
+
+.section h2 {
+  color: var(--navy);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.section h3 {
+  color: #1c568b;
+  margin-top: 22px;
+}
+
+.formula {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.formula strong {
+  color: var(--navy);
+}
+
+.equation {
+  display: block;
+  font-size: 19px;
+  font-weight: bold;
+  color: #174d80;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.explain {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+}
+
+tr:nth-child(even) { background: #f7fafd; }
+
+.note {
+  background: #fff8e8;
+  border-left: 4px solid #d99a22;
+  padding: 13px 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.info {
+  background: var(--green);
+  border-left: 4px solid #39966a;
+  padding: 13px 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.resource-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.resource {
+  background: var(--light);
+  padding: 17px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.resource a {
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 35px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 22px; }
+  .section { padding: 16px; }
+  table { font-size: 12px; }
+  th, td { padding: 7px; }
+  .equation { font-size: 17px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+  <h1>MODULE 1 – MATHEMATICS</h1>
+  <p>FORMULA SUMMARY | B1.1 & B2 BASIC TRAINING</p>
+  <p>Aviation Training by Ba Vuong</p>
 </header>
 
-<section class="hero">
-<h1>MODULE 1 – FORMULA SUMMARY</h1>
-<p>MATHEMATICS | BASIC B1.1 / B2</p>
-<p>BẢNG TỔNG HỢP CÔNG THỨC TOÁN HỌC</p>
-</section>
+<div class="container">
 
-<main class="container">
+<nav>
+  <a href="../module-1.html">← Back to Module 1</a>
+</nav>
 
-<section class="card">
-<h2>Introduction / Giới thiệu</h2>
-<p>This page provides a quick reference to the main mathematical formulas covered in Module 1.</p>
-<p>Trang này tổng hợp các công thức toán học chính được đề cập trong Module 1, giúp học viên tra cứu nhanh trong quá trình học tập.</p>
-<p><strong>Learning approach:</strong> Understand the formula, identify the known values, select the correct units and check the result.</p>
-<p><strong>Phương pháp học:</strong> Hiểu công thức, xác định dữ liệu đã biết, chọn đúng đơn vị và kiểm tra kết quả.</p>
-</section>
-
-<section class="card">
-<h2>1. Arithmetic / Số học</h2>
-
-<h3>Basic Operations / Các phép tính cơ bản</h3>
-<div class="formula">Addition: a + b</div>
-<div class="formula">Subtraction: a − b</div>
-<div class="formula">Multiplication: a × b</div>
-<div class="formula">Division: a ÷ b, where b ≠ 0</div>
-
-<h3>Percentage / Phần trăm</h3>
-<div class="formula">Percentage = (Part / Total) × 100%</div>
-<div class="formula">Percentage change = [(New − Original) / Original] × 100%</div>
-
-<h3>Ratio / Tỷ số</h3>
-<div class="formula">Ratio = a : b</div>
-
-<h3>Unit Conversions / Chuyển đổi đơn vị</h3>
-<table>
-<tr><th>Conversion</th><th>Equivalent</th></tr>
-<tr><td>1 metre (m)</td><td>100 centimetres (cm)</td></tr>
-<tr><td>1 metre (m)</td><td>1,000 millimetres (mm)</td></tr>
-<tr><td>1 kilogram (kg)</td><td>1,000 grams (g)</td></tr>
-<tr><td>1 hour (h)</td><td>60 minutes (min)</td></tr>
-<tr><td>1 minute (min)</td><td>60 seconds (s)</td></tr>
-</table>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>28 V reduced to 27.4 V.</p>
-<p>Difference = 28 − 27.4 = 0.6 V</p>
-<p>Percentage reduction = (0.6 / 28) × 100 ≈ 2.14%</p>
-</div>
-</section>
-
-<section class="card">
-<h2>2. Algebra / Đại số</h2>
-
-<h3>Basic Equations / Phương trình cơ bản</h3>
-<div class="formula">If a + x = b, then x = b − a</div>
-<div class="formula">If a × x = b, then x = b / a (a ≠ 0)</div>
-
-<h3>Ohm's Law / Định luật Ohm</h3>
-<div class="formula">V = I × R</div>
-<div class="formula">I = V / R</div>
-<div class="formula">R = V / I</div>
-
-<p>Where / Trong đó:</p>
-<ul>
-<li>V = Voltage (V) / Điện áp</li>
-<li>I = Current (A) / Dòng điện</li>
-<li>R = Resistance (Ω) / Điện trở</li>
-</ul>
-
-<h3>Electrical Power / Công suất điện</h3>
-<div class="formula">P = V × I</div>
-<p>P = Power (W) / Công suất (W).</p>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>V = 28 V and R = 7 Ω.</p>
-<p>I = V / R = 28 / 7 = 4 A</p>
-<p>P = V × I = 28 × 4 = 112 W</p>
-</div>
-</section>
-
-<section class="card">
-<h2>3. Geometry and Mensuration / Hình học và đo lường</h2>
-
-<h3>Rectangle / Hình chữ nhật</h3>
-<div class="formula">Area = Length × Width</div>
-<div class="formula">Perimeter = 2 × (Length + Width)</div>
-
-<h3>Triangle / Hình tam giác</h3>
-<div class="formula">Area = ½ × Base × Height</div>
-
-<h3>Circle / Hình tròn</h3>
-<div class="formula">Circumference = 2 × π × r = π × d</div>
-<div class="formula">Area = π × r²</div>
-
-<h3>Rectangular Volume / Thể tích hình hộp chữ nhật</h3>
-<div class="formula">Volume = Length × Width × Height</div>
-
-<h3>Useful Unit Conversions / Chuyển đổi đơn vị quan trọng</h3>
-<table>
-<tr><th>Unit</th><th>Equivalent</th></tr>
-<tr><td>1 m²</td><td>10,000 cm²</td></tr>
-<tr><td>1 m³</td><td>1,000 litres (L)</td></tr>
-<tr><td>1 litre (L)</td><td>1,000 cm³</td></tr>
-</table>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Container dimensions: 400 × 300 × 200 mm.</p>
-<p>Volume = 400 × 300 × 200 = 24,000,000 mm³</p>
-<p>Since 1 L = 1,000,000 mm³:</p>
-<p>Volume = <strong>24 L</strong></p>
-</div>
-</section>
-
-<section class="card">
-<h2>4. Trigonometry / Lượng giác</h2>
-
-<h3>SOH – CAH – TOA</h3>
-<div class="formula">sin θ = Opposite / Hypotenuse</div>
-<div class="formula">cos θ = Adjacent / Hypotenuse</div>
-<div class="formula">tan θ = Opposite / Adjacent</div>
-
-<h3>Pythagorean Theorem / Định lý Pythagoras</h3>
-<div class="formula">a² + b² = c²</div>
-<p>Where c is the hypotenuse / Trong đó c là cạnh huyền.</p>
-
-<h3>Vector Components / Thành phần vectơ</h3>
-<div class="formula">Fx = F × cos θ</div>
-<div class="formula">Fy = F × sin θ</div>
-<p>Assuming θ is measured from the horizontal axis.</p>
-<p>Giả sử góc θ được đo từ trục ngang.</p>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Opposite = 3 cm, Adjacent = 4 cm.</p>
-<p>Hypotenuse = √(3² + 4²) = 5 cm</p>
-<p>sin θ = 3 / 5 = 0.6</p>
-<p>cos θ = 4 / 5 = 0.8</p>
-<p>tan θ = 3 / 4 = 0.75</p>
+<div class="section">
+  <h2>How to Use This Formula Summary</h2>
+  <p><strong>English:</strong> This page provides a quick reference to the main mathematical formulas and concepts covered in Module 1.</p>
+  <p><strong>Tiếng Việt:</strong> Trang này tổng hợp các công thức và kiến thức toán học chính trong Module 1, giúp học viên ôn tập nhanh và tra cứu khi làm bài tập.</p>
+  <div class="info">
+    The formulas are learning references. Always use approved aircraft maintenance data, tools and procedures when performing actual maintenance.
+    <br>
+    Đây là tài liệu tham khảo phục vụ học tập. Khi thực hiện bảo dưỡng thực tế, luôn sử dụng dữ liệu, dụng cụ và quy trình bảo dưỡng được phê chuẩn.
+  </div>
 </div>
 
-<div class="note">
-<strong>Calculator note / Lưu ý máy tính:</strong>
-<p>Check whether your calculator is set to DEG (degrees) or RAD (radians). For the angle examples in this lesson, use DEG.</p>
-<p>Kiểm tra máy tính đang ở chế độ DEG (độ) hay RAD (radian). Các ví dụ góc trong bài học này sử dụng DEG.</p>
+<!-- 1.1 ARITHMETIC -->
+<div class="section">
+  <h2>1.1 Arithmetic – Số học</h2>
+
+  <h3>Basic Operations – Các phép tính cơ bản</h3>
+  <div class="formula">
+    <span class="equation">a + b = c</span>
+    Addition – Phép cộng
+  </div>
+  <div class="formula">
+    <span class="equation">a − b = c</span>
+    Subtraction – Phép trừ
+  </div>
+  <div class="formula">
+    <span class="equation">a × b = c</span>
+    Multiplication – Phép nhân
+  </div>
+  <div class="formula">
+    <span class="equation">a ÷ b = c, &nbsp; b ≠ 0</span>
+    Division – Phép chia
+  </div>
+
+  <h3>Fractions – Phân số</h3>
+  <div class="formula">
+    <span class="equation">a/b + c/d = (ad + bc)/bd</span>
+    Addition of fractions – Cộng phân số
+  </div>
+  <div class="formula">
+    <span class="equation">a/b − c/d = (ad − bc)/bd</span>
+    Subtraction of fractions – Trừ phân số
+  </div>
+  <div class="formula">
+    <span class="equation">(a/b) × (c/d) = ac/bd</span>
+    Multiplication of fractions – Nhân phân số
+  </div>
+  <div class="formula">
+    <span class="equation">(a/b) ÷ (c/d) = ad/bc</span>
+    Division of fractions – Chia phân số, với b, c, d khác 0.
+  </div>
+
+  <h3>Ratio and Proportion – Tỷ số và tỷ lệ</h3>
+  <div class="formula">
+    <span class="equation">Ratio = a : b = a/b</span>
+    Tỷ số giữa hai đại lượng.
+  </div>
+  <div class="formula">
+    <span class="equation">a/b = c/d → ad = bc</span>
+    Proportion – Hai tỷ lệ bằng nhau.
+  </div>
+
+  <h3>Percentage – Phần trăm</h3>
+  <div class="formula">
+    <span class="equation">Percentage = (Part / Total) × 100%</span>
+    Tỷ lệ phần trăm = (Phần / Tổng) × 100%.
+  </div>
+  <div class="formula">
+    <span class="equation">Percentage Change = [(New − Original) / Original] × 100%</span>
+    Phần trăm thay đổi so với giá trị ban đầu.
+  </div>
+
+  <h3>Average – Giá trị trung bình</h3>
+  <div class="formula">
+    <span class="equation">Average = Sum of values / Number of values</span>
+    Trung bình cộng = Tổng các giá trị / Số lượng giá trị.
+  </div>
+
+  <h3>Powers and Roots – Lũy thừa và căn</h3>
+  <div class="formula">
+    <span class="equation">a² = a × a</span>
+    Square – Bình phương.
+  </div>
+  <div class="formula">
+    <span class="equation">a³ = a × a × a</span>
+    Cube – Lập phương.
+  </div>
+  <div class="formula">
+    <span class="equation">√a = b → b² = a</span>
+    Square root – Căn bậc hai.
+  </div>
+  <div class="formula">
+    <span class="equation">∛a = b → b³ = a</span>
+    Cube root – Căn bậc ba.
+  </div>
 </div>
-</section>
 
-<section class="card">
-<h2>5. Graphs and Basic Statistics / Đồ thị và thống kê cơ bản</h2>
+<!-- 1.2 ALGEBRA -->
+<div class="section">
+  <h2>1.2 Algebra – Đại số</h2>
 
-<h3>Mean / Giá trị trung bình</h3>
-<div class="formula">Mean = Sum of all values / Number of values</div>
+  <h3>Basic Algebra – Đại số cơ bản</h3>
+  <div class="formula">
+    <span class="equation">ax + b = c</span>
+    <span class="equation">x = (c − b) / a, &nbsp; a ≠ 0</span>
+    Solving a simple linear equation – Giải phương trình bậc nhất đơn giản.
+  </div>
 
-<h3>Median / Trung vị</h3>
-<p>The middle value after arranging data in ascending order.</p>
-<p>Giá trị nằm giữa sau khi sắp xếp dữ liệu theo thứ tự tăng dần.</p>
+  <h3>Rearranging Formulae – Biến đổi công thức</h3>
+  <div class="formula">
+    <span class="equation">y = mx + c</span>
+    <span class="equation">m = (y − c) / x, &nbsp; x ≠ 0</span>
+    Rearranging a formula to make a different variable the subject.
+    <br>
+    Biến đổi công thức để tìm một đại lượng khác.
+  </div>
 
-<h3>Mode / Yếu vị</h3>
-<p>The value that occurs most frequently.</p>
-<p>Giá trị xuất hiện với tần suất cao nhất.</p>
-
-<h3>Range / Khoảng biến thiên</h3>
-<div class="formula">Range = Maximum value − Minimum value</div>
-
-<h3>Graph Reading / Đọc biểu đồ</h3>
-<ul>
-<li>X-axis: Horizontal axis / Trục ngang.</li>
-<li>Y-axis: Vertical axis / Trục đứng.</li>
-<li>Line graph: Changes over time / Biểu đồ đường: Thay đổi theo thời gian.</li>
-<li>Bar chart: Comparison between categories / Biểu đồ cột: So sánh giữa các nhóm.</li>
-<li>Pie chart: Proportions of a total / Biểu đồ tròn: Tỷ lệ trong tổng thể.</li>
-</ul>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Data: 40, 42, 41, 45, 42</p>
-<p>Sorted data: 40, 41, 42, 42, 45</p>
-<p>Mean = 42</p>
-<p>Median = 42</p>
-<p>Mode = 42</p>
-<p>Range = 45 − 40 = 5</p>
+  <h3>Useful Engineering Relationships – Quan hệ kỹ thuật cơ bản</h3>
+  <div class="formula">
+    <span class="equation">V = I × R</span>
+    Ohm's Law – Định luật Ohm.
+  </div>
+  <div class="formula">
+    <span class="equation">P = V × I</span>
+    Electrical Power – Công suất điện.
+  </div>
+  <div class="formula">
+    <span class="equation">Distance = Speed × Time</span>
+    <span class="equation">d = v × t</span>
+    Quãng đường = Vận tốc × Thời gian.
+  </div>
+  <div class="note">
+    Engineering relationships in this section are supplementary applications for learning. They are not a replacement for the relevant technical training in other modules.
+    <br>
+    Các công thức kỹ thuật ở đây là nội dung ứng dụng bổ trợ, không thay thế các module kỹ thuật chuyên sâu.
+  </div>
 </div>
-</section>
 
-<section class="card">
-<h2>6. Study Tips / Hướng dẫn học tập</h2>
-<ol>
-<li>Understand the meaning of each symbol.</li>
-<li>Write down the known values before calculating.</li>
-<li>Check units before using a formula.</li>
-<li>Show calculation steps clearly.</li>
-<li>Check whether the final answer is reasonable.</li>
-</ol>
-<p><strong>Gợi ý học tập:</strong></p>
-<ol>
-<li>Hiểu ý nghĩa của từng ký hiệu.</li>
-<li>Ghi lại các dữ liệu đã biết trước khi tính toán.</li>
-<li>Kiểm tra đơn vị trước khi sử dụng công thức.</li>
-<li>Trình bày rõ các bước tính toán.</li>
-<li>Kiểm tra tính hợp lý của kết quả cuối cùng.</li>
-</ol>
-</section>
+<!-- 1.3 GEOMETRY -->
+<div class="section">
+  <h2>1.3 Geometry and Mensuration – Hình học và đo lường</h2>
 
-<section class="card note">
-<h2>Important Disclaimer / Tuyên bố quan trọng</h2>
-<p>This formula summary is an educational reference for Basic B1.1/B2 Mathematics. It is not approved aircraft maintenance data, engineering design data or a substitute for approved maintenance procedures.</p>
-<p>Bảng công thức này là tài liệu tham khảo phục vụ đào tạo Toán học cơ bản B1.1/B2. Đây không phải dữ liệu bảo dưỡng tàu bay, dữ liệu thiết kế kỹ thuật được phê chuẩn hoặc tài liệu thay thế cho các quy trình bảo dưỡng được phê chuẩn.</p>
-</section>
+  <h3>Perimeter – Chu vi</h3>
+  <div class="formula">
+    <span class="equation">Rectangle: P = 2(l + w)</span>
+    Hình chữ nhật.
+  </div>
+  <div class="formula">
+    <span class="equation">Square: P = 4a</span>
+    Hình vuông.
+  </div>
+  <div class="formula">
+    <span class="equation">Circle: C = 2πr = πd</span>
+    Đường tròn.
+  </div>
 
-<p><a class="button" href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+  <h3>Area – Diện tích</h3>
+  <div class="formula">
+    <span class="equation">Rectangle: A = l × w</span>
+    Hình chữ nhật.
+  </div>
+  <div class="formula">
+    <span class="equation">Square: A = a²</span>
+    Hình vuông.
+  </div>
+  <div class="formula">
+    <span class="equation">Triangle: A = ½ × b × h</span>
+    Hình tam giác.
+  </div>
+  <div class="formula">
+    <span class="equation">Circle: A = πr²</span>
+    Hình tròn.
+  </div>
+  <div class="formula">
+    <span class="equation">Parallelogram: A = b × h</span>
+    Hình bình hành.
+  </div>
+  <div class="formula">
+    <span class="equation">Trapezium: A = ½(a + b)h</span>
+    Hình thang, trong đó a và b là hai cạnh song song.
+  </div>
 
-</main>
+  <h3>Volume – Thể tích</h3>
+  <div class="formula">
+    <span class="equation">Rectangular Solid: V = l × w × h</span>
+    Khối hộp chữ nhật.
+  </div>
+  <div class="formula">
+    <span class="equation">Cube: V = a³</span>
+    Hình lập phương.
+  </div>
+  <div class="formula">
+    <span class="equation">Cylinder: V = πr²h</span>
+    Hình trụ.
+  </div>
+</div>
+
+<!-- 1.4 GRAPHICAL REPRESENTATION -->
+<div class="section">
+  <h2>1.4 Graphical Representation – Biểu diễn đồ thị</h2>
+
+  <h3>Cartesian Coordinates – Hệ tọa độ Descartes</h3>
+  <div class="formula">
+    <span class="equation">(x, y)</span>
+    A point is identified by its horizontal coordinate x and vertical coordinate y.
+    <br>
+    Một điểm được xác định bằng tọa độ ngang x và tọa độ đứng y.
+  </div>
+
+  <h3>Gradient – Độ dốc</h3>
+  <div class="formula">
+    <span class="equation">m = (y₂ − y₁) / (x₂ − x₁)</span>
+    Gradient = Change in y / Change in x.
+    <br>
+    Độ dốc = Độ thay đổi của y / Độ thay đổi của x.
+  </div>
+
+  <h3>Linear Equation – Phương trình đường thẳng</h3>
+  <div class="formula">
+    <span class="equation">y = mx + c</span>
+    m = gradient (độ dốc).
+    <br>
+    c = y-intercept (giao điểm với trục y).
+  </div>
+
+  <h3>Graph Interpretation – Đọc và phân tích đồ thị</h3>
+  <ul>
+    <li>Horizontal axis (x-axis): Trục hoành.</li>
+    <li>Vertical axis (y-axis): Trục tung.</li>
+    <li>Origin (0,0): Gốc tọa độ.</li>
+    <li>Scale: Tỷ lệ chia trên trục.</li>
+    <li>Trend: Xu hướng tăng, giảm hoặc ổn định.</li>
+  </ul>
+  <div class="note">
+    Always check the axis labels, units and scale before interpreting a graph.
+    <br>
+    Luôn kiểm tra tên trục, đơn vị và tỷ lệ chia trước khi đọc đồ thị.
+  </div>
+</div>
+
+<!-- 1.5 TRIGONOMETRY -->
+<div class="section">
+  <h2>1.5 Trigonometry – Lượng giác</h2>
+
+  <h3>Angle Conversion – Chuyển đổi góc</h3>
+  <div class="formula">
+    <span class="equation">180° = π radians</span>
+  </div>
+  <div class="formula">
+    <span class="equation">Radians = Degrees × π / 180</span>
+  </div>
+  <div class="formula">
+    <span class="equation">Degrees = Radians × 180 / π</span>
+  </div>
+
+  <h3>Pythagorean Theorem – Định lý Pythagoras</h3>
+  <div class="formula">
+    <span class="equation">a² + b² = c²</span>
+    c is the hypotenuse of a right-angled triangle.
+    <br>
+    c là cạnh huyền của tam giác vuông.
+  </div>
+
+  <h3>Trigonometric Ratios – Các tỷ số lượng giác</h3>
+  <div class="formula">
+    <span class="equation">sin θ = Opposite / Hypotenuse</span>
+    Sin = Cạnh đối / Cạnh huyền.
+  </div>
+  <div class="formula">
+    <span class="equation">cos θ = Adjacent / Hypotenuse</span>
+    Cos = Cạnh kề / Cạnh huyền.
+  </div>
+  <div class="formula">
+    <span class="equation">tan θ = Opposite / Adjacent</span>
+    Tan = Cạnh đối / Cạnh kề.
+  </div>
+
+  <h3>Finding an Angle – Tìm góc</h3>
+  <div class="formula">
+    <span class="equation">θ = sin⁻¹(Opposite / Hypotenuse)</span>
+  </div>
+  <div class="formula">
+    <span class="equation">θ = cos⁻¹(Adjacent / Hypotenuse)</span>
+  </div>
+  <div class="formula">
+    <span class="equation">θ = tan⁻¹(Opposite / Adjacent)</span>
+  </div>
+
+  <h3>Common Trigonometric Values – Giá trị lượng giác thường gặp</h3>
+  <table>
+    <tr>
+      <th>Angle</th>
+      <th>sin θ</th>
+      <th>cos θ</th>
+      <th>tan θ</th>
+    </tr>
+    <tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>√3/3</td></tr>
+    <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+    <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+    <tr><td>90°</td><td>1</td><td>0</td><td>Undefined</td></tr>
+  </table>
+
+  <div class="note">
+    Calculator setting: Check DEG or RAD mode before calculating.
+    <br>
+    Khi sử dụng máy tính, phải kiểm tra chế độ DEG hoặc RAD trước khi tính toán.
+  </div>
+</div>
+
+<!-- 1.6 APPLIED -->
+<div class="section">
+  <h2>1.6 Aircraft Maintenance Mathematics – Toán ứng dụng trong bảo dưỡng máy bay</h2>
+  <p class="explain">Supplementary applied learning unit – Bài học ứng dụng bổ trợ.</p>
+
+  <h3>Unit Conversions – Chuyển đổi đơn vị</h3>
+  <table>
+    <tr><th>Conversion</th><th>Relationship</th></tr>
+    <tr><td>Length</td><td>1 ft = 12 in</td></tr>
+    <tr><td>Length</td><td>1 yd = 3 ft</td></tr>
+    <tr><td>Length</td><td>1 NM = 1852 m</td></tr>
+    <tr><td>Length</td><td>1 in = 25.4 mm</td></tr>
+    <tr><td>Mass</td><td>1 kg ≈ 2.20462 lb</td></tr>
+    <tr><td>Mass</td><td>1 lb ≈ 0.453592 kg</td></tr>
+    <tr><td>Volume</td><td>1 US gal ≈ 3.78541 L</td></tr>
+    <tr><td>Pressure</td><td>1 bar = 100 kPa</td></tr>
+    <tr><td>Pressure</td><td>1 psi ≈ 6.89476 kPa</td></tr>
+  </table>
+
+  <h3>Temperature – Nhiệt độ</h3>
+  <div class="formula">
+    <span class="equation">°F = (°C × 9/5) + 32</span>
+  </div>
+  <div class="formula">
+    <span class="equation">°C = (°F − 32) × 5/9</span>
+  </div>
+  <div class="formula">
+    <span class="equation">K = °C + 273.15</span>
+  </div>
+
+  <h3>Pressure – Áp suất</h3>
+  <div class="formula">
+    <span class="equation">Pressure = Force / Area</span>
+    <span class="equation">p = F / A</span>
+    Áp suất = Lực / Diện tích.
+  </div>
+
+  <h3>Electrical Calculations – Tính toán điện</h3>
+  <div class="formula">
+    <span class="equation">V = I × R</span>
+    Ohm's Law – Định luật Ohm.
+  </div>
+  <div class="formula">
+    <span class="equation">P = V × I</span>
+    Electrical power – Công suất điện.
+  </div>
+  <div class="formula">
+    <span class="equation">P = I² × R</span>
+    Công suất theo dòng điện và điện trở.
+  </div>
+  <div class="formula">
+    <span class="equation">P = V² / R</span>
+    Công suất theo điện áp và điện trở, với R khác 0.
+  </div>
+
+  <h3>Mechanics – Cơ học</h3>
+  <div class="formula">
+    <span class="equation">Speed = Distance / Time</span>
+    <span class="equation">v = d / t</span>
+    Vận tốc = Quãng đường / Thời gian.
+  </div>
+  <div class="formula">
+    <span class="equation">Force = Mass × Acceleration</span>
+    <span class="equation">F = m × a</span>
+    Lực = Khối lượng × Gia tốc.
+  </div>
+  <div class="formula">
+    <span class="equation">Work = Force × Distance</span>
+    <span class="equation">W = F × d</span>
+    Công cơ học = Lực × Quãng đường dịch chuyển theo hướng lực.
+  </div>
+  <div class="formula">
+    <span class="equation">Power = Work / Time</span>
+    <span class="equation">P = W / t</span>
+    Công suất = Công / Thời gian.
+  </div>
+
+  <h3>Accuracy and Percentage Difference – Độ chính xác và sai khác phần trăm</h3>
+  <div class="formula">
+    <span class="equation">Absolute Difference = |Measured − Reference|</span>
+    Sai khác tuyệt đối giữa giá trị đo và giá trị tham chiếu.
+  </div>
+  <div class="formula">
+    <span class="equation">Percentage Difference = (|Measured − Reference| / |Reference|) × 100%</span>
+    Sai khác phần trăm so với giá trị tham chiếu, khi giá trị tham chiếu khác 0.
+  </div>
+
+  <div class="note">
+    These formulas are general educational examples. They do not define aircraft operating limits, acceptance criteria, adjustment values or maintenance procedures.
+    <br>
+    Các công thức chỉ là ví dụ học tập tổng quát, không quy định giới hạn khai thác, tiêu chuẩn chấp nhận, giá trị điều chỉnh hoặc quy trình bảo dưỡng máy bay.
+  </div>
+</div>
+
+<!-- SYMBOLS -->
+<div class="section">
+  <h2>Mathematical Symbols – Ký hiệu toán học</h2>
+  <table>
+    <tr><th>Symbol</th><th>Meaning – Ý nghĩa</th></tr>
+    <tr><td>+</td><td>Addition – Cộng</td></tr>
+    <tr><td>−</td><td>Subtraction – Trừ</td></tr>
+    <tr><td>×</td><td>Multiplication – Nhân</td></tr>
+    <tr><td>÷</td><td>Division – Chia</td></tr>
+    <tr><td>=</td><td>Equal to – Bằng</td></tr>
+    <tr><td>≠</td><td>Not equal to – Khác</td></tr>
+    <tr><td>≈</td><td>Approximately equal to – Xấp xỉ</td></tr>
+    <tr><td>√</td><td>Square root – Căn bậc hai</td></tr>
+    <tr><td>π</td><td>Pi – Hằng số Pi</td></tr>
+    <tr><td>θ</td><td>Angle – Góc</td></tr>
+    <tr><td>Δ</td><td>Change or difference – Độ thay đổi</td></tr>
+    <tr><td>Σ</td><td>Sum – Tổng</td></tr>
+  </table>
+</div>
+
+<!-- RESOURCES -->
+<div class="section">
+  <h2>Continue Learning – Tiếp tục học tập</h2>
+  <div class="resource-links">
+    <div class="resource">
+      <strong>Practice Exercises</strong>
+      <p>Ôn tập kiến thức bằng các câu hỏi thực hành.</p>
+      <a href="module-1-practice-exercises.html">Open Practice Exercises →</a>
+    </div>
+    <div class="resource">
+      <strong>Final Assessment</strong>
+      <p>Đánh giá kiến thức tổng hợp Module 1.</p>
+      <a href="module-1-final-assessment.html">Open Final Assessment →</a>
+    </div>
+    <div class="resource">
+      <strong>Module 1 Lessons</strong>
+      <p>Quay lại danh sách các bài học.</p>
+      <a href="../module-1.html">Back to Module 1 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Curriculum Mapping Note – Lưu ý đối chiếu chương trình</h2>
+  <p><strong>EASA Part-66:</strong> The official Module 1 structure groups geometry, graphical representation and trigonometry under Module 1.3. The separate lesson headings on this website are instructional divisions, not additional official EASA submodules.</p>
+  <p><strong>FAA:</strong> This page is a learning reference for general mathematics and related applications. FAA knowledge requirements and EASA Part-66 requirements must be checked and mapped separately against their applicable official documents.</p>
+  <p><strong>Important:</strong> This independent learning resource is not an EASA or FAA approved training course and does not itself establish regulatory compliance or examination eligibility.</p>
+</div>
+
+</div>
 
 <footer>
-<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
-<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+  AVIATION TRAINING BY BA VUONG<br>
+  Aircraft Maintenance Engineering – Basic Training B1/B2
 </footer>
 
 </body>
