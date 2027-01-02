@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 01 - Navigation Systems | Aviation Training</title>
+
+<style>
+:root {
+    --navy: #102c4a;
+    --blue: #174d78;
+    --light-blue: #e8f2fa;
+    --pale-blue: #f3f8fc;
+    --white: #ffffff;
+    --text: #263746;
+    --muted: #657789;
+    --border: #d8e3ec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fa;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.header {
+    background: var(--navy);
+    color: white;
+    padding: 28px 6%;
+}
+
+.brand {
+    color: #a9d8f5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.header h1 {
+    margin: 12px 0 5px;
+    font-size: 30px;
+}
+
+.header p {
+    margin: 0;
+    color: #d5e9f7;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 20px 60px;
+}
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #dceefa;
+    color: #174d78;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+}
+
+.back-button:hover {
+    background: #c8e2f5;
+}
+
+.lesson-heading {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.lesson-label {
+    color: #2876a9;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.lesson-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.lesson-heading p {
+    color: var(--muted);
+    margin: 5px 0 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    background: var(--light-blue);
+    color: var(--blue);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    position: sticky;
+    top: 15px;
+}
+
+.sidebar h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #36536c;
+    text-decoration: none;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.sidebar a:hover {
+    background: var(--light-blue);
+    color: var(--navy);
+}
+
+.content {
+    min-width: 0;
+}
+
+.section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 25px;
+    margin-bottom: 20px;
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-blue);
+}
+
+.section h3 {
+    color: var(--blue);
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+.section h4 {
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+.section p {
+    margin: 10px 0;
+}
+
+.section ul,
+.section ol {
+    padding-left: 23px;
+}
+
+.section li {
+    margin-bottom: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    text-align: left;
+    padding: 11px;
+}
+
+td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: var(--pale-blue);
+}
+
+.info-box {
+    background: var(--light-blue);
+    border-left: 4px solid #3985b8;
+    padding: 14px 17px;
+    margin: 17px 0;
+    border-radius: 4px;
+}
+
+.warning-box {
+    background: #fff7e8;
+    border-left: 4px solid #d89a36;
+    padding: 14px 17px;
+    margin: 17px 0;
+    border-radius: 4px;
+}
+
+.system-card {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 16px;
+    margin: 13px 0;
+}
+
+.system-card h3 {
+    margin-top: 0;
+}
+
+.architecture {
+    background: var(--pale-blue);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.architecture-box {
+    background: #dceefa;
+    color: var(--navy);
+    border: 1px solid #b8d5e9;
+    border-radius: 7px;
+    padding: 15px;
+    margin: 8px auto;
+    max-width: 550px;
+    font-weight: bold;
+}
+
+.architecture-box.dark {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.architecture-box small {
+    display: block;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.arrow {
+    color: #3985b8;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.question {
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+.question label {
+    display: block;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.quiz-button {
+    border: none;
+    background: var(--navy);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.quiz-button:hover {
+    background: var(--blue);
+}
+
+#quiz-result {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .lesson-heading h2 {
+        font-size: 22px;
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+
+@media(max-width: 420px) {
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">AVIATION TRAINING BY BA VUONG</div>
+    <h1>ATA 34 – NAVIGATION</h1>
+    <p>AIRBUS A320 FAMILY | TYPE RATING COURSE</p>
+</header>
+
+<main class="container">
+
+<a class="back-button" href="a320-ata-34.html">
+    ← BACK TO ATA 34
+</a>
+
+<div class="lesson-heading">
+    <div class="lesson-label">LESSON 01</div>
+    <h2>NAVIGATION SYSTEMS – GENERAL OVERVIEW</h2>
+    <p>Introduction to the navigation systems of the Airbus A320 Family.</p>
+
+    <div class="tags">
+        <span class="tag">ADVANCED B1/B2</span>
+        <span class="tag">ATA 34</span>
+        <span class="tag">90 MINUTES</span>
+        <span class="tag">ENGLISH</span>
+    </div>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>LESSON CONTENT</h3>
+    <nav>
+        <a href="#objectives">01. Learning Objectives</a>
+        <a href="#introduction">02. Introduction</a>
+        <a href="#classification">03. Classification</a>
+        <a href="#systems">04. A320 Systems</a>
+        <a href="#architecture">05. Architecture</a>
+        <a href="#processing">06. Data Processing</a>
+        <a href="#displays">07. Displays</a>
+        <a href="#interfaces">08. Interfaces</a>
+        <a href="#maintenance">09. Maintenance</a>
+        <a href="#review">10. Knowledge Review</a>
+    </nav>
+</aside>
+
+<div class="content">
+
+<section class="section" id="objectives">
+<h2>1. Learning Objectives</h2>
+
+<p>At the end of this lesson, trainees should be able to:</p>
+
+<ol>
+    <li>Explain the purpose and basic principles of aircraft navigation systems.</li>
+    <li>Identify the main navigation systems installed on the Airbus A320 Family.</li>
+    <li>Classify navigation systems according to their functions.</li>
+    <li>Explain the relationship between navigation sensors, computers and cockpit displays.</li>
+    <li>Describe the basic interfaces between ATA 34 and other aircraft systems.</li>
+    <li>Identify the main maintenance considerations associated with navigation systems.</li>
+</ol>
+</section>
+
+<section class="section" id="introduction">
+<h2>2. Introduction to Aircraft Navigation</h2>
+
+<p>Aircraft navigation is the process of determining the aircraft's position, direction, altitude and movement relative to the Earth, and providing the information required for safe and accurate flight.</p>
+
+<p>Navigation systems provide information to the flight crew and other aircraft systems to support:</p>
+
+<ul>
+    <li>Aircraft position determination.</li>
+    <li>Heading and track reference.</li>
+    <li>Flight path monitoring.</li>
+    <li>Radio navigation.</li>
+    <li>Approach and landing guidance.</li>
+    <li>Terrain awareness.</li>
+    <li>Traffic awareness and collision avoidance.</li>
+    <li>Weather detection and windshear warning.</li>
+</ul>
+
+<div class="info-box">
+<strong>Key concept:</strong> Navigation information is acquired, processed and distributed through different aircraft computers and systems before being presented to the flight crew.
+</div>
+</section>
+
+<section class="section" id="classification">
+<h2>3. Navigation System Classification</h2>
+
+<p>For training purposes, A320 navigation-related equipment can be grouped into the following functional categories.</p>
+
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Main Systems</th>
+<th>Primary Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inertial and Air Data Reference</td>
+<td>ADIRS</td>
+<td>Provides inertial reference and air data.</td>
+</tr>
+<tr>
+<td>Radio Navigation</td>
+<td>VOR, DME, ADF, ILS</td>
+<td>Provides radio navigation information.</td>
+</tr>
+<tr>
+<td>Satellite Navigation</td>
+<td>GNSS/GPS</td>
+<td>Provides satellite-based position information.</td>
+</tr>
+<tr>
+<td>Navigation Management</td>
+<td>FMGC</td>
+<td>Processes navigation data and manages flight guidance.</td>
+</tr>
+<tr>
+<td>Surveillance</td>
+<td>ATC, TCAS</td>
+<td>Provides aircraft surveillance and traffic information.</td>
+</tr>
+<tr>
+<td>Terrain Awareness</td>
+<td>EGPWS</td>
+<td>Provides terrain awareness and warnings.</td>
+</tr>
+<tr>
+<td>Weather Detection</td>
+<td>WXR/PWS</td>
+<td>Detects weather conditions and predictive windshear.</td>
+</tr>
+<tr>
+<td>Height Reference</td>
+<td>Radio Altimeter</td>
+<td>Measures aircraft height above terrain.</td>
+</tr>
+<tr>
+<td>Standby Instruments</td>
+<td>ISIS</td>
+<td>Provides standby flight information.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="warning-box">
+<strong>Configuration note:</strong> This is a functional training classification. It does not mean that every A320 aircraft has identical equipment, architecture or options.
+</div>
+</section>
+
+<section class="section" id="systems">
+<h2>4. Overview of A320 Navigation Systems</h2>
+
+<div class="system-card">
+<h3>4.1 ADIRS – Air Data and Inertial Reference System</h3>
+<p><strong>Purpose:</strong> ADIRS provides essential air data and inertial reference information for aircraft operation.</p>
+<p><strong>Main functions:</strong></p>
+<ul>
+    <li>Measures and calculates aircraft air data parameters.</li>
+    <li>Provides inertial reference information.</li>
+    <li>Supplies aircraft attitude, heading and navigation data.</li>
+    <li>Provides information to flight displays and other aircraft systems.</li>
+</ul>
+<p><strong>Main elements:</strong> ADIRUs, Air Data Modules (where applicable), air data probes, associated sensors and control interfaces.</p>
+<p><strong>B1/B2 focus:</strong> Understand the difference between air data information and inertial reference information, their sources, interfaces and failure indications.</p>
+</div>
+
+<div class="system-card">
+<h3>4.2 MMR – Multi Mode Receiver</h3>
+<p><strong>Purpose:</strong> The MMR receives and processes radio navigation signals.</p>
+<p>Depending on aircraft standard and installed options, its functions may include:</p>
+<ul>
+    <li>Instrument Landing System (ILS).</li>
+    <li>Global Navigation Satellite System (GNSS).</li>
+</ul>
+<p><strong>B1/B2 focus:</strong> Understand receiver functions, antenna interfaces, signal processing and cockpit indications.</p>
+</div>
+
+<div class="system-card">
+<h3>4.3 Radio Navigation Systems</h3>
+<table>
+<thead>
+<tr><th>System</th><th>Function</th></tr>
+</thead>
+<tbody>
+<tr><td>VOR</td><td>Provides bearing information relative to a VOR ground station.</td></tr>
+<tr><td>DME</td><td>Provides slant-range distance to a DME ground station.</td></tr>
+<tr><td>ADF</td><td>Provides bearing information relative to an NDB station.</td></tr>
+<tr><td>Marker Beacon</td><td>Provides marker indications during applicable instrument approaches.</td></tr>
+</tbody>
+</table>
+<p>These systems receive signals from ground-based navigation facilities and provide information for navigation and flight monitoring.</p>
+</div>
+
+<div class="system-card">
+<h3>4.4 WXR/PWS – Weather Radar and Predictive Windshear</h3>
+<p><strong>Weather Radar (WXR):</strong></p>
+<ul>
+    <li>Detects and displays precipitation-related weather information.</li>
+    <li>Provides weather information on the Navigation Display.</li>
+    <li>Supports flight crew weather avoidance decisions.</li>
+</ul>
+<p><strong>Predictive Windshear (PWS):</strong></p>
+<ul>
+    <li>Detects potential windshear ahead of the aircraft.</li>
+    <li>Provides alerts to the flight crew when applicable conditions are detected.</li>
+</ul>
+</div>
+
+<div class="system-card">
+<h3>4.5 Radio Altimeter (RA)</h3>
+<p>The Radio Altimeter measures the aircraft's height above the terrain directly below it, within its operating range.</p>
+<p>Its information may be used by several aircraft systems, including flight displays, automatic flight systems, ground proximity warning functions and landing-related functions.</p>
+</div>
+
+<div class="system-card">
+<h3>4.6 TCAS – Traffic Collision Avoidance System</h3>
+<p>TCAS provides information about nearby transponder-equipped aircraft.</p>
+<ul>
+    <li>Traffic surveillance.</li>
+    <li>Traffic Advisories (TA).</li>
+    <li>Resolution Advisories (RA), when supported by the installed system.</li>
+</ul>
+<p>TCAS information is presented to the flight crew through applicable cockpit displays and aural alerts.</p>
+</div>
+
+<div class="system-card">
+<h3>4.7 EGPWS – Enhanced Ground Proximity Warning System</h3>
+<p>EGPWS provides terrain awareness and warning functions to help reduce the risk of controlled flight into terrain.</p>
+<p>Depending on the installed standard, its functions may include:</p>
+<ul>
+    <li>Ground proximity warnings.</li>
+    <li>Terrain awareness and display.</li>
+    <li>Terrain clearance floor functions.</li>
+    <li>Predictive terrain warnings.</li>
+    <li>Aural and visual alerts.</li>
+</ul>
+</div>
+
+<div class="system-card">
+<h3>4.8 ATC – Air Traffic Control Transponder</h3>
+<p>The ATC transponder replies to interrogations from ground-based surveillance systems and supports aircraft identification and altitude reporting.</p>
+<p>Depending on the installed equipment and operational standard, it may also support Mode S and associated surveillance functions.</p>
+</div>
+
+<div class="system-card">
+<h3>4.9 ISIS – Integrated Standby Instrument System</h3>
+<p>ISIS provides standby flight information to the flight crew.</p>
+<p>Its displayed information depends on the installed standard and may include:</p>
+<ul>
+    <li>Attitude.</li>
+    <li>Indicated airspeed.</li>
+    <li>Altitude.</li>
+    <li>Other standby flight references.</li>
+</ul>
+<p>ISIS is intended to provide an alternative source of essential flight information.</p>
+</div>
+</section>
+
+<section class="section" id="architecture">
+<h2>5. Navigation System Architecture</h2>
+
+<p>A useful way to understand ATA 34 is to consider the information flow:</p>
+
+<ol>
+    <li><strong>Sensors and receivers</strong> acquire information from the aircraft environment, ground stations or satellites.</li>
+    <li><strong>Computers and processing units</strong> process the acquired information.</li>
+    <li><strong>Aircraft systems</strong> use the processed information for their respective functions.</li>
+    <li><strong>Cockpit displays and alerts</strong> present relevant information to the flight crew.</li>
+</ol>
+
+<div class="architecture">
+    <div class="architecture-box">
+        SENSORS AND RECEIVERS
+        <small>ADIRS · MMR · VOR · DME · ADF · RA · ATC · WXR</small>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">
+        PROCESSING COMPUTERS
+        <small>ADIRU · FMGC · EGPWC · TCAS COMPUTER · OTHER UNITS</small>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">
+        AIRCRAFT SYSTEM INTERFACES
+        <small>FLIGHT GUIDANCE · SURVEILLANCE · WARNING FUNCTIONS</small>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box dark">
+        COCKPIT DISPLAYS AND ALERTS
+        <small>PFD · ND · ECAM · ISIS · AURAL ALERTS</small>
+    </div>
+</div>
+
+<div class="warning-box">
+<strong>Training concept only:</strong> This is a simplified functional diagram, not an aircraft wiring diagram or exact A320 system interconnection. Actual interfaces depend on aircraft configuration.
+</div>
+</section>
+
+<section class="section" id="processing">
+<h2>6. Navigation Data Processing</h2>
+
+<p>Navigation data must be acquired, processed and presented in a form that can be used by the flight crew and aircraft systems.</p>
+
+<p>A simplified example is aircraft position determination:</p>
+
+<ol>
+    <li>Navigation sensors provide measurements or position-related data.</li>
+    <li>Navigation computers process available information.</li>
+    <li>The aircraft position is made available to relevant systems.</li>
+    <li>The flight crew can monitor navigation information on the applicable displays.</li>
+</ol>
+
+<p>The accuracy and availability of the information depend on the source, system status, configuration and operating conditions.</p>
+</section>
+
+<section class="section" id="displays">
+<h2>7. Cockpit Displays and Indications</h2>
+
+<p>Navigation-related information can be presented through several cockpit interfaces.</p>
+
+<table>
+<thead>
+<tr><th>Display / Interface</th><th>Typical Information</th></tr>
+</thead>
+<tbody>
+<tr><td>PFD</td><td>Flight parameters and selected navigation-related indications.</td></tr>
+<tr><td>ND</td><td>Navigation information, radio navigation data, weather and traffic information as applicable.</td></tr>
+<tr><td>ECAM</td><td>System status, warnings and failures.</td></tr>
+<tr><td>ISIS</td><td>Standby flight information.</td></tr>
+<tr><td>Audio / Aural Alerts</td><td>Selected warning and advisory messages.</td></tr>
+</tbody>
+</table>
+
+<div class="info-box">
+The exact information displayed depends on aircraft standard, system configuration, operating mode and crew selections.
+</div>
+</section>
+
+<section class="section" id="interfaces">
+<h2>8. Interfaces with Other Aircraft Systems</h2>
+
+<p>ATA 34 does not operate independently. Navigation information is shared with other aircraft systems.</p>
+
+<table>
+<thead>
+<tr><th>Related ATA / System</th><th>Main Relationship</th></tr>
+</thead>
+<tbody>
+<tr><td>ATA 22 – Auto Flight</td><td>Navigation data supports flight guidance and automatic flight functions.</td></tr>
+<tr><td>ATA 31 – Indicating / Recording Systems</td><td>Presents and records applicable system information.</td></tr>
+<tr><td>ATA 23 – Communications</td><td>Interfaces with communication and surveillance equipment.</td></tr>
+<tr><td>ATA 27 – Flight Controls</td><td>Flight guidance and associated functions use relevant reference data.</td></tr>
+<tr><td>ATA 32 – Landing Gear</td><td>Radio altitude and other data may support applicable landing-related functions.</td></tr>
+<tr><td>ATA 34 – Navigation</td><td>Provides navigation, surveillance and warning functions.</td></tr>
+</tbody>
+</table>
+
+<div class="info-box">
+<strong>Technical understanding:</strong> A failure in one data source or interface may affect more than one aircraft system. Therefore, troubleshooting should consider the complete information path, not only the computer showing the warning.
+</div>
+</section>
+
+<section class="section" id="maintenance">
+<h2>9. Maintenance and Troubleshooting Overview</h2>
+
+<h3>9.1 Typical Maintenance Considerations</h3>
+
+<ul>
+    <li>Verify the aircraft effectivity and installed equipment standard.</li>
+    <li>Identify the affected system and associated components.</li>
+    <li>Review the reported fault and available maintenance messages.</li>
+    <li>Check applicable system interfaces and data sources.</li>
+    <li>Consider common power supply, wiring and connector issues.</li>
+    <li>Use the applicable troubleshooting procedure and approved maintenance data.</li>
+    <li>Perform the required operational or functional test after maintenance.</li>
+</ul>
+
+<h3>9.2 Basic Troubleshooting Approach</h3>
+
+<div class="architecture">
+    <div class="architecture-box">FLIGHT CREW REPORT / MAINTENANCE MESSAGE</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">IDENTIFY AFFECTED NAVIGATION SYSTEM</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">REVIEW FAULT MESSAGES AND SYSTEM STATUS</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">CHECK APPLICABLE MAINTENANCE DOCUMENTATION</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">PERFORM FAULT ISOLATION AND RECTIFICATION</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box">CARRY OUT REQUIRED TEST</div>
+    <div class="arrow">↓</div>
+    <div class="architecture-box dark">RECORD MAINTENANCE ACTION</div>
+</div>
+
+<div class="warning-box">
+This is a general training workflow. It does not replace the aircraft-specific troubleshooting procedure or approved maintenance data.
+</div>
+</section>
+
+<section class="section" id="review">
+<h2>10. Knowledge Review</h2>
+
+<p>Select one answer for each question.</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p>Question 1: What is the primary purpose of ADIRS?</p>
+<label><input type="radio" name="q1" value="A"> A. To provide weather radar information.</label>
+<label><input type="radio" name="q1" value="B"> B. To provide air data and inertial reference information.</label>
+<label><input type="radio" name="q1" value="C"> C. To detect nearby aircraft.</label>
+<label><input type="radio" name="q1" value="D"> D. To measure distance to a DME station.</label>
+</div>
+
+<div class="question">
+<p>Question 2: Which system provides Traffic Advisories and Resolution Advisories?</p>
+<label><input type="radio" name="q2" value="A"> A. EGPWS</label>
+<label><input type="radio" name="q2" value="B"> B. WXR</label>
+<label><input type="radio" name="q2" value="C"> C. TCAS</label>
+<label><input type="radio" name="q2" value="D"> D. DME</label>
+</div>
+
+<div class="question">
+<p>Question 3: What is the primary function of the Radio Altimeter?</p>
+<label><input type="radio" name="q3" value="A"> A. To measure aircraft height above the terrain.</label>
+<label><input type="radio" name="q3" value="B"> B. To calculate aircraft magnetic heading.</label>
+<label><input type="radio" name="q3" value="C"> C. To determine distance to a VOR station.</label>
+<label><input type="radio" name="q3" value="D"> D. To provide satellite navigation.</label>
+</div>
+
+<div class="question">
+<p>Question 4: Which display normally presents navigation information such as route and selected navigation data?</p>
+<label><input type="radio" name="q4" value="A"> A. ECAM only</label>
+<label><input type="radio" name="q4" value="B"> B. ND</label>
+<label><input type="radio" name="q4" value="C"> C. ISIS only</label>
+<label><input type="radio" name="q4" value="D"> D. Standby compass only</label>
+</div>
+
+<div class="question">
+<p>Question 5: Why should technicians understand system interfaces during troubleshooting?</p>
+<label><input type="radio" name="q5" value="A"> A. Because all navigation systems use the same computer.</label>
+<label><input type="radio" name="q5" value="B"> B. Because a fault in one data source or interface may affect other systems.</label>
+<label><input type="radio" name="q5" value="C"> C. Because all navigation faults are caused by antennas.</label>
+<label><input type="radio" name="q5" value="D"> D. Because system interfaces do not affect troubleshooting.</label>
+</div>
+
+<button type="button" class="quiz-button" onclick="checkAnswers()">
+    SUBMIT ANSWERS
+</button>
+
+<button type="reset" class="quiz-button">
+    RESET QUIZ
+</button>
+
+</form>
+
+<div id="quiz-result" aria-live="polite"></div>
+
+</section>
+
+<section class="section">
+<h2>Lesson Completion and Review</h2>
+
+<p>After completing this lesson, trainees should understand:</p>
+
+<ul>
+    <li>The overall purpose of ATA 34.</li>
+    <li>The main navigation and surveillance systems.</li>
+    <li>The basic information flow from sensors to cockpit displays.</li>
+    <li>The relationships between ATA 34 and other aircraft systems.</li>
+    <li>The basic maintenance and troubleshooting approach.</li>
+</ul>
+
+<div class="warning-box">
+<strong>Training Reference:</strong> M35-ATA 34 Navigation Systems and M45-ATA 34 Navigation Systems. These are historical training materials. They must not be used as current approved maintenance references. Always verify aircraft configuration and use applicable approved maintenance documentation.
+</div>
+
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+    AVIATION TRAINING BY BA VUONG
+    <br>
+    Aircraft Maintenance Engineering Training
+</footer>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: "B",
+        q2: "C",
+        q3: "A",
+        q4: "B",
+        q5: "B"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quiz-result");
+
+    if (unanswered > 0) {
+        result.style.color = "#a05b16";
+        result.textContent =
+            "Please answer all questions before submitting.";
+        return;
+    }
+
+    result.style.color = score >= 4 ? "#197044" : "#a05b16";
+    result.textContent =
+        "Your score: " + score + " / 5. " +
+        (score === 5
+            ? "Excellent! All answers are correct."
+            : score >= 4
+            ? "Good result! Review the incorrect answers."
+            : "Please review the lesson and try again.");
+}
+</script>
+
+</body>
+</html>
