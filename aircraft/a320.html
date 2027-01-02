@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A320 Family | Aviation Training by Ba Vuong</title>
+
+<style>
+:root {
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #26384a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f9fd;
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 25px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #d7e8f8;
+  margin: 10px 0 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.breadcrumb {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.breadcrumb a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.intro {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.intro h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.training-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  border-top: 5px solid var(--blue);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+  transition: transform 0.2s;
+}
+
+.training-card:hover {
+  transform: translateY(-5px);
+}
+
+.training-number {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.training-card h3 {
+  color: var(--navy);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.training-card p {
+  line-height: 1.6;
+  color: #586b7e;
+}
+
+.training-card ul {
+  padding-left: 20px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: var(--blue);
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>AIRBUS A320 FAMILY</h1>
+  <p>Aircraft Technical Knowledge & Training</p>
+</header>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a> /
+    <span>A320 Family</span>
+  </div>
+
+  <section class="intro">
+    <h2>Welcome to A320 Family Training</h2>
+    <p>
+      This section provides aircraft technical knowledge,
+      maintenance learning materials and troubleshooting
+      knowledge for the Airbus A320 Family.
+    </p>
+    <p>
+      Nội dung được tổ chức theo ba nhóm đào tạo chính,
+      giúp học viên tiếp cận kiến thức hệ thống và bảo dưỡng
+      máy bay một cách có cấu trúc.
+    </p>
+  </section>
+
+  <div class="training-grid">
+
+    <div class="training-card">
+      <div class="training-number">01 / TRAINING PROGRAM</div>
+      <h3>TYPE RATING COURSE (COU)</h3>
+      <p>
+        Aircraft type training covering aircraft systems,
+        components and operating principles.
+      </p>
+      <ul>
+        <li>ATA Chapter Structure</li>
+        <li>System Description</li>
+        <li>System Operation</li>
+        <li>Components and Interfaces</li>
+      </ul>
+      <a href="#" class="btn">Explore Course →</a>
+    </div>
+
+    <div class="training-card">
+      <div class="training-number">02 / MAINTENANCE TRAINING</div>
+      <h3>AIRCRAFT MAINTENANCE</h3>
+      <p>
+        Technical knowledge related to aircraft maintenance
+        practices and maintenance activities.
+      </p>
+      <ul>
+        <li>Maintenance Practices</li>
+        <li>Inspection and Testing</li>
+        <li>Component Removal / Installation</li>
+        <li>Scheduled and Unscheduled Maintenance</li>
+      </ul>
+      <a href="#" class="btn">Explore Maintenance →</a>
+    </div>
+
+    <div class="training-card">
+      <div class="training-number">03 / TECHNICAL SUPPORT</div>
+      <h3>TECHNICAL TROUBLESHOOTING</h3>
+      <p>
+        Learning how to understand aircraft defects,
+        analyze fault symptoms and perform fault isolation.
+      </p>
+      <ul>
+        <li>Fault Symptoms</li>
+        <li>ATA-Based Troubleshooting</li>
+        <li>BITE and Fault Messages</li>
+        <li>Technical Case Studies</li>
+      </ul>
+      <a href="#" class="btn">Explore Troubleshooting →</a>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  AVIATION TRAINING BY BA VUONG
+  <br><br>
+  Independent Aircraft Technical Learning Resource
+</footer>
+
+</body>
+</html>
