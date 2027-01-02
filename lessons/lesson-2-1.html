@@ -9,96 +9,116 @@
 <style>
 :root {
   --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
+  --blue: #1769aa;
+  --light-blue: #eaf4fc;
+  --pale: #f4f8fc;
   --white: #ffffff;
   --text: #263445;
-  --muted: #64748b;
-  --green: #16834a;
+  --muted: #63758a;
+  --border: #d8e3ee;
+  --green: #16834b;
   --red: #c0392b;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8fc;
+  background: var(--pale);
   color: var(--text);
   line-height: 1.7;
 }
 
 header {
-  background: var(--navy);
+  background: linear-gradient(120deg, #102b4e, #1769aa);
   color: white;
-  padding: 28px 20px;
+  padding: 35px 20px;
 }
 
-.header-content {
-  max-width: 1000px;
+.header-inner, main {
+  max-width: 1050px;
   margin: auto;
 }
 
-header a {
-  color: #b9dcff;
-  text-decoration: none;
-}
-
 header h1 {
-  margin: 12px 0 5px;
+  margin: 0 0 8px;
   font-size: 30px;
 }
 
-header p {
-  margin: 5px 0;
-  color: #dcecff;
+header p { margin: 5px 0; }
+
+nav {
+  background: white;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
 }
 
-.container {
-  max-width: 1000px;
-  margin: 28px auto;
-  padding: 0 18px;
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.card {
+main { padding: 25px 18px 55px; }
+
+section, .info-card {
   background: white;
   padding: 24px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(16, 43, 78, 0.07);
+  border: 1px solid var(--border);
 }
 
 h2 {
   color: var(--navy);
-  border-bottom: 2px solid #d8eafa;
-  padding-bottom: 9px;
   margin-top: 0;
+  border-bottom: 2px solid var(--light-blue);
+  padding-bottom: 9px;
 }
 
-h3 {
-  color: var(--blue);
-  margin-top: 22px;
+h3 { color: var(--blue); }
+
+h4 { color: var(--navy); }
+
+.tag {
+  display: inline-block;
+  background: var(--light-blue);
+  color: var(--navy);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin: 3px;
 }
 
-.highlight {
-  background: var(--light);
+.objectives li { margin-bottom: 8px; }
+
+.note {
+  background: var(--light-blue);
   border-left: 4px solid var(--blue);
-  padding: 14px 18px;
-  margin: 16px 0;
+  padding: 14px 17px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+.warning {
+  background: #fff5e8;
+  border-left: 4px solid #e39a32;
+  padding: 14px 17px;
+  margin: 15px 0;
   border-radius: 5px;
 }
 
 .formula {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 17px;
+  background: #f2f7fc;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 22px;
+  padding: 13px;
+  margin: 12px 0;
+  text-align: center;
   font-weight: bold;
-  margin: 16px 0;
+  color: var(--navy);
+  font-size: 18px;
 }
 
 table {
@@ -108,95 +128,138 @@ table {
 }
 
 th, td {
-  border: 1px solid #d6e0eb;
-  padding: 11px;
+  border: 1px solid var(--border);
+  padding: 10px;
   text-align: left;
 }
 
 th {
-  background: var(--light);
+  background: var(--light-blue);
   color: var(--navy);
 }
 
-.quiz-question {
-  padding: 16px 0;
-  border-bottom: 1px solid #e1e8f0;
+.diagram {
+  background: #f8fbfe;
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 9px;
+  margin: 15px 0;
+  text-align: center;
 }
 
-.quiz-question p {
-  font-weight: bold;
+.diagram svg {
+  max-width: 100%;
+  height: auto;
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+
+.matter-card {
+  background: #f6faff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 15px;
+}
+
+.matter-card h3 { margin-top: 0; }
+
+.quiz-question {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 17px;
+  margin: 17px 0;
+  background: #fff;
+}
+
+.quiz-question p { font-weight: bold; }
 
 .quiz-question label {
   display: block;
-  padding: 7px 10px;
+  padding: 8px 10px;
   margin: 5px 0;
-  background: #f5f8fc;
+  background: #f6f9fc;
   border-radius: 5px;
   cursor: pointer;
 }
 
 .quiz-question label:hover {
-  background: var(--light);
+  background: var(--light-blue);
+}
+
+.quiz-question input {
+  margin-right: 8px;
 }
 
 button {
-  background: var(--blue);
+  background: var(--navy);
   color: white;
   border: none;
-  padding: 12px 24px;
-  border-radius: 6px;
+  border-radius: 7px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 16px;
-  margin-top: 15px;
+  margin: 7px 5px 7px 0;
 }
 
-button:hover {
-  background: var(--navy);
+button:hover { background: var(--blue); }
+
+button:disabled {
+  background: #9aa9b8;
+  cursor: not-allowed;
 }
 
 #result {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 8px;
   display: none;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 9px;
+  background: var(--light-blue);
 }
 
-.correct {
-  color: var(--green);
-  font-weight: bold;
+.feedback {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: normal;
 }
 
-.incorrect {
-  color: var(--red);
-  font-weight: bold;
+.correct { color: var(--green); }
+.incorrect { color: var(--red); }
+
+.progress-container {
+  height: 10px;
+  background: #e4ebf2;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progress {
+  width: 0;
+  height: 100%;
+  background: var(--blue);
+  transition: width .3s;
 }
 
 footer {
-  background: var(--navy);
-  color: white;
   text-align: center;
   padding: 22px;
-  margin-top: 40px;
+  background: var(--navy);
+  color: white;
+  font-size: 13px;
 }
 
-footer a {
-  color: #b9dcff;
-  text-decoration: none;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 24px;
-  }
-
-  .card {
-    padding: 17px;
-  }
-
-  table {
-    font-size: 14px;
-  }
+@media(max-width:600px) {
+  header h1 { font-size: 23px; }
+  section, .info-card { padding: 17px; }
+  main { padding: 15px 10px 35px; }
+  table { font-size: 13px; }
+  th, td { padding: 7px; }
 }
 </style>
 </head>
@@ -204,377 +267,1117 @@ footer a {
 <body>
 
 <header>
-  <div class="header-content">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-    <h1>Lesson 2.1 – Matter</h1>
-    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
-    <p><strong>Bài 2.1 – Vật chất | Kiến thức Vật lý cơ bản</strong></p>
+  <div class="header-inner">
+    <p>AVIATION TRAINING BY BA VUONG</p>
+    <h1>MODULE 2 – PHYSICS</h1>
+    <h2 style="color:white;border:none;padding:0;margin:5px 0;">
+      LESSON 2.1 – MATTER
+    </h2>
+    <p>VẬT CHẤT</p>
+    <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
   </div>
 </header>
 
-<main class="container">
+<nav>
+  <div class="header-inner">
+    <a href="../module-2.html">← Back to Module 2</a>
+  </div>
+</nav>
 
-  <section class="card">
-    <h2>1. Learning Objectives / Mục tiêu bài học</h2>
+<main>
 
-    <p>After completing this lesson, learners should be able to:</p>
-    <p>Sau khi hoàn thành bài học, học viên có thể:</p>
+<section>
+  <h2>1. Lesson Information – Thông tin bài học</h2>
 
+  <span class="tag">EASA Part-66 Module 2.1</span>
+  <span class="tag">B1.1 / B2</span>
+  <span class="tag">Level 2</span>
+  <span class="tag">FAA Physics for Aviation</span>
+
+  <p><strong>Subject:</strong> Matter – Vật chất</p>
+  <p><strong>Training level:</strong> Basic Aircraft Maintenance</p>
+
+  <div class="note">
+    <strong>Regulatory mapping:</strong>
+    This lesson covers the main knowledge areas of EASA Part-66
+    Module 2.1 Matter and the related FAA Aviation Mechanic General
+    Physics subject area, particularly Matter and Energy.
+    The EASA and FAA examination frameworks are different.
+  </div>
+</section>
+
+<section>
+  <h2>2. Learning Objectives – Mục tiêu học tập</h2>
+
+  <p>After completing this lesson, students should be able to:</p>
+
+  <ol class="objectives">
+    <li>Define matter and identify its basic characteristics.
+      <br><em>Định nghĩa vật chất và nhận biết các đặc tính cơ bản.</em>
+    </li>
+    <li>Distinguish between elements, atoms, molecules and compounds.
+      <br><em>Phân biệt nguyên tố, nguyên tử, phân tử và hợp chất.</em>
+    </li>
+    <li>Describe the basic structure of an atom.
+      <br><em>Mô tả cấu trúc cơ bản của nguyên tử.</em>
+    </li>
+    <li>Identify the three common states of matter.
+      <br><em>Nhận biết ba trạng thái phổ biến của vật chất.</em>
+    </li>
+    <li>Explain changes of state and the effect of heat.
+      <br><em>Giải thích sự chuyển trạng thái và ảnh hưởng của nhiệt.</em>
+    </li>
+    <li>Relate the properties of matter to aircraft maintenance applications.
+      <br><em>Liên hệ tính chất vật chất với công việc bảo dưỡng tàu bay.</em>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>3. What is Matter? – Vật chất là gì?</h2>
+
+  <h3>3.1 Definition – Định nghĩa</h3>
+
+  <p>
+    <strong>Matter</strong> is anything that has mass and occupies space.
+    Matter is the physical substance from which objects are made.
+  </p>
+
+  <p>
+    <strong>Vật chất</strong> là mọi thứ có khối lượng và chiếm một thể tích
+    trong không gian. Vật chất tạo nên các vật thể xung quanh chúng ta.
+  </p>
+
+  <p>Examples – Ví dụ:</p>
+  <ul>
+    <li>Aircraft structure – Kết cấu tàu bay.</li>
+    <li>Hydraulic fluid – Chất lỏng thủy lực.</li>
+    <li>Air – Không khí.</li>
+    <li>Fuel – Nhiên liệu.</li>
+    <li>Ice – Nước đá.</li>
+  </ul>
+
+  <h3>3.2 Basic characteristics – Đặc tính cơ bản</h3>
+
+  <table>
+    <tr>
+      <th>Characteristic</th>
+      <th>Explanation</th>
+      <th>Vietnamese</th>
+    </tr>
+    <tr>
+      <td>Mass</td>
+      <td>Quantity of matter in an object.</td>
+      <td>Lượng vật chất chứa trong một vật.</td>
+    </tr>
+    <tr>
+      <td>Volume</td>
+      <td>Space occupied by matter.</td>
+      <td>Khoảng không gian vật chất chiếm giữ.</td>
+    </tr>
+    <tr>
+      <td>Density</td>
+      <td>Mass per unit volume.</td>
+      <td>Khối lượng trên một đơn vị thể tích.</td>
+    </tr>
+    <tr>
+      <td>Weight</td>
+      <td>Gravitational force acting on a mass.</td>
+      <td>Lực hấp dẫn tác dụng lên một khối lượng.</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>Important:</strong> Mass and weight are not the same.
+    Mass is measured in kilograms (kg), while weight is a force measured
+    in newtons (N).
+    <br>
+    <strong>Lưu ý:</strong> Khối lượng và trọng lượng không giống nhau.
+    Khối lượng đo bằng kg, còn trọng lượng là lực đo bằng N.
+  </div>
+
+  <h3>3.3 Conservation of Matter – Định luật bảo toàn vật chất</h3>
+
+  <p>
+    In an ordinary chemical reaction, matter is not created or destroyed.
+    It is transformed into different substances.
+  </p>
+
+  <p>
+    Trong một phản ứng hóa học thông thường, vật chất không tự sinh ra
+    hoặc mất đi mà chuyển hóa thành các chất khác.
+  </p>
+
+  <p>
+    Example: When fuel burns, liquid fuel reacts with oxygen and produces
+    combustion products. The matter is transformed rather than simply
+    disappearing.
+  </p>
+</section>
+
+<section>
+  <h2>4. Elements, Atoms and Molecules</h2>
+  <p><em>Nguyên tố, nguyên tử và phân tử</em></p>
+
+  <h3>4.1 Chemical Elements – Nguyên tố hóa học</h3>
+
+  <p>
+    A chemical element is a pure substance consisting of atoms with
+    the same number of protons.
+  </p>
+
+  <p>
+    Nguyên tố hóa học là chất được tạo thành từ các nguyên tử có cùng
+    số proton trong hạt nhân.
+  </p>
+
+  <table>
+    <tr>
+      <th>Element</th>
+      <th>Symbol</th>
+      <th>Aircraft-related example</th>
+    </tr>
+    <tr>
+      <td>Aluminium</td>
+      <td>Al</td>
+      <td>Aluminium alloys in aircraft structures</td>
+    </tr>
+    <tr>
+      <td>Iron</td>
+      <td>Fe</td>
+      <td>Steel components and tools</td>
+    </tr>
+    <tr>
+      <td>Titanium</td>
+      <td>Ti</td>
+      <td>Titanium alloys in aircraft components</td>
+    </tr>
+    <tr>
+      <td>Oxygen</td>
+      <td>O</td>
+      <td>Part of air and oxygen systems</td>
+    </tr>
+    <tr>
+      <td>Carbon</td>
+      <td>C</td>
+      <td>Present in many materials and fuels</td>
+    </tr>
+    <tr>
+      <td>Hydrogen</td>
+      <td>H</td>
+      <td>Part of water and hydrocarbon fuels</td>
+    </tr>
+  </table>
+
+  <h3>4.2 Atomic Structure – Cấu trúc nguyên tử</h3>
+
+  <p>
+    An atom is the basic unit of a chemical element. It consists of
+    a nucleus and electrons.
+  </p>
+
+  <p>
+    Nguyên tử là đơn vị cơ bản của một nguyên tố hóa học. Nguyên tử
+    gồm hạt nhân và các electron.
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 500 280" role="img"
+         aria-label="Simplified atomic structure diagram">
+      <circle cx="235" cy="135" r="85"
+              fill="none" stroke="#1769aa"
+              stroke-width="2" stroke-dasharray="6 5"/>
+      <ellipse cx="235" cy="135" rx="85" ry="35"
+               fill="none" stroke="#1769aa"
+               stroke-width="2" transform="rotate(45 235 135)"/>
+      <ellipse cx="235" cy="135" rx="85" ry="35"
+               fill="none" stroke="#1769aa"
+               stroke-width="2" transform="rotate(-45 235 135)"/>
+
+      <circle cx="235" cy="135" r="15" fill="#1769aa"/>
+      <circle cx="223" cy="125" r="7" fill="#e39a32"/>
+      <circle cx="247" cy="143" r="7" fill="#e39a32"/>
+
+      <circle cx="320" cy="135" r="7" fill="#c0392b"/>
+      <circle cx="175" cy="75" r="7" fill="#c0392b"/>
+      <circle cx="235" cy="50" r="7" fill="#c0392b"/>
+
+      <text x="235" y="175" text-anchor="middle"
+            font-size="13" fill="#102b4e">Nucleus</text>
+      <text x="340" y="125" font-size="13"
+            fill="#102b4e">Electron</text>
+      <text x="340" y="143" font-size="11"
+            fill="#63758a">(-)</text>
+      <text x="235" y="18" text-anchor="middle"
+            font-size="13" fill="#102b4e">Electron shell</text>
+    </svg>
+    <p><strong>Simplified atomic model – Mô hình nguyên tử đơn giản</strong></p>
+    <small>Diagram is illustrative and not to scale.</small>
+  </div>
+
+  <table>
+    <tr>
+      <th>Particle</th>
+      <th>Location</th>
+      <th>Electrical charge</th>
+      <th>Vietnamese</th>
+    </tr>
+    <tr>
+      <td>Proton</td>
+      <td>Nucleus</td>
+      <td>Positive (+)</td>
+      <td>Proton</td>
+    </tr>
+    <tr>
+      <td>Neutron</td>
+      <td>Nucleus</td>
+      <td>Neutral (0)</td>
+      <td>Neutron</td>
+    </tr>
+    <tr>
+      <td>Electron</td>
+      <td>Outside nucleus</td>
+      <td>Negative (-)</td>
+      <td>Electron</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>Key points:</strong>
     <ul>
-      <li>Define matter, mass and volume. / Định nghĩa vật chất, khối lượng và thể tích.</li>
-      <li>Identify the three common states of matter. / Nhận biết ba trạng thái phổ biến của vật chất.</li>
-      <li>Explain density and perform basic density calculations. / Giải thích khối lượng riêng và thực hiện phép tính cơ bản.</li>
-      <li>Describe important physical properties of materials. / Mô tả các tính chất vật lý quan trọng của vật liệu.</li>
-      <li>Relate matter to aircraft maintenance applications. / Liên hệ kiến thức về vật chất với công việc bảo dưỡng máy bay.</li>
+      <li>The number of protons determines the element.</li>
+      <li>A neutral atom has equal numbers of protons and electrons.</li>
+      <li>Electrons are involved in chemical bonding.</li>
     </ul>
-  </section>
-
-  <section class="card">
-    <h2>2. What is Matter? / Vật chất là gì?</h2>
-
-    <p><strong>English:</strong> Matter is anything that has mass and occupies space. All physical objects and substances are made of matter.</p>
-
-    <p><strong>Tiếng Việt:</strong> Vật chất là mọi thứ có khối lượng và chiếm một khoảng không gian nhất định. Tất cả các vật thể và chất đều được cấu tạo từ vật chất.</p>
-
-    <div class="highlight">
-      <strong>Examples / Ví dụ:</strong>
-      <ul>
-        <li>Aircraft structure – Kết cấu máy bay.</li>
-        <li>Hydraulic fluid – Chất lỏng thủy lực.</li>
-        <li>Air inside a pneumatic system – Không khí trong hệ thống khí nén.</li>
-        <li>Aircraft fuel – Nhiên liệu máy bay.</li>
-      </ul>
-    </div>
-
-    <h3>2.1 Mass and Volume / Khối lượng và thể tích</h3>
-
-    <p><strong>Mass (m) – Khối lượng:</strong> The amount of matter in an object.</p>
-    <p>Là lượng vật chất chứa trong một vật thể. Đơn vị SI là kilogram (kg).</p>
-
-    <p><strong>Volume (V) – Thể tích:</strong> The amount of space occupied by an object or substance.</p>
-    <p>Là khoảng không gian mà một vật thể hoặc chất chiếm giữ. Đơn vị SI là cubic metre (m³).</p>
-
-    <div class="highlight">
-      <strong>Important distinction / Phân biệt quan trọng:</strong>
-      <p>Mass is not the same as weight.</p>
-      <p>Khối lượng không giống trọng lượng. Khối lượng là lượng vật chất, trong khi trọng lượng là lực hấp dẫn tác dụng lên vật thể.</p>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>3. States of Matter / Các trạng thái của vật chất</h2>
-
-    <p>Matter commonly exists in three states: solid, liquid and gas.</p>
-    <p>Vật chất thường tồn tại ở ba trạng thái: rắn, lỏng và khí.</p>
-
-    <table>
-      <tr>
-        <th>State / Trạng thái</th>
-        <th>Characteristics / Đặc điểm</th>
-        <th>Aviation examples / Ví dụ hàng không</th>
-      </tr>
-      <tr>
-        <td><strong>Solid</strong><br>Rắn</td>
-        <td>Has a fixed shape and volume.<br>Có hình dạng và thể tích xác định.</td>
-        <td>Aircraft structure, bolts, metal components.<br>Kết cấu, bu lông và chi tiết kim loại.</td>
-      </tr>
-      <tr>
-        <td><strong>Liquid</strong><br>Lỏng</td>
-        <td>Has a fixed volume but takes the shape of its container.<br>Có thể tích xác định nhưng nhận hình dạng của vật chứa.</td>
-        <td>Fuel, hydraulic fluid, lubricating oil.<br>Nhiên liệu, dầu thủy lực, dầu bôi trơn.</td>
-      </tr>
-      <tr>
-        <td><strong>Gas</strong><br>Khí</td>
-        <td>Has no fixed shape or volume; expands to fill its container.<br>Không có hình dạng và thể tích cố định; giãn nở để chiếm đầy vật chứa.</td>
-        <td>Air, nitrogen and oxygen.<br>Không khí, nitơ và oxy.</td>
-      </tr>
-    </table>
-
-    <h3>3.1 Changes of State / Sự chuyển thể</h3>
-
-    <table>
-      <tr>
-        <th>Change / Sự chuyển thể</th>
-        <th>Description / Mô tả</th>
-      </tr>
-      <tr>
-        <td>Melting / Nóng chảy</td>
-        <td>Solid → Liquid / Rắn → Lỏng</td>
-      </tr>
-      <tr>
-        <td>Freezing / Đông đặc</td>
-        <td>Liquid → Solid / Lỏng → Rắn</td>
-      </tr>
-      <tr>
-        <td>Evaporation / Bay hơi</td>
-        <td>Liquid → Gas / Lỏng → Khí</td>
-      </tr>
-      <tr>
-        <td>Condensation / Ngưng tụ</td>
-        <td>Gas → Liquid / Khí → Lỏng</td>
-      </tr>
-    </table>
-
-    <div class="highlight">
-      <strong>Aircraft maintenance application / Ứng dụng bảo dưỡng:</strong>
-      <p>Water vapour in the air can condense into liquid water when it contacts a sufficiently cold surface.</p>
-      <p>Hơi nước trong không khí có thể ngưng tụ thành nước lỏng khi tiếp xúc với bề mặt đủ lạnh. Hiện tượng này có liên quan đến độ ẩm và sự hình thành nước ngưng tụ trong môi trường máy bay.</p>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>4. Density / Khối lượng riêng</h2>
-
-    <p><strong>English:</strong> Density is the mass of a substance per unit volume.</p>
-    <p><strong>Tiếng Việt:</strong> Khối lượng riêng là khối lượng của một chất trên một đơn vị thể tích.</p>
-
-    <div class="formula">
-      ρ = m / V
-    </div>
-
-    <p>Where / Trong đó:</p>
+    <strong>Điểm cần nhớ:</strong>
     <ul>
-      <li>ρ (rho) = Density / Khối lượng riêng (kg/m³)</li>
-      <li>m = Mass / Khối lượng (kg)</li>
-      <li>V = Volume / Thể tích (m³)</li>
+      <li>Số proton quyết định nguyên tố hóa học.</li>
+      <li>Nguyên tử trung hòa có số proton bằng số electron.</li>
+      <li>Electron tham gia vào liên kết hóa học.</li>
     </ul>
+  </div>
 
-    <h3>Worked Example / Ví dụ minh họa</h3>
+  <h3>4.3 Molecules – Phân tử</h3>
 
-    <p>A material has a mass of 12 kg and a volume of 0.004 m³. Calculate its density.</p>
-    <p>Một vật liệu có khối lượng 12 kg và thể tích 0,004 m³. Hãy tính khối lượng riêng.</p>
+  <p>
+    A molecule consists of two or more atoms chemically bonded together.
+  </p>
 
-    <div class="highlight">
-      <p><strong>Solution / Lời giải:</strong></p>
-      <p>ρ = m / V</p>
-      <p>ρ = 12 / 0.004</p>
-      <p><strong>ρ = 3,000 kg/m³</strong></p>
+  <p>
+    Phân tử gồm hai hoặc nhiều nguyên tử liên kết hóa học với nhau.
+  </p>
+
+  <table>
+    <tr>
+      <th>Molecule</th>
+      <th>Composition</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>O₂</td>
+      <td>Two oxygen atoms</td>
+      <td>Oxygen molecule</td>
+    </tr>
+    <tr>
+      <td>N₂</td>
+      <td>Two nitrogen atoms</td>
+      <td>Nitrogen molecule</td>
+    </tr>
+    <tr>
+      <td>H₂O</td>
+      <td>Two hydrogen + one oxygen</td>
+      <td>Water molecule</td>
+    </tr>
+    <tr>
+      <td>CO₂</td>
+      <td>One carbon + two oxygen</td>
+      <td>Carbon dioxide molecule</td>
+    </tr>
+  </table>
+
+  <h3>4.4 Chemical Compounds – Hợp chất hóa học</h3>
+
+  <p>
+    A chemical compound is a substance formed when two or more
+    different chemical elements are chemically combined in fixed
+    proportions.
+  </p>
+
+  <p>
+    Hợp chất hóa học là chất được hình thành khi hai hoặc nhiều
+    nguyên tố khác nhau liên kết hóa học theo tỷ lệ xác định.
+  </p>
+
+  <div class="note">
+    <strong>Example:</strong> Water (H₂O) is a compound containing
+    hydrogen and oxygen.
+    <br>
+    <strong>Ví dụ:</strong> Nước (H₂O) là hợp chất gồm hydrogen và oxygen.
+  </div>
+
+  <p>
+    Remember: Oxygen gas (O₂) is a molecule but not a compound because
+    it contains only one type of element. Water (H₂O) is both a molecule
+    and a compound.
+  </p>
+</section>
+
+<section>
+  <h2>5. States of Matter – Các trạng thái của vật chất</h2>
+
+  <p>
+    The three common states of matter are solid, liquid and gas.
+    They differ in shape, volume and particle arrangement.
+  </p>
+
+  <p>
+    Ba trạng thái phổ biến của vật chất là rắn, lỏng và khí.
+    Chúng khác nhau về hình dạng, thể tích và cách sắp xếp các hạt.
+  </p>
+
+  <div class="grid">
+    <div class="matter-card">
+      <h3>Solid – Chất rắn</h3>
+      <p><strong>Shape:</strong> Definite</p>
+      <p><strong>Volume:</strong> Definite</p>
+      <p>Particles are closely packed and vibrate around fixed positions.</p>
+      <p><em>Các hạt nằm gần nhau và dao động quanh vị trí tương đối cố định.</em></p>
+      <p><strong>Examples:</strong> Metal, ice, aircraft structure.</p>
     </div>
 
-    <p><strong>Aircraft application / Ứng dụng hàng không:</strong></p>
-    <p>Density is important when considering material properties, fuel quantity and the relationship between mass and volume.</p>
-    <p>Khối lượng riêng quan trọng khi xem xét đặc tính vật liệu, lượng nhiên liệu và mối quan hệ giữa khối lượng với thể tích.</p>
-  </section>
-
-  <section class="card">
-    <h2>5. Physical Properties of Matter / Các tính chất vật lý của vật chất</h2>
-
-    <h3>5.1 Viscosity / Độ nhớt</h3>
-    <p><strong>English:</strong> Viscosity describes a fluid's resistance to flow.</p>
-    <p><strong>Tiếng Việt:</strong> Độ nhớt thể hiện mức độ cản trở dòng chảy của chất lỏng hoặc chất khí.</p>
-    <p><strong>Example:</strong> Lubricating oil has viscosity that affects its flow and lubrication characteristics.</p>
-    <p><strong>Ví dụ:</strong> Dầu bôi trơn có độ nhớt ảnh hưởng đến khả năng chảy và đặc tính bôi trơn.</p>
-
-    <h3>5.2 Compressibility / Tính chịu nén</h3>
-    <p><strong>English:</strong> Compressibility describes how much a substance can decrease in volume under pressure.</p>
-    <p><strong>Tiếng Việt:</strong> Tính chịu nén mô tả khả năng giảm thể tích của một chất khi chịu tác dụng của áp suất.</p>
-    <p>Gases are generally much more compressible than liquids.</p>
-    <p>Chất khí thường dễ bị nén hơn chất lỏng rất nhiều.</p>
-
-    <h3>5.3 Thermal Expansion / Sự giãn nở vì nhiệt</h3>
-    <p><strong>English:</strong> Most materials expand when heated and contract when cooled.</p>
-    <p><strong>Tiếng Việt:</strong> Hầu hết vật liệu giãn nở khi nóng lên và co lại khi lạnh đi.</p>
-    <p><strong>Example:</strong> Aircraft structural materials experience dimensional changes when temperature changes.</p>
-    <p><strong>Ví dụ:</strong> Vật liệu kết cấu máy bay có thể thay đổi kích thước khi nhiệt độ thay đổi.</p>
-
-    <h3>5.4 Conductivity / Tính dẫn điện và dẫn nhiệt</h3>
-    <p><strong>English:</strong> Conductivity describes how easily a material transfers heat or electrical current.</p>
-    <p><strong>Tiếng Việt:</strong> Tính dẫn điện hoặc dẫn nhiệt thể hiện khả năng truyền dòng điện hoặc nhiệt của vật liệu.</p>
-    <p>Metals are generally good conductors of heat and electricity.</p>
-    <p>Kim loại thường dẫn nhiệt và dẫn điện tốt.</p>
-
-    <h3>5.5 Melting Point and Boiling Point / Điểm nóng chảy và điểm sôi</h3>
-    <ul>
-      <li><strong>Melting point:</strong> Temperature at which a solid changes into a liquid.<br>Điểm nóng chảy: Nhiệt độ tại đó chất rắn chuyển thành chất lỏng.</li>
-      <li><strong>Boiling point:</strong> Temperature at which a liquid boils under a specified pressure.<br>Điểm sôi: Nhiệt độ tại đó chất lỏng sôi ở một áp suất xác định.</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h2>6. Application in Aircraft Maintenance / Ứng dụng trong bảo dưỡng máy bay</h2>
-
-    <table>
-      <tr>
-        <th>Aircraft item / Hạng mục</th>
-        <th>Relevant property / Tính chất liên quan</th>
-      </tr>
-      <tr>
-        <td>Aircraft structure / Kết cấu máy bay</td>
-        <td>Mass, density, strength and thermal expansion.<br>Khối lượng, khối lượng riêng, độ bền và giãn nở nhiệt.</td>
-      </tr>
-      <tr>
-        <td>Hydraulic fluid / Dầu thủy lực</td>
-        <td>Viscosity and temperature effects.<br>Độ nhớt và ảnh hưởng của nhiệt độ.</td>
-      </tr>
-      <tr>
-        <td>Pneumatic systems / Hệ thống khí nén</td>
-        <td>Gas pressure and compressibility.<br>Áp suất khí và tính chịu nén.</td>
-      </tr>
-      <tr>
-        <td>Fuel / Nhiên liệu</td>
-        <td>Density and volume.<br>Khối lượng riêng và thể tích.</td>
-      </tr>
-      <tr>
-        <td>Electrical components / Thiết bị điện</td>
-        <td>Electrical and thermal conductivity.<br>Tính dẫn điện và dẫn nhiệt.</td>
-      </tr>
-    </table>
-
-    <div class="highlight">
-      <strong>Important note / Lưu ý:</strong>
-      <p>Understanding material properties helps aircraft maintenance personnel understand technical systems and components. Actual maintenance tasks must always follow approved maintenance data.</p>
-      <p>Hiểu các tính chất vật liệu giúp nhân viên bảo dưỡng nắm được nguyên lý hoạt động của hệ thống và chi tiết máy bay. Các công việc bảo dưỡng thực tế luôn phải tuân thủ tài liệu bảo dưỡng được phê chuẩn.</p>
+    <div class="matter-card">
+      <h3>Liquid – Chất lỏng</h3>
+      <p><strong>Shape:</strong> Takes the shape of its container</p>
+      <p><strong>Volume:</strong> Nearly definite</p>
+      <p>Particles are close together but can move past one another.</p>
+      <p><em>Các hạt ở gần nhau nhưng có thể trượt qua nhau.</em></p>
+      <p><strong>Examples:</strong> Water, fuel, hydraulic fluid.</p>
     </div>
-  </section>
 
-  <section class="card">
-    <h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
-
-    <p>Choose the best answer for each question. / Chọn đáp án đúng nhất cho mỗi câu hỏi.</p>
-
-    <form id="quizForm">
-
-      <div class="quiz-question">
-        <p>Question 1. Which statement best defines matter?<br>Câu 1. Phát biểu nào định nghĩa đúng nhất về vật chất?</p>
-
-        <label><input type="radio" name="q1" value="a"> A. Anything that produces light / Bất cứ thứ gì phát ra ánh sáng</label>
-        <label><input type="radio" name="q1" value="b"> B. Anything that has mass and occupies space / Mọi thứ có khối lượng và chiếm không gian</label>
-        <label><input type="radio" name="q1" value="c"> C. Anything that has temperature / Mọi thứ có nhiệt độ</label>
-        <label><input type="radio" name="q1" value="d"> D. Only solid materials / Chỉ các vật liệu ở trạng thái rắn</label>
-
-        <div id="feedback1"></div>
-      </div>
-
-      <div class="quiz-question">
-        <p>Question 2. A material has a mass of 12 kg and a volume of 0.004 m³. What is its density?<br>Câu 2. Một vật liệu có khối lượng 12 kg và thể tích 0,004 m³. Khối lượng riêng là bao nhiêu?</p>
-
-        <label><input type="radio" name="q2" value="a"> A. 300 kg/m³</label>
-        <label><input type="radio" name="q2" value="b"> B. 1,200 kg/m³</label>
-        <label><input type="radio" name="q2" value="c"> C. 3,000 kg/m³</label>
-        <label><input type="radio" name="q2" value="d"> D. 4,000 kg/m³</label>
-
-        <div id="feedback2"></div>
-      </div>
-
-      <div class="quiz-question">
-        <p>Question 3. Which state of matter is generally the most compressible?<br>Câu 3. Trạng thái vật chất nào thường có tính chịu nén cao nhất?</p>
-
-        <label><input type="radio" name="q3" value="a"> A. Solid / Rắn</label>
-        <label><input type="radio" name="q3" value="b"> B. Liquid / Lỏng</label>
-        <label><input type="radio" name="q3" value="c"> C. Gas / Khí</label>
-        <label><input type="radio" name="q3" value="d"> D. All are equally compressible / Tất cả có tính chịu nén như nhau</label>
-
-        <div id="feedback3"></div>
-      </div>
-
-      <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
-      <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
-
-    </form>
-
-    <div id="result"></div>
-  </section>
-
-  <section class="card">
-    <h2>8. Lesson Summary / Tổng kết bài học</h2>
-
-    <ul>
-      <li>Matter has mass and occupies space. / Vật chất có khối lượng và chiếm không gian.</li>
-      <li>Matter commonly exists as solid, liquid and gas. / Vật chất thường tồn tại ở trạng thái rắn, lỏng và khí.</li>
-      <li>Density is mass divided by volume. / Khối lượng riêng bằng khối lượng chia cho thể tích.</li>
-      <li>Important properties include viscosity, compressibility, thermal expansion and conductivity. / Các tính chất quan trọng gồm độ nhớt, tính chịu nén, giãn nở nhiệt và tính dẫn điện, dẫn nhiệt.</li>
-      <li>Material properties are important in aircraft maintenance. / Tính chất vật liệu có vai trò quan trọng trong bảo dưỡng máy bay.</li>
-    </ul>
-
-    <div class="highlight">
-      <strong>Key Formula / Công thức cần nhớ:</strong>
-      <div class="formula">ρ = m / V</div>
+    <div class="matter-card">
+      <h3>Gas – Chất khí</h3>
+      <p><strong>Shape:</strong> No definite shape</p>
+      <p><strong>Volume:</strong> No definite volume</p>
+      <p>Particles are widely spaced and move freely.</p>
+      <p><em>Các hạt ở xa nhau và chuyển động tự do.</em></p>
+      <p><strong>Examples:</strong> Air, nitrogen, oxygen.</p>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>Next Lesson / Bài học tiếp theo</h2>
-    <h3>Lesson 2.2 – Mechanics / Cơ học</h3>
-    <p>Explore force, motion, work, energy and power.</p>
-    <p>Tìm hiểu về lực, chuyển động, công, năng lượng và công suất.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 600 190" role="img"
+         aria-label="Particle arrangement in solid liquid and gas">
+      <g transform="translate(20,10)">
+        <rect x="0" y="0" width="165" height="130" rx="8"
+              fill="#eaf4fc" stroke="#1769aa"/>
+        <g fill="#1769aa">
+          <circle cx="35" cy="35" r="8"/><circle cx="65" cy="35" r="8"/>
+          <circle cx="95" cy="35" r="8"/><circle cx="125" cy="35" r="8"/>
+          <circle cx="35" cy="65" r="8"/><circle cx="65" cy="65" r="8"/>
+          <circle cx="95" cy="65" r="8"/><circle cx="125" cy="65" r="8"/>
+          <circle cx="35" cy="95" r="8"/><circle cx="65" cy="95" r="8"/>
+          <circle cx="95" cy="95" r="8"/><circle cx="125" cy="95" r="8"/>
+        </g>
+        <text x="82" y="155" text-anchor="middle"
+              font-size="14" fill="#102b4e">SOLID</text>
+      </g>
 
-    <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
-      Back to Module 2 / Quay lại Module 2 →
-    </a>
-  </section>
+      <g transform="translate(218,10)">
+        <rect x="0" y="0" width="165" height="130" rx="8"
+              fill="#eaf4fc" stroke="#1769aa"/>
+        <g fill="#1769aa">
+          <circle cx="35" cy="80" r="8"/><circle cx="65" cy="95" r="8"/>
+          <circle cx="95" cy="72" r="8"/><circle cx="125" cy="90" r="8"/>
+          <circle cx="45" cy="110" r="8"/><circle cx="85" cy="110" r="8"/>
+          <circle cx="115" cy="45" r="8"/><circle cx="70" cy="55" r="8"/>
+          <circle cx="30" cy="48" r="8"/>
+        </g>
+        <text x="82" y="155" text-anchor="middle"
+              font-size="14" fill="#102b4e">LIQUID</text>
+      </g>
+
+      <g transform="translate(416,10)">
+        <rect x="0" y="0" width="165" height="130" rx="8"
+              fill="#eaf4fc" stroke="#1769aa"/>
+        <g fill="#1769aa">
+          <circle cx="25" cy="25" r="8"/><circle cx="115" cy="30" r="8"/>
+          <circle cx="75" cy="65" r="8"/><circle cx="140" cy="100" r="8"/>
+          <circle cx="35" cy="105" r="8"/><circle cx="95" cy="115" r="8"/>
+          <circle cx="125" cy="65" r="8"/>
+        </g>
+        <text x="82" y="155" text-anchor="middle"
+              font-size="14" fill="#102b4e">GAS</text>
+      </g>
+    </svg>
+    <small>Illustrative particle arrangement – Sơ đồ minh họa cách sắp xếp các hạt.</small>
+  </div>
+
+  <h3>Comparison – So sánh</h3>
+
+  <table>
+    <tr>
+      <th>Property</th>
+      <th>Solid</th>
+      <th>Liquid</th>
+      <th>Gas</th>
+    </tr>
+    <tr>
+      <td>Definite shape</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Definite volume</td>
+      <td>Yes</td>
+      <td>Nearly yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Compressibility</td>
+      <td>Very low</td>
+      <td>Low</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>Particle movement</td>
+      <td>Vibration</td>
+      <td>Sliding movement</td>
+      <td>Free movement</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>6. Changes of State – Sự chuyển trạng thái</h2>
+
+  <p>
+    Matter can change from one state to another when heat is added
+    or removed, or when pressure changes.
+  </p>
+
+  <p>
+    Vật chất có thể chuyển từ trạng thái này sang trạng thái khác
+    khi được cung cấp hoặc lấy đi nhiệt, hoặc khi áp suất thay đổi.
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 620 260" role="img"
+         aria-label="Changes of state diagram">
+      <rect x="225" y="12" width="170" height="52" rx="8"
+            fill="#dcecf9" stroke="#1769aa" stroke-width="2"/>
+      <text x="310" y="43" text-anchor="middle"
+            font-size="17" fill="#102b4e">SOLID</text>
+
+      <rect x="225" y="105" width="170" height="52" rx="8"
+            fill="#dcecf9" stroke="#1769aa" stroke-width="2"/>
+      <text x="310" y="136" text-anchor="middle"
+            font-size="17" fill="#102b4e">LIQUID</text>
+
+      <rect x="225" y="198" width="170" height="52" rx="8"
+            fill="#dcecf9" stroke="#1769aa" stroke-width="2"/>
+      <text x="310" y="229" text-anchor="middle"
+            font-size="17" fill="#102b4e">GAS</text>
+
+      <path d="M245 64 L245 104" stroke="#1769aa"
+            stroke-width="2" fill="none"/>
+      <path d="M239 96 L245 104 L251 96" fill="none"
+            stroke="#1769aa" stroke-width="2"/>
+      <text x="20" y="83" font-size="13" fill="#102b4e">Melting</text>
+      <text x="20" y="99" font-size="11" fill="#63758a">Nóng chảy</text>
+      <path d="M225 88 L190 88" stroke="#1769aa" stroke-width="1.5"/>
+
+      <path d="M375 105 L375 65" stroke="#c0392b"
+            stroke-width="2" fill="none"/>
+      <path d="M369 73 L375 65 L381 73" fill="none"
+            stroke="#c0392b" stroke-width="2"/>
+      <text x="420" y="83" font-size="13" fill="#102b4e">Freezing</text>
+      <text x="420" y="99" font-size="11" fill="#63758a">Đông đặc</text>
+
+      <path d="M245 157 L245 197" stroke="#1769aa"
+            stroke-width="2" fill="none"/>
+      <path d="M239 189 L245 197 L251 189" fill="none"
+            stroke="#1769aa" stroke-width="2"/>
+      <text x="20" y="176" font-size="13" fill="#102b4e">Vaporization</text>
+      <text x="20" y="192" font-size="11" fill="#63758a">Hóa hơi</text>
+      <path d="M225 181 L190 181" stroke="#1769aa" stroke-width="1.5"/>
+
+      <path d="M375 198 L375 158" stroke="#c0392b"
+            stroke-width="2" fill="none"/>
+      <path d="M369 166 L375 158 L381 166" fill="none"
+            stroke="#c0392b" stroke-width="2"/>
+      <text x="420" y="176" font-size="13" fill="#102b4e">Condensation</text>
+      <text x="420" y="192" font-size="11" fill="#63758a">Ngưng tụ</text>
+    </svg>
+    <small>Four common changes of state – Bốn quá trình chuyển trạng thái phổ biến.</small>
+  </div>
+
+  <table>
+    <tr>
+      <th>Process</th>
+      <th>Change</th>
+      <th>Heat transfer</th>
+      <th>Vietnamese</th>
+    </tr>
+    <tr>
+      <td>Melting</td>
+      <td>Solid → Liquid</td>
+      <td>Heat absorbed</td>
+      <td>Nóng chảy</td>
+    </tr>
+    <tr>
+      <td>Freezing</td>
+      <td>Liquid → Solid</td>
+      <td>Heat released</td>
+      <td>Đông đặc</td>
+    </tr>
+    <tr>
+      <td>Vaporization</td>
+      <td>Liquid → Gas</td>
+      <td>Heat absorbed</td>
+      <td>Hóa hơi</td>
+    </tr>
+    <tr>
+      <td>Condensation</td>
+      <td>Gas → Liquid</td>
+      <td>Heat released</td>
+      <td>Ngưng tụ</td>
+    </tr>
+    <tr>
+      <td>Sublimation</td>
+      <td>Solid → Gas</td>
+      <td>Heat absorbed</td>
+      <td>Thăng hoa</td>
+    </tr>
+    <tr>
+      <td>Deposition</td>
+      <td>Gas → Solid</td>
+      <td>Heat released</td>
+      <td>Ngưng kết</td>
+    </tr>
+  </table>
+
+  <h3>6.1 Melting and Freezing – Nóng chảy và đông đặc</h3>
+
+  <p>
+    Melting occurs when a solid absorbs sufficient energy to become
+    a liquid. Freezing occurs when a liquid loses energy and becomes
+    a solid.
+  </p>
+
+  <p>
+    Nóng chảy xảy ra khi chất rắn hấp thụ đủ năng lượng để chuyển thành
+    chất lỏng. Đông đặc xảy ra khi chất lỏng mất năng lượng và chuyển
+    thành chất rắn.
+  </p>
+
+  <h3>6.2 Vaporization – Hóa hơi</h3>
+
+  <p>
+    Vaporization is the change from liquid to gas. It includes
+    evaporation and boiling.
+  </p>
+
+  <ul>
+    <li><strong>Evaporation:</strong> Occurs at the surface of a liquid.
+      <br><em>Bay hơi: xảy ra tại bề mặt chất lỏng.</em>
+    </li>
+    <li><strong>Boiling:</strong> Occurs throughout the liquid at its
+      boiling condition for a given pressure.
+      <br><em>Sôi: xảy ra trong toàn bộ chất lỏng khi đạt điều kiện sôi
+      tương ứng với áp suất.</em>
+    </li>
+  </ul>
+
+  <h3>6.3 Condensation – Ngưng tụ</h3>
+
+  <p>
+    Condensation occurs when a gas loses energy and changes into a liquid.
+    It is important in understanding moisture formation and water
+    condensation in aircraft environments.
+  </p>
+
+  <p>
+    Ngưng tụ xảy ra khi chất khí mất năng lượng và chuyển thành chất lỏng.
+    Hiện tượng này có ý nghĩa trong việc tìm hiểu sự hình thành hơi ẩm
+    và nước ngưng tụ trong môi trường tàu bay.
+  </p>
+
+  <h3>6.4 Sublimation and Deposition – Thăng hoa và ngưng kết</h3>
+
+  <p>
+    Sublimation is the direct change from solid to gas without passing
+    through the liquid state. Deposition is the reverse process.
+  </p>
+
+  <p>
+    Thăng hoa là quá trình chất rắn chuyển trực tiếp thành khí mà không
+    qua trạng thái lỏng. Ngưng kết là quá trình ngược lại.
+  </p>
+</section>
+
+<section>
+  <h2>7. Physical and Chemical Changes</h2>
+  <p><em>Biến đổi vật lý và biến đổi hóa học</em></p>
+
+  <h3>7.1 Physical Change – Biến đổi vật lý</h3>
+
+  <p>
+    A physical change affects the form, size or state of a substance
+    without changing its chemical identity.
+  </p>
+
+  <p>
+    Biến đổi vật lý làm thay đổi hình dạng, kích thước hoặc trạng thái
+    của chất nhưng không làm thay đổi bản chất hóa học của chất đó.
+  </p>
+
+  <p>Examples – Ví dụ:</p>
+  <ul>
+    <li>Ice melting into water – Nước đá tan thành nước.</li>
+    <li>Water evaporating – Nước bay hơi.</li>
+    <li>Metal being cut into smaller pieces – Kim loại được cắt nhỏ.</li>
+  </ul>
+
+  <h3>7.2 Chemical Change – Biến đổi hóa học</h3>
+
+  <p>
+    A chemical change produces one or more new substances with
+    different chemical properties.
+  </p>
+
+  <p>
+    Biến đổi hóa học tạo ra một hoặc nhiều chất mới có tính chất
+    hóa học khác với chất ban đầu.
+  </p>
+
+  <p>Examples – Ví dụ:</p>
+  <ul>
+    <li>Combustion of fuel – Sự cháy của nhiên liệu.</li>
+    <li>Rusting of iron – Sự gỉ sét của sắt.</li>
+    <li>Chemical reaction between substances – Phản ứng hóa học giữa các chất.</li>
+  </ul>
+
+  <table>
+    <tr>
+      <th>Physical Change</th>
+      <th>Chemical Change</th>
+    </tr>
+    <tr>
+      <td>No new substance is formed.</td>
+      <td>New substance(s) are formed.</td>
+    </tr>
+    <tr>
+      <td>Usually changes state, shape or size.</td>
+      <td>Changes chemical composition.</td>
+    </tr>
+    <tr>
+      <td>Example: melting ice.</td>
+      <td>Example: burning fuel.</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>8. Applications in Aircraft Maintenance</h2>
+  <p><em>Ứng dụng trong bảo dưỡng tàu bay</em></p>
+
+  <h3>8.1 Aircraft Materials – Vật liệu tàu bay</h3>
+
+  <p>
+    Aircraft components are manufactured from different materials,
+    including metals, alloys, polymers, composites and other materials.
+    Their physical and chemical properties influence their applications.
+  </p>
+
+  <p>
+    Các chi tiết tàu bay được chế tạo từ nhiều loại vật liệu như kim loại,
+    hợp kim, polymer, composite và các vật liệu khác. Tính chất vật lý
+    và hóa học ảnh hưởng đến phạm vi ứng dụng của chúng.
+  </p>
+
+  <ul>
+    <li>Aluminium alloys – Hợp kim nhôm.</li>
+    <li>Titanium alloys – Hợp kim titanium.</li>
+    <li>Steel – Thép.</li>
+    <li>Composite materials – Vật liệu composite.</li>
+    <li>Polymers and elastomers – Polymer và vật liệu đàn hồi.</li>
+  </ul>
+
+  <h3>8.2 Fluids in Aircraft Systems – Chất lỏng trong hệ thống tàu bay</h3>
+
+  <p>
+    Aircraft systems use different fluids, such as fuel, hydraulic fluid,
+    lubricating oil and water. These substances are generally liquids
+    under their intended operating conditions.
+  </p>
+
+  <p>
+    Các hệ thống tàu bay sử dụng nhiều loại chất lỏng như nhiên liệu,
+    dầu thủy lực, dầu bôi trơn và nước. Các chất này thường tồn tại
+    ở trạng thái lỏng trong điều kiện làm việc dự kiến.
+  </p>
+
+  <h3>8.3 Gases in Aircraft – Chất khí trên tàu bay</h3>
+
+  <p>
+    Air, oxygen and nitrogen are examples of gases relevant to aviation.
+    Gas properties are important in understanding aircraft pressurization,
+    pneumatic systems and other aircraft applications.
+  </p>
+
+  <p>
+    Không khí, oxygen và nitrogen là những ví dụ về chất khí có liên quan
+    đến hàng không. Tính chất chất khí có ý nghĩa trong việc tìm hiểu
+    hệ thống điều áp, hệ thống khí nén và các ứng dụng khác.
+  </p>
+
+  <h3>8.4 Ice and Moisture – Băng và độ ẩm</h3>
+
+  <p>
+    Water can exist as liquid, vapour or ice. Understanding changes of
+    state helps explain condensation, frost and ice formation in
+    aircraft environments.
+  </p>
+
+  <p>
+    Nước có thể tồn tại dưới dạng lỏng, hơi hoặc băng. Hiểu biết về
+    sự chuyển trạng thái giúp giải thích hiện tượng ngưng tụ, sương giá
+    và hình thành băng trong môi trường tàu bay.
+  </p>
+
+  <div class="warning">
+    <strong>Maintenance safety note:</strong>
+    This lesson provides basic scientific knowledge only. It does not
+    replace approved maintenance data, aircraft maintenance manuals,
+    material specifications, safety data sheets or applicable procedures.
+    Always follow the approved data and organizational requirements.
+    <br><br>
+    <strong>Lưu ý an toàn bảo dưỡng:</strong>
+    Bài học chỉ cung cấp kiến thức khoa học cơ bản, không thay thế tài liệu
+    bảo dưỡng được phê chuẩn, AMM, tiêu chuẩn vật liệu, phiếu an toàn hóa chất
+    hoặc quy trình áp dụng.
+  </div>
+</section>
+
+<section>
+  <h2>9. Lesson Summary – Tổng kết bài học</h2>
+
+  <ul>
+    <li>Matter has mass and occupies space.
+      <br><em>Vật chất có khối lượng và chiếm không gian.</em>
+    </li>
+    <li>Elements consist of atoms with the same number of protons.
+      <br><em>Nguyên tố gồm các nguyên tử có cùng số proton.</em>
+    </li>
+    <li>Atoms contain protons, neutrons and electrons.
+      <br><em>Nguyên tử chứa proton, neutron và electron.</em>
+    </li>
+    <li>Molecules consist of two or more chemically bonded atoms.
+      <br><em>Phân tử gồm hai hoặc nhiều nguyên tử liên kết hóa học.</em>
+    </li>
+    <li>Compounds contain different chemical elements.
+      <br><em>Hợp chất chứa các nguyên tố hóa học khác nhau.</em>
+    </li>
+    <li>The three common states are solid, liquid and gas.
+      <br><em>Ba trạng thái phổ biến là rắn, lỏng và khí.</em>
+    </li>
+    <li>Matter changes state through processes such as melting,
+      freezing, vaporization and condensation.
+      <br><em>Vật chất chuyển trạng thái qua các quá trình như nóng chảy,
+      đông đặc, hóa hơi và ngưng tụ.</em>
+    </li>
+    <li>Physical changes do not create a new chemical substance,
+      while chemical changes do.
+      <br><em>Biến đổi vật lý không tạo chất mới, còn biến đổi hóa học
+      tạo ra chất mới.</em>
+    </li>
+  </ul>
+</section>
+
+<section id="quiz">
+  <h2>10. Knowledge Check – Kiểm tra kiến thức</h2>
+
+  <p>
+    Answer all 10 questions. Select one correct answer for each question.
+    <br>
+    <em>Trả lời 10 câu hỏi. Chọn một đáp án đúng cho mỗi câu.</em>
+  </p>
+
+  <p><strong>Progress – Tiến độ:</strong></p>
+  <div class="progress-container">
+    <div id="progress"></div>
+  </div>
+  <p id="progressText">0 / 10 questions answered</p>
+
+  <form id="quizForm">
+
+    <div class="quiz-question" data-answer="b"
+         data-explanation="Matter is anything that has mass and occupies space.">
+      <p>1. What is matter? – Vật chất là gì?</p>
+      <label><input type="radio" name="q1" value="a"> A. Anything that produces light</label>
+      <label><input type="radio" name="q1" value="b"> B. Anything that has mass and occupies space</label>
+      <label><input type="radio" name="q1" value="c"> C. Only solid objects</label>
+      <label><input type="radio" name="q1" value="d"> D. Only visible objects</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+         data-explanation="The number of protons determines the chemical element.">
+      <p>2. What determines the identity of a chemical element?</p>
+      <label><input type="radio" name="q2" value="a"> A. Number of neutrons</label>
+      <label><input type="radio" name="q2" value="b"> B. Number of molecules</label>
+      <label><input type="radio" name="q2" value="c"> C. Number of protons</label>
+      <label><input type="radio" name="q2" value="d"> D. Number of shells only</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a"
+         data-explanation="Protons and neutrons are located in the nucleus.">
+      <p>3. Where are protons and neutrons located?</p>
+      <label><input type="radio" name="q3" value="a"> A. In the nucleus</label>
+      <label><input type="radio" name="q3" value="b"> B. Outside the atom</label>
+      <label><input type="radio" name="q3" value="c"> C. In the electron shell only</label>
+      <label><input type="radio" name="q3" value="d"> D. Between molecules</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="d"
+         data-explanation="A neutral atom has equal numbers of protons and electrons.">
+      <p>4. A neutral atom has:</p>
+      <label><input type="radio" name="q4" value="a"> A. More electrons than protons</label>
+      <label><input type="radio" name="q4" value="b"> B. No protons</label>
+      <label><input type="radio" name="q4" value="c"> C. No electrons</label>
+      <label><input type="radio" name="q4" value="d"> D. Equal numbers of protons and electrons</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+         data-explanation="Water is a compound containing hydrogen and oxygen.">
+      <p>5. Which of the following is a chemical compound?</p>
+      <label><input type="radio" name="q5" value="a"> A. Oxygen (O₂)</label>
+      <label><input type="radio" name="q5" value="b"> B. Water (H₂O)</label>
+      <label><input type="radio" name="q5" value="c"> C. Nitrogen (N₂)</label>
+      <label><input type="radio" name="q5" value="d"> D. Iron (Fe)</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+         data-explanation="A liquid has a nearly definite volume but takes the shape of its container.">
+      <p>6. Which statement describes a liquid?</p>
+      <label><input type="radio" name="q6" value="a"> A. It has no definite volume</label>
+      <label><input type="radio" name="q6" value="b"> B. It has a definite shape</label>
+      <label><input type="radio" name="q6" value="c"> C. It has a nearly definite volume but no definite shape</label>
+      <label><input type="radio" name="q6" value="d"> D. It is always compressible like a gas</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a"
+         data-explanation="Melting is the change from solid to liquid.">
+      <p>7. What is melting?</p>
+      <label><input type="radio" name="q7" value="a"> A. Solid to liquid</label>
+      <label><input type="radio" name="q7" value="b"> B. Liquid to solid</label>
+      <label><input type="radio" name="q7" value="c"> C. Gas to liquid</label>
+      <label><input type="radio" name="q7" value="d"> D. Liquid to gas</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="d"
+         data-explanation="Condensation is the change from gas to liquid.">
+      <p>8. What is condensation?</p>
+      <label><input type="radio" name="q8" value="a"> A. Solid to gas</label>
+      <label><input type="radio" name="q8" value="b"> B. Liquid to solid</label>
+      <label><input type="radio" name="q8" value="c"> C. Liquid to gas</label>
+      <label><input type="radio" name="q8" value="d"> D. Gas to liquid</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+         data-explanation="Burning fuel is a chemical change because new substances are formed.">
+      <p>9. Which is an example of a chemical change?</p>
+      <label><input type="radio" name="q9" value="a"> A. Melting ice</label>
+      <label><input type="radio" name="q9" value="b"> B. Burning fuel</label>
+      <label><input type="radio" name="q9" value="c"> C. Cutting metal</label>
+      <label><input type="radio" name="q9" value="d"> D. Freezing water</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+         data-explanation="Oxygen gas (O₂) is a molecule but not a compound because it contains only oxygen atoms.">
+      <p>10. Why is oxygen gas (O₂) not a chemical compound?</p>
+      <label><input type="radio" name="q10" value="a"> A. It has no atoms</label>
+      <label><input type="radio" name="q10" value="b"> B. It is a liquid</label>
+      <label><input type="radio" name="q10" value="c"> C. It contains only one type of element</label>
+      <label><input type="radio" name="q10" value="d"> D. It has no molecules</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" id="submitBtn" onclick="submitQuiz()">
+      Submit Answers
+    </button>
+    <button type="button" onclick="resetQuiz()">
+      Try Again
+    </button>
+
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>11. References and Further Study</h2>
+
+  <ol>
+    <li>
+      EASA Part-66, Appendix I – Basic Knowledge Requirements,
+      Module 2.1 Matter.
+      <br>
+      <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules"
+         target="_blank" rel="noopener">
+        EASA Easy Access Rules
+      </a>
+    </li>
+    <li>
+      FAA Aviation Mechanic General, Airframe, and Powerplant
+      Airman Certification Standards – Physics for Aviation.
+      <br>
+      <a href="https://www.faa.gov/training_testing/testing/acs"
+         target="_blank" rel="noopener">
+        FAA Aviation Mechanic ACS
+      </a>
+    </li>
+    <li>
+      FAA Aviation Maintenance Technician Handbook – General,
+      Chapter 5: Physics for Aviation.
+      <br>
+      <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+         target="_blank" rel="noopener">
+        FAA Aviation Handbooks
+      </a>
+    </li>
+  </ol>
+
+  <div class="warning">
+    This is an independent educational resource. It is not an
+    EASA-approved or FAA-approved training course and does not
+    replace the official regulatory material.
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
-  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
-  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
-  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
-  <p><a href="../index.html">Home / Trang chủ</a></p>
+  AVIATION TRAINING BY BA VUONG
+  <br>
+  Aircraft Maintenance Knowledge and Training
 </footer>
 
 <script>
-const answers = {
-  q1: "b",
-  q2: "c",
-  q3: "c"
-};
+const questions = document.querySelectorAll(".quiz-question");
+const totalQuestions = questions.length;
 
-const explanations = {
-  q1: "Correct. Matter has mass and occupies space. / Chính xác. Vật chất có khối lượng và chiếm không gian.",
-  q2: "Correct. Density = 12 / 0.004 = 3,000 kg/m³. / Chính xác. Khối lượng riêng = 12 / 0,004 = 3.000 kg/m³.",
-  q3: "Correct. Gases are generally much more compressible than solids and liquids. / Chính xác. Chất khí thường dễ bị nén hơn chất rắn và chất lỏng."
-};
+function updateProgress() {
+  let answered = 0;
 
-function checkAnswers() {
-  let score = 0;
-  let unanswered = 0;
-
-  for (let i = 1; i <= 3; i++) {
-    const question = "q" + i;
+  questions.forEach((question, index) => {
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      'input[name="q' + (index + 1) + '"]:checked'
+    );
+    if (selected) answered++;
+  });
+
+  document.getElementById("progress").style.width =
+    (answered / totalQuestions * 100) + "%";
+
+  document.getElementById("progressText").textContent =
+    answered + " / " + totalQuestions + " questions answered";
+}
+
+document.querySelectorAll('#quizForm input').forEach(input => {
+  input.addEventListener("change", updateProgress);
+});
+
+function submitQuiz() {
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((question, index) => {
+    const questionNumber = index + 1;
+    const selected = document.querySelector(
+      'input[name="q' + questionNumber + '"]:checked'
     );
 
-    const feedback = document.getElementById("feedback" + i);
+    const correctAnswer = question.dataset.answer;
+    const feedback = question.querySelector(".feedback");
 
     if (!selected) {
-      unanswered++;
-      feedback.innerHTML = '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
-    } else if (selected.value === answers[question]) {
-      score++;
-      feedback.innerHTML = '<p class="correct">Correct! ' + explanations[question] + '</p>';
-    } else {
-      feedback.innerHTML = '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
+      feedback.textContent = "Not answered. " +
+        question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+      return;
     }
-  }
 
+    answered++;
+
+    if (selected.value === correctAnswer) {
+      score++;
+      feedback.textContent = "Correct! " +
+        question.dataset.explanation;
+      feedback.className = "feedback correct";
+    } else {
+      feedback.textContent = "Incorrect. Correct answer: " +
+        correctAnswer.toUpperCase() + ". " +
+        question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+    }
+  });
+
+  const percentage = Math.round(score / totalQuestions * 100);
   const result = document.getElementById("result");
+
   result.style.display = "block";
 
-  if (unanswered > 0) {
-    result.innerHTML =
-      "<strong>Please answer all questions.</strong><br>" +
-      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
+  let message = "";
+
+  if (percentage >= 75) {
+    message = "Good result! You have achieved the practice benchmark.";
   } else {
-    result.innerHTML =
-      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
-      "<p>" + (score === 3
-        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
-        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
-      "</p>";
+    message = "Please review the lesson and try again.";
   }
+
+  result.innerHTML =
+    "<h3>Assessment Result</h3>" +
+    "<p><strong>Score: " + score + " / " +
+    totalQuestions + "</strong></p>" +
+    "<p><strong>Percentage: " + percentage + "%</strong></p>" +
+    "<p>" + message + "</p>" +
+    "<p>Questions answered: " + answered +
+    " / " + totalQuestions + "</p>" +
+    "<small>The 75% benchmark is for practice only. " +
+    "It is not an official EASA or FAA pass mark.</small>";
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function resetQuiz() {
   document.getElementById("quizForm").reset();
 
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("feedback" + i).innerHTML = "";
-  }
+  questions.forEach(question => {
+    const feedback = question.querySelector(".feedback");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
 
   document.getElementById("result").style.display = "none";
+  updateProgress();
+
+  document.getElementById("quiz").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
+
+updateProgress();
 </script>
 
 </body>
