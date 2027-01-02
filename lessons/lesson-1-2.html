@@ -5,303 +5,946 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson 1.2 - Algebra | Aviation Training by Ba Vuong</title>
+
 <style>
 :root {
-  --navy:#102b4e;
-  --blue:#2878c8;
-  --light:#eaf4fc;
-  --text:#26384a;
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #243447;
+  --muted: #60758a;
+  --border: #d6e2ee;
+  --green: #198754;
+  --red: #c0392b;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
-  color:var(--text);
-  background:#f4f7fb;
+
+* {
+  box-sizing: border-box;
 }
-header{background:var(--navy);padding:18px 6%}
-header a{color:white;text-decoration:none;font-weight:bold}
-.hero{
-  background:linear-gradient(120deg,#102b4e,#23649c);
-  color:white;padding:45px 6%;
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fc;
+  color: var(--text);
+  line-height: 1.7;
 }
-.hero h1{margin:0 0 8px;font-size:32px}
-.container{max-width:1000px;margin:30px auto;padding:0 20px}
-.card{
-  background:white;padding:24px;margin-bottom:22px;
-  border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05);
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
 }
-h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
-h3{color:var(--blue)}
-.formula{
-  background:var(--light);padding:12px 18px;
-  border-radius:7px;font-weight:bold;margin:12px 0;
-  overflow-wrap:anywhere;
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
 }
-.example{
-  border-left:4px solid var(--blue);
-  background:#f7faff;padding:12px 18px;margin:15px 0;
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
 }
-.question{
-  border:1px solid #d8e2ed;padding:16px;
-  border-radius:8px;margin:15px 0;
+
+header p {
+  margin: 0;
+  color: #d7e8f8;
 }
-.question label{display:block;margin:7px 0;cursor:pointer}
-button{
-  background:var(--blue);color:white;border:0;
-  padding:12px 22px;border-radius:6px;
-  cursor:pointer;font-size:15px;font-weight:bold;
+
+nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
 }
-button:hover{background:var(--navy)}
-#result{font-weight:bold;margin-top:15px}
-footer{
-  background:var(--navy);color:white;
-  text-align:center;padding:22px;margin-top:45px;
+
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
 }
-.note{background:#fff6df;padding:15px;border-radius:8px}
-@media(max-width:600px){
-  .hero h1{font-size:26px}
-  .card{padding:18px}
+
+main {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+section {
+  background: white;
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+h2 {
+  color: var(--navy);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 9px;
+  margin-top: 0;
+}
+
+h3 {
+  color: #1d568b;
+  margin-top: 22px;
+}
+
+.objective {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+
+.formula {
+  background: #f0f5fa;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.example {
+  background: #f8fafc;
+  border-left: 4px solid var(--green);
+  padding: 13px 17px;
+  margin: 12px 0;
+}
+
+.note {
+  background: #fff8e6;
+  border-left: 4px solid #e0a000;
+  padding: 13px 17px;
+  margin: 14px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--light);
+  color: var(--navy);
+}
+
+.quiz-question {
+  padding: 16px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+
+.quiz-question p {
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.quiz-question label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 8px 8px 0;
+}
+
+button:hover {
+  background: var(--navy);
+}
+
+#result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+}
+
+.correct {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.incorrect {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.progress {
+  height: 9px;
+  background: #e2eaf2;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+
+footer {
+  text-align: center;
+  background: var(--navy);
+  color: white;
+  padding: 20px;
+  margin-top: 35px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media(max-width: 650px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  section {
+    padding: 17px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 7px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+  <div class="header-inner">
+    <h1>LESSON 1.2 – ALGEBRA</h1>
+    <p>Module 1: Mathematics | Basic Aircraft Maintenance B1/B2</p>
+    <p>Đại số – Toán học cơ bản trong bảo dưỡng tàu bay</p>
+  </div>
 </header>
 
-<section class="hero">
-<h1>LESSON 1.2 – ALGEBRA</h1>
-<p>MODULE 1 – MATHEMATICS | BASIC B1.1 / B2</p>
-<p>Bài 1.2 – Đại số trong đào tạo kỹ thuật bảo dưỡng tàu bay</p>
+<nav>
+  <div class="header-inner">
+    <a href="../module-1.html">← Back to Module 1 – Mathematics</a>
+  </div>
+</nav>
+
+<main>
+
+<section>
+  <h2>1. Learning Objectives – Mục tiêu bài học</h2>
+
+  <p>After completing this lesson, students should be able to:</p>
+
+  <ul>
+    <li>Understand basic algebraic terminology and symbols.</li>
+    <li>Simplify algebraic expressions.</li>
+    <li>Apply the rules of algebraic operations.</li>
+    <li>Solve simple linear equations.</li>
+    <li>Rearrange formulas to calculate unknown quantities.</li>
+    <li>Apply algebra to basic aircraft maintenance calculations.</li>
+  </ul>
+
+  <p><strong>Sau bài học, học viên có thể:</strong></p>
+
+  <ul>
+    <li>Hiểu các thuật ngữ và ký hiệu đại số cơ bản.</li>
+    <li>Rút gọn biểu thức đại số.</li>
+    <li>Thực hiện các phép toán đại số.</li>
+    <li>Giải phương trình bậc nhất đơn giản.</li>
+    <li>Biến đổi công thức để tìm đại lượng chưa biết.</li>
+    <li>Vận dụng đại số trong các phép tính bảo dưỡng tàu bay cơ bản.</li>
+  </ul>
+
+  <div class="objective">
+    <strong>Training level:</strong> EASA Part-66 Module 1.2 – Algebra.
+    <br>
+    <strong>Study focus:</strong> Basic algebraic expressions and equations.
+    <br>
+    <strong>FAA reference:</strong> Aviation Mechanic General mathematics and related calculation skills.
+  </div>
+
+  <p class="small">
+    This lesson is an independent learning resource. It is not an approved EASA or FAA training programme.
+  </p>
 </section>
 
-<main class="container">
+<section>
+  <h2>2. Basic Algebraic Concepts – Khái niệm đại số cơ bản</h2>
 
-<section class="card">
-<h2>1. Learning Objectives / Mục tiêu học tập</h2>
-<p>After completing this lesson, learners should be able to:</p>
-<ul>
-<li>Identify variables and constants.</li>
-<li>Understand and simplify basic algebraic expressions.</li>
-<li>Solve simple algebraic equations.</li>
-<li>Rearrange formulae to make a different variable the subject.</li>
-<li>Apply algebra to simple electrical and maintenance examples.</li>
-</ul>
-<p><strong>Sau khi hoàn thành bài học, học viên có thể:</strong></p>
-<ul>
-<li>Nhận biết biến số và hằng số.</li>
-<li>Hiểu và rút gọn các biểu thức đại số cơ bản.</li>
-<li>Giải các phương trình đại số đơn giản.</li>
-<li>Biến đổi công thức để đưa một biến khác về dạng chủ thể.</li>
-<li>Áp dụng đại số vào các ví dụ điện học và bảo dưỡng đơn giản.</li>
-</ul>
+  <h3>2.1 What is Algebra? – Đại số là gì?</h3>
+
+  <p>
+    Algebra is a branch of mathematics that uses letters and symbols
+    to represent unknown or variable quantities.
+  </p>
+
+  <p>
+    Đại số là một nhánh của toán học sử dụng chữ cái và ký hiệu
+    để biểu diễn các đại lượng chưa biết hoặc thay đổi.
+  </p>
+
+  <div class="formula">
+    Example: x + 5 = 12
+  </div>
+
+  <p>
+    In this equation, <strong>x</strong> is the unknown quantity.
+    Its value is 7.
+  </p>
+
+  <h3>2.2 Important Terms – Thuật ngữ quan trọng</h3>
+
+  <table>
+    <tr>
+      <th>English</th>
+      <th>Vietnamese</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Variable</td>
+      <td>Biến số</td>
+      <td>x, y, z</td>
+    </tr>
+    <tr>
+      <td>Constant</td>
+      <td>Hằng số</td>
+      <td>5, 10, 100</td>
+    </tr>
+    <tr>
+      <td>Coefficient</td>
+      <td>Hệ số</td>
+      <td>In 3x, coefficient = 3</td>
+    </tr>
+    <tr>
+      <td>Term</td>
+      <td>Hạng tử</td>
+      <td>3x, 5, 2y</td>
+    </tr>
+    <tr>
+      <td>Expression</td>
+      <td>Biểu thức</td>
+      <td>3x + 5</td>
+    </tr>
+    <tr>
+      <td>Equation</td>
+      <td>Phương trình</td>
+      <td>3x + 5 = 20</td>
+    </tr>
+    <tr>
+      <td>Unknown</td>
+      <td>Ẩn số</td>
+      <td>x</td>
+    </tr>
+  </table>
 </section>
 
-<section class="card">
-<h2>2. Variables and Constants / Biến số và hằng số</h2>
-<p>A variable is a symbol, usually a letter, representing a value that can change.</p>
-<p>Biến số là một ký hiệu, thường là chữ cái, đại diện cho một giá trị có thể thay đổi.</p>
+<section>
+  <h2>3. Algebraic Expressions – Biểu thức đại số</h2>
 
-<div class="formula">Example: x, y, V, I, R</div>
+  <h3>3.1 Like Terms – Các hạng tử đồng dạng</h3>
 
-<p>A constant is a value that remains fixed in a particular expression or calculation.</p>
-<p>Hằng số là giá trị không thay đổi trong một biểu thức hoặc phép tính cụ thể.</p>
+  <p>
+    Like terms have the same variable raised to the same power.
+    They can be combined by adding or subtracting their coefficients.
+  </p>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>In the expression 3x + 5:</p>
-<ul>
-<li>x is the variable / x là biến số.</li>
-<li>3 is the coefficient of x / 3 là hệ số của x.</li>
-<li>5 is the constant term / 5 là hạng tử hằng số.</li>
-</ul>
-</div>
+  <p>
+    Các hạng tử đồng dạng có cùng biến và cùng số mũ.
+    Ta có thể cộng hoặc trừ các hệ số của chúng.
+  </p>
+
+  <div class="example">
+    <strong>Example 1:</strong>
+    <br>
+    3x + 5x = 8x
+    <br><br>
+    <strong>Example 2:</strong>
+    <br>
+    7a - 2a + 4 = 5a + 4
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong>
+    3x + 2y cannot be simplified to 5xy or 5x.
+    Different variables are not like terms.
+  </div>
+
+  <h3>3.2 Multiplication and Division</h3>
+
+  <div class="formula">
+    3 × x = 3x
+    <br>
+    4 × 2x = 8x
+    <br>
+    12x ÷ 3 = 4x
+  </div>
+
+  <h3>3.3 Brackets – Dấu ngoặc</h3>
+
+  <p>
+    When multiplying a number outside brackets, multiply it by
+    every term inside the brackets.
+  </p>
+
+  <div class="formula">
+    a(b + c) = ab + ac
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    3(x + 4)
+    <br>
+    = 3x + 12
+  </div>
+
+  <h3>3.4 Order of Operations – Thứ tự thực hiện phép tính</h3>
+
+  <p>Use the following order:</p>
+
+  <ol>
+    <li>Brackets – Dấu ngoặc</li>
+    <li>Orders / Powers – Lũy thừa</li>
+    <li>Multiplication and Division – Nhân và chia</li>
+    <li>Addition and Subtraction – Cộng và trừ</li>
+  </ol>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    2 + 3 × 4
+    <br>
+    = 2 + 12
+    <br>
+    = 14
+  </div>
 </section>
 
-<section class="card">
-<h2>3. Algebraic Expressions / Biểu thức đại số</h2>
-<p>An algebraic expression combines numbers, variables and mathematical operations.</p>
-<p>Biểu thức đại số kết hợp số, biến số và các phép toán.</p>
+<section>
+  <h2>4. Simple Algebraic Equations – Phương trình đại số đơn giản</h2>
 
-<div class="formula">3x + 2x = 5x</div>
-<div class="formula">7a - 3a = 4a</div>
-<div class="formula">2(x + 3) = 2x + 6</div>
+  <h3>4.1 Understanding an Equation</h3>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Simplify 4x + 3x - 2.</p>
-<p>Rút gọn biểu thức 4x + 3x - 2.</p>
-<p>4x + 3x - 2 = <strong>7x - 2</strong></p>
-</div>
+  <p>
+    An equation states that two mathematical expressions have
+    equal values.
+  </p>
+
+  <p>
+    Phương trình thể hiện hai biểu thức toán học có giá trị bằng nhau.
+  </p>
+
+  <div class="formula">
+    x + 5 = 12
+  </div>
+
+  <h3>4.2 Solving a Simple Equation</h3>
+
+  <p><strong>Example 1:</strong> Solve x + 5 = 12.</p>
+
+  <ol>
+    <li>Subtract 5 from both sides.</li>
+    <li>x = 12 - 5</li>
+    <li>x = 7</li>
+  </ol>
+
+  <p><strong>Example 2:</strong> Solve 3x = 18.</p>
+
+  <ol>
+    <li>Divide both sides by 3.</li>
+    <li>x = 18 / 3</li>
+    <li>x = 6</li>
+  </ol>
+
+  <p><strong>Example 3:</strong> Solve 2x + 4 = 14.</p>
+
+  <ol>
+    <li>Subtract 4 from both sides: 2x = 10.</li>
+    <li>Divide both sides by 2.</li>
+    <li>x = 5.</li>
+  </ol>
+
+  <h3>4.3 Equations with Brackets</h3>
+
+  <div class="example">
+    <strong>Example:</strong> Solve 2(x + 3) = 14.
+    <br><br>
+    Expand brackets:
+    <br>
+    2x + 6 = 14
+    <br><br>
+    Subtract 6:
+    <br>
+    2x = 8
+    <br><br>
+    Divide by 2:
+    <br>
+    <strong>x = 4</strong>
+  </div>
 </section>
 
-<section class="card">
-<h2>4. Equations / Phương trình</h2>
-<p>An equation states that two expressions have equal values.</p>
-<p>Phương trình thể hiện hai biểu thức có giá trị bằng nhau.</p>
+<section>
+  <h2>5. Rearranging Formulas – Biến đổi công thức</h2>
 
-<div class="formula">x + 5 = 12</div>
-<p>Subtract 5 from both sides:</p>
-<p>Trừ 5 ở cả hai vế:</p>
-<div class="formula">x = 12 - 5 = 7</div>
+  <p>
+    Rearranging a formula means changing its arrangement to make
+    a different variable the subject.
+  </p>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Solve 3x = 18.</p>
-<p>Giải phương trình 3x = 18.</p>
-<p>x = 18 / 3 = <strong>6</strong></p>
-</div>
+  <p>
+    Biến đổi công thức là thay đổi cách sắp xếp các đại lượng
+    để đưa đại lượng cần tìm về một phía của phương trình.
+  </p>
+
+  <h3>5.1 Basic Formula Rearrangement</h3>
+
+  <div class="formula">
+    A = B + C
+    <br>
+    B = A - C
+    <br>
+    C = A - B
+  </div>
+
+  <h3>5.2 Formula with Multiplication</h3>
+
+  <div class="formula">
+    V = I × R
+    <br><br>
+    I = V / R
+    <br><br>
+    R = V / I
+  </div>
+
+  <p>
+    This is the basic electrical relationship known as Ohm's Law.
+  </p>
+
+  <h3>5.3 Formula with Division</h3>
+
+  <div class="formula">
+    Speed = Distance / Time
+    <br><br>
+    Distance = Speed × Time
+    <br><br>
+    Time = Distance / Speed
+  </div>
+
+  <h3>5.4 Formula with Powers</h3>
+
+  <div class="formula">
+    A = πr²
+    <br><br>
+    r = √(A / π)
+  </div>
+
+  <p>
+    The second equation is obtained by making the radius r the subject.
+  </p>
+
+  <div class="note">
+    Always check the units and physical meaning of each quantity
+    after rearranging a formula.
+  </div>
 </section>
 
-<section class="card">
-<h2>5. Rearranging Formulae / Biến đổi công thức</h2>
-<p>A formula can be rearranged to calculate a different variable. Whatever operation is performed on one side must also be performed on the other side.</p>
-<p>Có thể biến đổi công thức để tính một biến khác. Phép toán thực hiện ở một vế phải được thực hiện tương ứng ở vế còn lại.</p>
+<section>
+  <h2>6. Algebra Applications in Aircraft Maintenance</h2>
 
-<h3>Example 1 – Electrical Formula / Công thức điện học</h3>
-<div class="formula">V = I × R</div>
-<p>Where / Trong đó:</p>
-<ul>
-<li>V = Voltage (V) / Điện áp (V)</li>
-<li>I = Current (A) / Dòng điện (A)</li>
-<li>R = Resistance (Ω) / Điện trở (Ω)</li>
-</ul>
+  <p>
+    The following examples demonstrate how algebra can be used
+    in basic engineering calculations.
+  </p>
 
-<p>To calculate current / Để tính dòng điện:</p>
-<div class="formula">I = V / R</div>
+  <h3>6.1 Electrical Calculation – Tính toán điện</h3>
 
-<p>To calculate resistance / Để tính điện trở:</p>
-<div class="formula">R = V / I</div>
+  <p>
+    A simple illustrative circuit has a voltage of 28 V and
+    a resistance of 7 Ω.
+  </p>
 
-<div class="example">
-<strong>Example 2 / Ví dụ 2:</strong>
-<p>Given V = 28 V and R = 7 Ω, calculate I.</p>
-<p>Cho V = 28 V và R = 7 Ω, tính I.</p>
-<p>I = 28 / 7 = <strong>4 A</strong></p>
-</div>
+  <div class="formula">
+    I = V / R
+    <br>
+    I = 28 / 7
+    <br>
+    I = 4 A
+  </div>
 
-<h3>Example 3 – Speed Formula / Công thức tốc độ</h3>
-<div class="formula">Speed = Distance / Time</div>
-<p>Rearranged to calculate distance:</p>
-<p>Biến đổi để tính quãng đường:</p>
-<div class="formula">Distance = Speed × Time</div>
+  <p>
+    The calculated current is 4 amperes.
+  </p>
+
+  <h3>6.2 Distance and Time</h3>
+
+  <p>
+    An aircraft travels a distance of 600 km at a constant
+    illustrative speed of 300 km/h.
+  </p>
+
+  <div class="formula">
+    Time = Distance / Speed
+    <br>
+    Time = 600 / 300
+    <br>
+    Time = 2 hours
+  </div>
+
+  <h3>6.3 Pressure Calculation</h3>
+
+  <p>
+    Pressure is force divided by area.
+  </p>
+
+  <div class="formula">
+    P = F / A
+    <br><br>
+    F = P × A
+    <br><br>
+    A = F / P
+  </div>
+
+  <div class="example">
+    <strong>Illustrative example:</strong>
+    <br>
+    Force = 1,000 N
+    <br>
+    Area = 0.02 m²
+    <br><br>
+    P = 1,000 / 0.02
+    <br>
+    <strong>P = 50,000 Pa</strong>
+  </div>
+
+  <h3>6.4 Temperature Conversion</h3>
+
+  <div class="formula">
+    °F = (°C × 9/5) + 32
+    <br><br>
+    °C = (°F - 32) × 5/9
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    Convert 20°C to Fahrenheit.
+    <br>
+    °F = (20 × 9/5) + 32
+    <br>
+    <strong>°F = 68</strong>
+  </div>
+
+  <div class="note">
+    These are mathematical training examples only. They are not
+    aircraft maintenance instructions, component limits, or approved
+    engineering data. Always use current approved maintenance data
+    and applicable procedures for actual aircraft maintenance.
+  </div>
 </section>
 
-<section class="card">
-<h2>6. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng tàu bay</h2>
+<section>
+  <h2>7. Common Algebra Mistakes – Lỗi thường gặp</h2>
 
-<div class="example">
-<h3>Electrical Calculation / Tính toán điện</h3>
-<p>In a simplified learning example, a circuit has a voltage of 28 V and a resistance of 7 Ω.</p>
-<p>Trong ví dụ học tập đơn giản, một mạch điện có điện áp 28 V và điện trở 7 Ω.</p>
-<p>Using Ohm's law:</p>
-<p>Áp dụng định luật Ohm:</p>
-<p>I = V / R = 28 / 7 = <strong>4 A</strong></p>
-</div>
-
-<div class="example">
-<h3>Formula Substitution / Thay giá trị vào công thức</h3>
-<p>If P = V × I, V = 28 V and I = 4 A:</p>
-<p>Nếu P = V × I, V = 28 V và I = 4 A:</p>
-<p>P = 28 × 4 = <strong>112 W</strong></p>
-</div>
-
-<p>These examples demonstrate mathematical principles only. They are not approved aircraft electrical limits or maintenance instructions.</p>
-<p>Các ví dụ chỉ minh họa nguyên lý toán học, không phải giới hạn điện hoặc hướng dẫn bảo dưỡng tàu bay được phê chuẩn.</p>
+  <table>
+    <tr>
+      <th>Incorrect</th>
+      <th>Correct</th>
+      <th>Explanation</th>
+    </tr>
+    <tr>
+      <td>3x + 2 = 5x</td>
+      <td>3x + 2</td>
+      <td>Unlike terms cannot be combined.</td>
+    </tr>
+    <tr>
+      <td>2(x + 3) = 2x + 3</td>
+      <td>2x + 6</td>
+      <td>Multiply every term inside brackets.</td>
+    </tr>
+    <tr>
+      <td>10 / 2 + 3 = 10 / 5</td>
+      <td>5 + 3 = 8</td>
+      <td>Follow the correct order of operations.</td>
+    </tr>
+    <tr>
+      <td>x + 5 = 12 → x = 17</td>
+      <td>x = 7</td>
+      <td>Subtract 5 from both sides.</td>
+    </tr>
+  </table>
 </section>
 
-<section class="card">
-<h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
-<p>Select one correct answer for each question.</p>
-<p>Chọn một đáp án đúng cho mỗi câu hỏi.</p>
+<section id="quiz">
+  <h2>8. Knowledge Check – Kiểm tra kiến thức</h2>
 
-<form id="quiz">
+  <p>
+    Select one answer for each question. Submit your answers
+    to see your score and explanations.
+  </p>
 
-<div class="question">
-<p><strong>Question 1:</strong> In the expression 5x + 3, what is the variable?</p>
-<p><em>Trong biểu thức 5x + 3, đâu là biến số?</em></p>
-<label><input type="radio" name="q1" value="a"> A. 5</label>
-<label><input type="radio" name="q1" value="b"> B. x</label>
-<label><input type="radio" name="q1" value="c"> C. 3</label>
-<label><input type="radio" name="q1" value="d"> D. 8</label>
-</div>
+  <p><strong>Progress:</strong></p>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+  <p id="progressText" class="small">0 of 10 questions answered</p>
 
-<div class="question">
-<p><strong>Question 2:</strong> Solve the equation 3x = 21.</p>
-<p><em>Giải phương trình 3x = 21.</em></p>
-<label><input type="radio" name="q2" value="a"> A. 6</label>
-<label><input type="radio" name="q2" value="b"> B. 7</label>
-<label><input type="radio" name="q2" value="c"> C. 8</label>
-<label><input type="radio" name="q2" value="d"> D. 9</label>
-</div>
+  <div id="questions"></div>
 
-<div class="question">
-<p><strong>Question 3:</strong> If V = I × R, V = 28 V and R = 7 Ω, what is I?</p>
-<p><em>Nếu V = I × R, V = 28 V và R = 7 Ω, I bằng bao nhiêu?</em></p>
-<label><input type="radio" name="q3" value="a"> A. 2 A</label>
-<label><input type="radio" name="q3" value="b"> B. 3 A</label>
-<label><input type="radio" name="q3" value="c"> C. 4 A</label>
-<label><input type="radio" name="q3" value="d"> D. 5 A</label>
-</div>
+  <button type="button" onclick="submitQuiz()">Submit Answers</button>
+  <button type="button" onclick="resetQuiz()">Try Again</button>
 
-<button type="button" onclick="checkQuiz()">Submit Answers / Nộp bài</button>
-<p id="result" aria-live="polite"></p>
-</form>
+  <div id="result"></div>
 </section>
 
-<section class="card note">
-<h2>Important Note / Lưu ý</h2>
-<p>This lesson is for educational purposes only. Numerical examples are illustrative and must not be treated as approved aircraft maintenance limits or procedures.</p>
-<p>Bài học chỉ phục vụ mục đích đào tạo. Các ví dụ số liệu chỉ mang tính minh họa, không được xem là giới hạn hoặc quy trình bảo dưỡng tàu bay được phê chuẩn.</p>
+<section>
+  <h2>9. Lesson Summary – Tổng kết bài học</h2>
+
+  <ul>
+    <li>Algebra uses letters to represent unknown quantities.</li>
+    <li>Like terms can be combined.</li>
+    <li>Brackets must be expanded correctly.</li>
+    <li>Equations are solved by performing equal operations on both sides.</li>
+    <li>Formulas can be rearranged to find unknown variables.</li>
+    <li>Algebra supports basic engineering calculations.</li>
+  </ul>
+
+  <h3>Key Formulas</h3>
+
+  <div class="formula">
+    V = I × R
+    <br>
+    P = F / A
+    <br>
+    Speed = Distance / Time
+    <br>
+    A = πr²
+    <br>
+    °F = (°C × 9/5) + 32
+  </div>
 </section>
 
-<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+<section>
+  <h2>10. References – Tài liệu tham khảo</h2>
+
+  <ul>
+    <li>EASA Part-66, Appendix I – Basic Knowledge Requirements, Module 1: Mathematics, particularly Section 1.2 Algebra.</li>
+    <li>FAA Aviation Mechanic General – Mathematics knowledge areas.</li>
+    <li>FAA Aviation Maintenance Technician Handbook – General, relevant mathematics and basic engineering calculations.</li>
+  </ul>
+
+  <p class="small">
+    Refer to the current applicable regulatory publications and examination
+    standards when preparing an approved training syllabus.
+  </p>
+</section>
 
 </main>
 
 <footer>
-<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
-<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+  <strong>AVIATION TRAINING BY BA VUONG</strong>
+  <p>Aircraft Maintenance Training | B1 / B2</p>
 </footer>
 
 <script>
-function checkQuiz() {
-  const answers = {q1:"b", q2:"b", q3:"c"};
+const quizData = [
+  {
+    q: "What is the value of x in x + 5 = 12?",
+    options: ["5", "7", "12", "17"],
+    answer: 1,
+    explanation: "Subtract 5 from both sides. x = 12 - 5 = 7."
+  },
+  {
+    q: "Simplify: 3x + 5x.",
+    options: ["8x", "8x²", "15x", "2x"],
+    answer: 0,
+    explanation: "Like terms are combined by adding coefficients: 3x + 5x = 8x."
+  },
+  {
+    q: "Expand: 2(x + 4).",
+    options: ["2x + 4", "2x + 8", "x + 8", "6x"],
+    answer: 1,
+    explanation: "Multiply 2 by both terms: 2x + 8."
+  },
+  {
+    q: "Solve: 4x = 20.",
+    options: ["4", "5", "16", "80"],
+    answer: 1,
+    explanation: "Divide both sides by 4. x = 20 / 4 = 5."
+  },
+  {
+    q: "Solve: 2x + 6 = 16.",
+    options: ["4", "5", "6", "11"],
+    answer: 1,
+    explanation: "Subtract 6 to get 2x = 10. Divide by 2: x = 5."
+  },
+  {
+    q: "Which expression represents Ohm's Law?",
+    options: ["V = I × R", "V = I + R", "V = I / R", "V = R - I"],
+    answer: 0,
+    explanation: "Ohm's Law is V = I × R."
+  },
+  {
+    q: "If V = 24 V and R = 6 Ω, what is the current?",
+    options: ["2 A", "3 A", "4 A", "6 A"],
+    answer: 2,
+    explanation: "I = V / R = 24 / 6 = 4 A."
+  },
+  {
+    q: "Rearrange A = B + C to make B the subject.",
+    options: ["B = A + C", "B = A - C", "B = C - A", "B = A × C"],
+    answer: 1,
+    explanation: "Subtract C from both sides: B = A - C."
+  },
+  {
+    q: "Convert 20°C to Fahrenheit.",
+    options: ["32°F", "50°F", "68°F", "72°F"],
+    answer: 2,
+    explanation: "°F = (20 × 9/5) + 32 = 68°F."
+  },
+  {
+    q: "Which is the correct expansion of 3(a + 2)?",
+    options: ["3a + 2", "3a + 6", "a + 6", "5a"],
+    answer: 1,
+    explanation: "Multiply 3 by both terms: 3a + 6."
+  }
+];
+
+const questionsElement = document.getElementById("questions");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const resultElement = document.getElementById("result");
+
+function renderQuiz() {
+  questionsElement.innerHTML = "";
+
+  quizData.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "quiz-question";
+
+    const question = document.createElement("p");
+    question.textContent = `${index + 1}. ${item.q}`;
+    div.appendChild(question);
+
+    item.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+
+      radio.type = "radio";
+      radio.name = `question${index}`;
+      radio.value = optionIndex;
+      radio.addEventListener("change", updateProgress);
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(" " + option));
+      div.appendChild(label);
+    });
+
+    questionsElement.appendChild(div);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  let answered = 0;
+
+  quizData.forEach((item, index) => {
+    if (document.querySelector(`input[name="question${index}"]:checked`)) {
+      answered++;
+    }
+  });
+
+  progressBar.style.width = (answered / quizData.length * 100) + "%";
+  progressText.textContent = `${answered} of ${quizData.length} questions answered`;
+}
+
+function submitQuiz() {
   let score = 0;
   let unanswered = 0;
 
-  for (const question in answers) {
+  const questionBlocks = document.querySelectorAll(".quiz-question");
+
+  questionBlocks.forEach((block, index) => {
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      `input[name="question${index}"]:checked`
     );
+
+    const feedback = document.createElement("div");
+    feedback.style.marginTop = "10px";
 
     if (!selected) {
       unanswered++;
-    } else if (selected.value === answers[question]) {
+      feedback.innerHTML =
+        `<span class="incorrect">Not answered.</span> ${quizData[index].explanation}`;
+    } else if (Number(selected.value) === quizData[index].answer) {
       score++;
+      feedback.innerHTML =
+        `<span class="correct">Correct!</span> ${quizData[index].explanation}`;
+    } else {
+      feedback.innerHTML =
+        `<span class="incorrect">Incorrect.</span> Correct answer: ${quizData[index].options[quizData[index].answer]}. ${quizData[index].explanation}`;
     }
-  }
 
-  const result = document.getElementById("result");
+    block.appendChild(feedback);
+  });
 
-  if (unanswered > 0) {
-    result.textContent =
-      "Please answer all questions. / Vui lòng trả lời tất cả câu hỏi.";
-    result.style.color = "#b45309";
-    return;
-  }
+  const percentage = Math.round(score / quizData.length * 100);
 
-  result.textContent =
-    "Your score: " + score + "/3 – " +
-    (score === 3 ? "Excellent! / Xuất sắc!" :
-    score === 2 ? "Good work! / Làm tốt!" :
-    "Please review the lesson. / Hãy ôn tập lại bài học.");
+  resultElement.style.display = "block";
+  resultElement.style.background = "#eaf4fc";
 
-  result.style.color = score >= 2 ? "green" : "#b91c1c";
+  resultElement.innerHTML = `
+    <h3>Quiz Result</h3>
+    <p><strong>Score: ${score} / ${quizData.length} (${percentage}%)</strong></p>
+    <p>Unanswered questions: ${unanswered}</p>
+    <p>${percentage >= 75
+      ? "Good work! Review the explanations to strengthen your knowledge."
+      : "Please review the lesson and try again."}</p>
+    <p class="small">75% is a practice benchmark only, not an official EASA or FAA pass mark.</p>
+  `;
+
+  resultElement.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  document.querySelectorAll("#quiz input").forEach(input => {
+    input.disabled = true;
+  });
 }
+
+function resetQuiz() {
+  renderQuiz();
+  resultElement.style.display = "none";
+  resultElement.innerHTML = "";
+}
+
+renderQuiz();
 </script>
 
 </body>
