@@ -7,136 +7,184 @@
 <title>Module 2 - Final Assessment | Aviation Training by Ba Vuong</title>
 
 <style>
-:root {
+:root{
   --navy:#102b4e;
   --blue:#2878c8;
   --light:#eaf4fc;
-  --white:#fff;
+  --white:#ffffff;
   --text:#263445;
-  --border:#d6e3ef;
-  --green:#198754;
+  --muted:#64748b;
+  --green:#16834a;
   --red:#c0392b;
+  --border:#d8e3ee;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   background:#f3f7fb;
   color:var(--text);
-  line-height:1.6;
+  line-height:1.65;
 }
 header{
-  background:var(--navy);
+  background:linear-gradient(120deg,var(--navy),#174b7d);
   color:white;
+  padding:35px 20px;
   text-align:center;
-  padding:30px 16px;
 }
-header h1{margin:0 0 8px}
-header p{margin:4px;color:#dcecff}
+header h1{margin:0 0 8px;font-size:30px}
+header p{margin:5px 0;color:#e4effa}
 .container{
-  max-width:950px;
-  margin:28px auto;
+  max-width:1050px;
+  margin:25px auto;
   padding:0 16px;
 }
-a{
-  color:var(--blue);
-  text-decoration:none;
-  font-weight:bold;
-}
-.intro,.question,.result{
+.panel{
   background:white;
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:20px;
-  margin-bottom:18px;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px rgba(16,43,78,.05);
 }
-h2{color:var(--navy)}
-.topic{
-  color:var(--blue);
-  border-bottom:2px solid var(--blue);
-  padding-bottom:8px;
-  margin-top:32px;
+h2{color:var(--navy);margin-top:0}
+h3{color:var(--navy)}
+.subtitle{color:var(--muted);font-size:14px}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
 }
-.question h3{
-  color:var(--navy);
-  margin-top:0;
-}
-.vn{
-  color:#53677d;
-  font-style:italic;
-}
-.options label{
-  display:block;
-  padding:11px 12px;
-  margin:8px 0;
-  border:1px solid var(--border);
-  border-radius:7px;
-  cursor:pointer;
-  background:#fbfdff;
-}
-.options label:hover{background:var(--light)}
-.options input{margin-right:9px}
-.explanation{
-  display:none;
-  padding:13px;
-  margin-top:13px;
-  border-radius:6px;
+.info-card{
   background:var(--light);
-  border-left:4px solid var(--blue);
-}
-.correct-answer{color:var(--green);font-weight:bold}
-.wrong-answer{color:var(--red);font-weight:bold}
-button{
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:7px;
-  padding:12px 22px;
-  font-size:16px;
-  cursor:pointer;
-  margin:8px 8px 8px 0;
-}
-button:hover{background:var(--navy)}
-.result{
-  display:none;
+  border-radius:9px;
+  padding:14px;
   text-align:center;
 }
+.info-card strong{
+  display:block;
+  color:var(--navy);
+  font-size:22px;
+}
+.timer{
+  font-size:25px;
+  font-weight:bold;
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.timer.warning{color:var(--red)}
+.progress-wrap{
+  background:#e5edf5;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress-bar{
+  background:var(--blue);
+  height:100%;
+  width:0;
+  transition:width .2s;
+}
+.question{
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+}
+.question:last-child{border-bottom:0}
+.question h3{font-size:17px;margin:0 0 5px}
+.question .vietnamese{
+  color:#526477;
+  margin:0 0 12px;
+}
+.options{display:grid;gap:9px}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px 13px;
+  cursor:pointer;
+  background:#fff;
+}
+.option:hover{
+  background:var(--light);
+  border-color:var(--blue);
+}
+.option input{
+  margin-top:5px;
+  accent-color:var(--blue);
+}
+.option.correct{
+  background:#e9f7ef;
+  border-color:var(--green);
+}
+.option.incorrect{
+  background:#fff0ef;
+  border-color:var(--red);
+}
+.explanation{
+  display:none;
+  margin-top:12px;
+  padding:12px 15px;
+  border-radius:8px;
+  background:#f0f6fc;
+  border-left:4px solid var(--blue);
+}
+.explanation.show{display:block}
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 7px 5px 0;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e7eef6;color:var(--navy)}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.result{
+  display:none;
+  background:#edf6ff;
+  border:1px solid #c8dff4;
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+.result.show{display:block}
 .score{
-  font-size:32px;
+  font-size:36px;
   font-weight:bold;
   color:var(--navy);
 }
-.result-detail{
-  background:var(--light);
-  border-radius:8px;
-  padding:15px;
-  margin-top:15px;
+.topic-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
 }
-.progress{
-  height:10px;
-  background:#e1e9f1;
-  border-radius:10px;
-  overflow:hidden;
-  margin:15px 0;
-}
-.progress-bar{
-  height:100%;
-  width:0;
-  background:var(--blue);
-  transition:width .4s;
+.note{
+  background:#fff8e8;
+  border-left:4px solid #e3a52f;
+  padding:13px 16px;
+  border-radius:6px;
 }
 footer{
-  background:var(--navy);
-  color:white;
   text-align:center;
-  padding:20px;
-  margin-top:35px;
+  color:var(--muted);
+  padding:25px 15px;
   font-size:13px;
 }
 @media(max-width:600px){
-  .container{padding:0 12px}
-  .question,.intro{padding:15px}
-  button{width:100%;margin:7px 0}
+  header h1{font-size:23px}
+  .panel{padding:16px}
+  .info-grid{grid-template-columns:1fr}
+  .topic-row{font-size:14px}
+  button{width:100%;margin:5px 0}
 }
 </style>
 </head>
@@ -145,709 +193,866 @@ footer{
 
 <header>
   <h1>MODULE 2 – PHYSICS</h1>
-  <p>Final Assessment | Bài kiểm tra cuối Module</p>
+  <p>Final Assessment | Bài đánh giá tổng kết</p>
   <p>Aviation Training by Ba Vuong</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<p>
-  <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-</p>
+<section class="panel">
+  <h2>Examination Instructions – Hướng dẫn làm bài</h2>
 
-<section class="intro">
-  <h2>Final Assessment – 30 Questions</h2>
-
-  <p>
-    This assessment covers all five topics in Module 2 – Physics.
-    Read each question carefully and select ONE correct answer.
-  </p>
-
-  <p class="vn">
-    Bài kiểm tra đánh giá kiến thức của cả 5 chủ đề trong Module 2 – Physics.
-    Đọc kỹ từng câu hỏi và chọn MỘT đáp án đúng.
-  </p>
+  <div class="info-grid">
+    <div class="info-card">
+      <strong>40</strong>
+      Questions
+      <br>Câu hỏi
+    </div>
+    <div class="info-card">
+      <strong>60 min</strong>
+      Suggested Time
+      <br>Thời gian tham khảo
+    </div>
+    <div class="info-card">
+      <strong>4</strong>
+      Options per Question
+      <br>Lựa chọn mỗi câu
+    </div>
+  </div>
 
   <ul>
-    <li>30 multiple-choice questions / 30 câu hỏi trắc nghiệm</li>
-    <li>6 questions per topic / 6 câu cho mỗi chủ đề</li>
-    <li>One correct answer per question / Mỗi câu có một đáp án đúng</li>
-    <li>Automatic scoring and explanations / Tự động chấm điểm và giải thích</li>
+    <li>Select only ONE answer for each question.</li>
+    <li>All questions have equal marks.</li>
+    <li>Submit your answers before the timer expires.</li>
+    <li>After submission, review the correct answers and explanations.</li>
   </ul>
 
-  <div class="result-detail">
-    <strong>Suggested target / Mục tiêu đề xuất:</strong>
-    75% or above – 23/30 correct answers.
-    <br>
-    Đây là ngưỡng luyện tập tham khảo, không phải tiêu chuẩn đánh giá chính thức.
+  <ul>
+    <li>Chỉ chọn MỘT đáp án cho mỗi câu hỏi.</li>
+    <li>Tất cả câu hỏi có điểm số như nhau.</li>
+    <li>Nộp bài trước khi hết thời gian.</li>
+    <li>Sau khi nộp bài, xem lại đáp án đúng và phần giải thích.</li>
+  </ul>
+
+  <div class="note">
+    This is an independent educational assessment. The suggested time and any study benchmark on this page are not official EASA or FAA examination requirements or pass marks.
+    <br>Đây là bài đánh giá phục vụ học tập độc lập. Thời gian và mốc tham khảo trên trang không phải yêu cầu hoặc điểm đạt chính thức của kỳ thi EASA hay FAA.
   </div>
 </section>
 
-<form id="quizForm">
+<section class="panel">
+  <h2>Examination Status – Trạng thái bài thi</h2>
 
-<!-- 2.1 MATTER -->
-<h2 class="topic">2.1 Matter – Vật chất</h2>
+  <div class="topic-row">
+    <span>Time remaining – Thời gian còn lại</span>
+    <span class="timer" id="timer">60:00</span>
+  </div>
 
-<div class="question" data-answer="b">
-<h3>Question 1. Which statement best describes matter?</h3>
-<p class="vn">Phát biểu nào mô tả đúng nhất về vật chất?</p>
-<div class="options">
-<label><input type="radio" name="q1" value="a"> A. Anything that produces light.</label>
-<label><input type="radio" name="q1" value="b"> B. Anything that has mass and occupies space.</label>
-<label><input type="radio" name="q1" value="c"> C. Anything that has temperature only.</label>
-<label><input type="radio" name="q1" value="d"> D. Anything that moves.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B.</strong><br>
-Matter has mass and occupies space (has volume).<br>
-<span class="vn">Vật chất có khối lượng và chiếm không gian (có thể tích).</span>
-</div>
-</div>
+  <div id="progressText">0 / 40 questions answered</div>
 
-<div class="question" data-answer="c">
-<h3>Question 2. What is the SI unit of mass?</h3>
-<p class="vn">Đơn vị SI của khối lượng là gì?</p>
-<div class="options">
-<label><input type="radio" name="q2" value="a"> A. Newton (N)</label>
-<label><input type="radio" name="q2" value="b"> B. Cubic metre (m³)</label>
-<label><input type="radio" name="q2" value="c"> C. Kilogram (kg)</label>
-<label><input type="radio" name="q2" value="d"> D. Pascal (Pa)</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. Kilogram (kg).</strong><br>
-The kilogram is the SI base unit of mass.<br>
-<span class="vn">Kilogram là đơn vị cơ bản SI của khối lượng.</span>
-</div>
-</div>
-
-<div class="question" data-answer="a">
-<h3>Question 3. A component has a mass of 12 kg and a volume of 0.004 m³. What is its density?</h3>
-<p class="vn">Một chi tiết có khối lượng 12 kg và thể tích 0,004 m³. Khối lượng riêng của nó là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q3" value="a"> A. 3,000 kg/m³</label>
-<label><input type="radio" name="q3" value="b"> B. 48 kg/m³</label>
-<label><input type="radio" name="q3" value="c"> C. 300 kg/m³</label>
-<label><input type="radio" name="q3" value="d"> D. 0.00033 kg/m³</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. 3,000 kg/m³.</strong><br>
-ρ = m/V = 12/0.004 = 3,000 kg/m³.<br>
-<span class="vn">ρ = m/V = 12/0,004 = 3.000 kg/m³.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 4. Which state of matter has a definite volume but no definite shape?</h3>
-<p class="vn">Trạng thái vật chất nào có thể tích xác định nhưng không có hình dạng xác định?</p>
-<div class="options">
-<label><input type="radio" name="q4" value="a"> A. Solid</label>
-<label><input type="radio" name="q4" value="b"> B. Gas</label>
-<label><input type="radio" name="q4" value="c"> C. Plasma only</label>
-<label><input type="radio" name="q4" value="d"> D. Liquid</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. Liquid.</strong><br>
-A liquid has a definite volume but takes the shape of its container.<br>
-<span class="vn">Chất lỏng có thể tích xác định nhưng có hình dạng phụ thuộc vào vật chứa.</span>
-</div>
-</div>
-
-<div class="question" data-answer="b">
-<h3>Question 5. What happens to most materials when they are heated?</h3>
-<p class="vn">Điều gì thường xảy ra với phần lớn vật liệu khi được nung nóng?</p>
-<div class="options">
-<label><input type="radio" name="q5" value="a"> A. They always lose mass.</label>
-<label><input type="radio" name="q5" value="b"> B. They expand.</label>
-<label><input type="radio" name="q5" value="c"> C. Their density always increases.</label>
-<label><input type="radio" name="q5" value="d"> D. They stop vibrating.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. They expand.</strong><br>
-Most materials expand when heated, although the amount and behaviour depend on the material and conditions.<br>
-<span class="vn">Phần lớn vật liệu giãn nở khi nóng lên, tuy nhiên mức độ phụ thuộc vào vật liệu và điều kiện.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 6. Which property is particularly important when calculating the mass of a known volume of fuel?</h3>
-<p class="vn">Đặc tính nào đặc biệt quan trọng khi tính khối lượng của một thể tích nhiên liệu đã biết?</p>
-<div class="options">
-<label><input type="radio" name="q6" value="a"> A. Colour</label>
-<label><input type="radio" name="q6" value="b"> B. Transparency</label>
-<label><input type="radio" name="q6" value="c"> C. Density</label>
-<label><input type="radio" name="q6" value="d"> D. Electrical resistance</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. Density.</strong><br>
-Mass can be calculated using m = ρV when density and volume are known.<br>
-<span class="vn">Có thể tính khối lượng theo công thức m = ρV khi biết khối lượng riêng và thể tích.</span>
-</div>
-</div>
-
-<!-- 2.2 MECHANICS -->
-<h2 class="topic">2.2 Mechanics – Cơ học</h2>
-
-<div class="question" data-answer="a">
-<h3>Question 7. A vehicle travels 150 metres in 10 seconds. What is its average speed?</h3>
-<p class="vn">Một phương tiện di chuyển 150 mét trong 10 giây. Tốc độ trung bình là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q7" value="a"> A. 15 m/s</label>
-<label><input type="radio" name="q7" value="b"> B. 1500 m/s</label>
-<label><input type="radio" name="q7" value="c"> C. 10 m/s</label>
-<label><input type="radio" name="q7" value="d"> D. 0.15 m/s</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. 15 m/s.</strong><br>
-Speed = distance/time = 150/10 = 15 m/s.<br>
-<span class="vn">Tốc độ = quãng đường/thời gian = 150/10 = 15 m/s.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 8. An object increases its velocity from 5 m/s to 25 m/s in 4 seconds. What is its acceleration?</h3>
-<p class="vn">Một vật tăng vận tốc từ 5 m/s lên 25 m/s trong 4 giây. Gia tốc bằng bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q8" value="a"> A. 2 m/s²</label>
-<label><input type="radio" name="q8" value="b"> B. 4 m/s²</label>
-<label><input type="radio" name="q8" value="c"> C. 5 m/s²</label>
-<label><input type="radio" name="q8" value="d"> D. 20 m/s²</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. 5 m/s².</strong><br>
-a = (v-u)/t = (25-5)/4 = 5 m/s².<br>
-<span class="vn">a = (v-u)/t = (25-5)/4 = 5 m/s².</span>
-</div>
-</div>
-
-<div class="question" data-answer="b">
-<h3>Question 9. According to Newton's Second Law, force is equal to:</h3>
-<p class="vn">Theo định luật II Newton, lực bằng:</p>
-<div class="options">
-<label><input type="radio" name="q9" value="a"> A. Mass divided by acceleration.</label>
-<label><input type="radio" name="q9" value="b"> B. Mass multiplied by acceleration.</label>
-<label><input type="radio" name="q9" value="c"> C. Velocity multiplied by time.</label>
-<label><input type="radio" name="q9" value="d"> D. Distance divided by time.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. Mass multiplied by acceleration.</strong><br>
-F = ma, where F is the resultant force.<br>
-<span class="vn">F = ma, trong đó F là hợp lực tác dụng lên vật.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 10. What is the approximate weight of a 10 kg object on Earth? Use g = 9.81 m/s².</h3>
-<p class="vn">Trọng lượng xấp xỉ của vật có khối lượng 10 kg trên Trái Đất là bao nhiêu? Lấy g = 9,81 m/s².</p>
-<div class="options">
-<label><input type="radio" name="q10" value="a"> A. 10 N</label>
-<label><input type="radio" name="q10" value="b"> B. 0.98 N</label>
-<label><input type="radio" name="q10" value="c"> C. 981 N</label>
-<label><input type="radio" name="q10" value="d"> D. 98.1 N</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. 98.1 N.</strong><br>
-W = mg = 10 × 9.81 = 98.1 N.<br>
-<span class="vn">W = mg = 10 × 9,81 = 98,1 N.</span>
-</div>
-</div>
-
-<div class="question" data-answer="a">
-<h3>Question 11. A force of 50 N moves an object 4 metres in the direction of the force. How much work is done?</h3>
-<p class="vn">Một lực 50 N làm vật dịch chuyển 4 mét cùng hướng với lực. Công thực hiện là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q11" value="a"> A. 200 J</label>
-<label><input type="radio" name="q11" value="b"> B. 12.5 J</label>
-<label><input type="radio" name="q11" value="c"> C. 54 J</label>
-<label><input type="radio" name="q11" value="d"> D. 400 J</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. 200 J.</strong><br>
-Work = F × d = 50 × 4 = 200 J.<br>
-<span class="vn">Công = F × d = 50 × 4 = 200 J.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 12. A force of 100 N acts perpendicular to a lever arm 0.2 m from the pivot. What is the moment?</h3>
-<p class="vn">Một lực 100 N tác dụng vuông góc với cánh tay đòn, cách điểm tựa 0,2 m. Mô men lực là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q12" value="a"> A. 20 N</label>
-<label><input type="radio" name="q12" value="b"> B. 500 N·m</label>
-<label><input type="radio" name="q12" value="c"> C. 20 N·m</label>
-<label><input type="radio" name="q12" value="d"> D. 100.2 N·m</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. 20 N·m.</strong><br>
-Moment = force × perpendicular distance = 100 × 0.2 = 20 N·m.<br>
-<span class="vn">Mô men = lực × khoảng cách vuông góc = 100 × 0,2 = 20 N·m.</span>
-</div>
-</div>
-
-<!-- 2.3 FLUID DYNAMICS -->
-<h2 class="topic">2.3 Fluid Dynamics – Động lực học chất lưu</h2>
-
-<div class="question" data-answer="b">
-<h3>Question 13. A force of 200 N acts on an area of 0.5 m². What pressure is produced?</h3>
-<p class="vn">Một lực 200 N tác dụng lên diện tích 0,5 m². Áp suất tạo ra là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q13" value="a"> A. 100 Pa</label>
-<label><input type="radio" name="q13" value="b"> B. 400 Pa</label>
-<label><input type="radio" name="q13" value="c"> C. 200.5 Pa</label>
-<label><input type="radio" name="q13" value="d"> D. 0.0025 Pa</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. 400 Pa.</strong><br>
-P = F/A = 200/0.5 = 400 Pa.<br>
-<span class="vn">P = F/A = 200/0,5 = 400 Pa.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 14. What is the SI unit of pressure?</h3>
-<p class="vn">Đơn vị SI của áp suất là gì?</p>
-<div class="options">
-<label><input type="radio" name="q14" value="a"> A. Joule</label>
-<label><input type="radio" name="q14" value="b"> B. Watt</label>
-<label><input type="radio" name="q14" value="c"> C. Kilogram</label>
-<label><input type="radio" name="q14" value="d"> D. Pascal</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. Pascal (Pa).</strong><br>
-One pascal is equal to one newton per square metre (N/m²).<br>
-<span class="vn">Một pascal bằng một newton trên mét vuông (N/m²).</span>
-</div>
-</div>
-
-<div class="question" data-answer="a">
-<h3>Question 15. In a hydraulic system, which principle explains the transmission of pressure through an enclosed fluid?</h3>
-<p class="vn">Trong hệ thống thủy lực, nguyên lý nào giải thích sự truyền áp suất qua chất lỏng kín?</p>
-<div class="options">
-<label><input type="radio" name="q15" value="a"> A. Pascal's principle</label>
-<label><input type="radio" name="q15" value="b"> B. Newton's First Law</label>
-<label><input type="radio" name="q15" value="c"> C. Boyle's law</label>
-<label><input type="radio" name="q15" value="d"> D. Law of reflection</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. Pascal's principle.</strong><br>
-A pressure change applied to an enclosed fluid at rest is transmitted undiminished throughout the fluid.<br>
-<span class="vn">Sự thay đổi áp suất tác dụng lên chất lỏng kín đứng yên được truyền nguyên vẹn trong chất lỏng.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 16. A fluid flows through a pipe with an area of 0.02 m² at a velocity of 3 m/s. What is the volume flow rate?</h3>
-<p class="vn">Chất lỏng chảy qua ống có tiết diện 0,02 m² với vận tốc 3 m/s. Lưu lượng thể tích là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q16" value="a"> A. 0.006 m³/s</label>
-<label><input type="radio" name="q16" value="b"> B. 0.02 m³/s</label>
-<label><input type="radio" name="q16" value="c"> C. 0.06 m³/s</label>
-<label><input type="radio" name="q16" value="d"> D. 6 m³/s</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. 0.06 m³/s.</strong><br>
-Q = A × v = 0.02 × 3 = 0.06 m³/s.<br>
-<span class="vn">Q = A × v = 0,02 × 3 = 0,06 m³/s.</span>
-</div>
-</div>
-
-<div class="question" data-answer="b">
-<h3>Question 17. For steady incompressible flow, what happens to velocity when the cross-sectional area of a pipe becomes smaller?</h3>
-<p class="vn">Với dòng chảy ổn định không nén được, vận tốc thay đổi thế nào khi tiết diện ống nhỏ hơn?</p>
-<div class="options">
-<label><input type="radio" name="q17" value="a"> A. Velocity decreases.</label>
-<label><input type="radio" name="q17" value="b"> B. Velocity increases.</label>
-<label><input type="radio" name="q17" value="c"> C. Velocity becomes zero.</label>
-<label><input type="radio" name="q17" value="d"> D. Velocity is always unchanged.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. Velocity increases.</strong><br>
-The continuity equation A₁v₁ = A₂v₂ applies to steady incompressible flow. A smaller area means a higher velocity for the same flow rate.<br>
-<span class="vn">Theo phương trình liên tục, tiết diện nhỏ hơn tương ứng với vận tốc lớn hơn khi lưu lượng không đổi.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 18. Bernoulli's equation relates pressure, velocity and:</h3>
-<p class="vn">Phương trình Bernoulli liên hệ áp suất, vận tốc và đại lượng nào?</p>
-<div class="options">
-<label><input type="radio" name="q18" value="a"> A. Electrical resistance</label>
-<label><input type="radio" name="q18" value="b"> B. Magnetic field</label>
-<label><input type="radio" name="q18" value="c"> C. Colour</label>
-<label><input type="radio" name="q18" value="d"> D. Elevation</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. Elevation.</strong><br>
-The ideal Bernoulli equation includes pressure energy, kinetic energy per unit volume and gravitational potential energy per unit volume.<br>
-<span class="vn">Phương trình Bernoulli lý tưởng bao gồm thành phần áp suất, động năng trên một đơn vị thể tích và thế năng trọng trường trên một đơn vị thể tích.</span>
-</div>
-</div>
-
-<!-- 2.4 THERMODYNAMICS -->
-<h2 class="topic">2.4 Thermodynamics – Nhiệt động lực học</h2>
-
-<div class="question" data-answer="a">
-<h3>Question 19. What is the SI unit of temperature?</h3>
-<p class="vn">Đơn vị SI của nhiệt độ là gì?</p>
-<div class="options">
-<label><input type="radio" name="q19" value="a"> A. Kelvin (K)</label>
-<label><input type="radio" name="q19" value="b"> B. Celsius (°C)</label>
-<label><input type="radio" name="q19" value="c"> C. Fahrenheit (°F)</label>
-<label><input type="radio" name="q19" value="d"> D. Joule (J)</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. Kelvin (K).</strong><br>
-Kelvin is the SI base unit of thermodynamic temperature.<br>
-<span class="vn">Kelvin là đơn vị cơ bản SI của nhiệt độ nhiệt động lực học.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 20. Convert 100°C into Kelvin.</h3>
-<p class="vn">Chuyển đổi 100°C sang Kelvin.</p>
-<div class="options">
-<label><input type="radio" name="q20" value="a"> A. 100 K</label>
-<label><input type="radio" name="q20" value="b"> B. 173.15 K</label>
-<label><input type="radio" name="q20" value="c"> C. 373.15 K</label>
-<label><input type="radio" name="q20" value="d"> D. 273.15 K</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. 373.15 K.</strong><br>
-T(K) = θ(°C) + 273.15 = 100 + 273.15 = 373.15 K.<br>
-<span class="vn">T(K) = 100 + 273,15 = 373,15 K.</span>
-</div>
-</div>
-
-<div class="question" data-answer="b">
-<h3>Question 21. Which method of heat transfer does not require a material medium?</h3>
-<p class="vn">Phương thức truyền nhiệt nào không cần môi trường vật chất?</p>
-<div class="options">
-<label><input type="radio" name="q21" value="a"> A. Conduction</label>
-<label><input type="radio" name="q21" value="b"> B. Radiation</label>
-<label><input type="radio" name="q21" value="c"> C. Convection</label>
-<label><input type="radio" name="q21" value="d"> D. All three require a material medium.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. Radiation.</strong><br>
-Thermal radiation can travel through a vacuum. Conduction and convection require matter.<br>
-<span class="vn">Bức xạ nhiệt có thể truyền qua chân không. Dẫn nhiệt và đối lưu cần môi trường vật chất.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 22. Which formula is used to calculate heat energy when a substance changes temperature without changing state?</h3>
-<p class="vn">Công thức nào được sử dụng để tính nhiệt lượng khi một chất thay đổi nhiệt độ nhưng không đổi trạng thái?</p>
-<div class="options">
-<label><input type="radio" name="q22" value="a"> A. P = F/A</label>
-<label><input type="radio" name="q22" value="b"> B. F = ma</label>
-<label><input type="radio" name="q22" value="c"> C. V = IR</label>
-<label><input type="radio" name="q22" value="d"> D. Q = mcΔT</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. Q = mcΔT.</strong><br>
-Q is heat energy, m is mass, c is specific heat capacity and ΔT is temperature change.<br>
-<span class="vn">Q là nhiệt lượng, m là khối lượng, c là nhiệt dung riêng và ΔT là độ thay đổi nhiệt độ.</span>
-</div>
-</div>
-
-<div class="question" data-answer="a">
-<h3>Question 23. Boyle's law applies to a fixed amount of gas when which condition remains constant?</h3>
-<p class="vn">Định luật Boyle áp dụng cho một lượng khí xác định khi đại lượng nào không đổi?</p>
-<div class="options">
-<label><input type="radio" name="q23" value="a"> A. Temperature</label>
-<label><input type="radio" name="q23" value="b"> B. Pressure</label>
-<label><input type="radio" name="q23" value="c"> C. Volume</label>
-<label><input type="radio" name="q23" value="d"> D. Density only</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A. Temperature.</strong><br>
-Boyle's law states P₁V₁ = P₂V₂ for a fixed amount of gas at constant temperature.<br>
-<span class="vn">Định luật Boyle: P₁V₁ = P₂V₂ đối với một lượng khí xác định ở nhiệt độ không đổi.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 24. Which type of pressure must be used in the ideal gas equation PV = nRT?</h3>
-<p class="vn">Loại áp suất nào phải được sử dụng trong phương trình khí lý tưởng PV = nRT?</p>
-<div class="options">
-<label><input type="radio" name="q24" value="a"> A. Gauge pressure only</label>
-<label><input type="radio" name="q24" value="b"> B. Differential pressure only</label>
-<label><input type="radio" name="q24" value="c"> C. Absolute pressure</label>
-<label><input type="radio" name="q24" value="d"> D. Vacuum pressure only</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C. Absolute pressure.</strong><br>
-The ideal gas equation requires absolute pressure and absolute temperature (Kelvin).<br>
-<span class="vn">Phương trình khí lý tưởng yêu cầu áp suất tuyệt đối và nhiệt độ tuyệt đối (Kelvin).</span>
-</div>
-</div>
-
-<!-- 2.5 OPTICS AND WAVES -->
-<h2 class="topic">2.5 Optics and Waves – Quang học và sóng</h2>
-
-<div class="question" data-answer="b">
-<h3>Question 25. What type of wave is light?</h3>
-<p class="vn">Ánh sáng thuộc loại sóng nào?</p>
-<div class="options">
-<label><input type="radio" name="q25" value="a"> A. Mechanical longitudinal wave</label>
-<label><input type="radio" name="q25" value="b"> B. Electromagnetic wave</label>
-<label><input type="radio" name="q25" value="c"> C. Water wave</label>
-<label><input type="radio" name="q25" value="d"> D. Sound wave</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. Electromagnetic wave.</strong><br>
-Light is an electromagnetic wave and can travel through a vacuum.<br>
-<span class="vn">Ánh sáng là sóng điện từ và có thể truyền qua chân không.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 26. What is the approximate speed of light in a vacuum?</h3>
-<p class="vn">Tốc độ ánh sáng trong chân không xấp xỉ bằng bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q26" value="a"> A. 340 m/s</label>
-<label><input type="radio" name="q26" value="b"> B. 3 × 10⁶ m/s</label>
-<label><input type="radio" name="q26" value="c"> C. 1,500 m/s</label>
-<label><input type="radio" name="q26" value="d"> D. 3 × 10⁸ m/s</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. 3 × 10⁸ m/s.</strong><br>
-The speed of light in a vacuum is approximately 300 million metres per second.<br>
-<span class="vn">Tốc độ ánh sáng trong chân không xấp xỉ 300 triệu mét mỗi giây.</span>
-</div>
-</div>
-
-<div class="question" data-answer="a">
-<h3>Question 27. According to the law of reflection, the angle of incidence is:</h3>
-<p class="vn">Theo định luật phản xạ ánh sáng, góc tới:</p>
-<div class="options">
-<label><input type="radio" name="q27" value="a"> A. Equal to the angle of reflection.</label>
-<label><input type="radio" name="q27" value="b"> B. Always greater than the angle of reflection.</label>
-<label><input type="radio" name="q27" value="c"> C. Always 90 degrees.</label>
-<label><input type="radio" name="q27" value="d"> D. Equal to twice the angle of reflection.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: A.</strong><br>
-The angle of incidence equals the angle of reflection. Both are measured from the normal.<br>
-<span class="vn">Góc tới bằng góc phản xạ. Cả hai đều được đo từ pháp tuyến.</span>
-</div>
-</div>
-
-<div class="question" data-answer="c">
-<h3>Question 28. What happens when light passes from air into glass at an angle?</h3>
-<p class="vn">Điều gì xảy ra khi ánh sáng truyền từ không khí vào thủy tinh theo phương xiên?</p>
-<div class="options">
-<label><input type="radio" name="q28" value="a"> A. Its frequency always increases.</label>
-<label><input type="radio" name="q28" value="b"> B. It always stops.</label>
-<label><input type="radio" name="q28" value="c"> C. It changes direction due to refraction.</label>
-<label><input type="radio" name="q28" value="d"> D. It becomes a sound wave.</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: C.</strong><br>
-Light changes direction when it enters a medium with a different refractive index at an angle. Its frequency remains unchanged at the boundary.<br>
-<span class="vn">Ánh sáng đổi hướng khi đi vào môi trường có chiết suất khác theo phương xiên. Tần số không đổi tại mặt phân cách.</span>
-</div>
-</div>
-
-<div class="question" data-answer="b">
-<h3>Question 29. A wave has a frequency of 100 Hz and a wavelength of 3 metres. What is its speed?</h3>
-<p class="vn">Một sóng có tần số 100 Hz và bước sóng 3 mét. Tốc độ truyền sóng là bao nhiêu?</p>
-<div class="options">
-<label><input type="radio" name="q29" value="a"> A. 30 m/s</label>
-<label><input type="radio" name="q29" value="b"> B. 300 m/s</label>
-<label><input type="radio" name="q29" value="c"> C. 103 m/s</label>
-<label><input type="radio" name="q29" value="d"> D. 3,000 m/s</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: B. 300 m/s.</strong><br>
-v = fλ = 100 × 3 = 300 m/s.<br>
-<span class="vn">v = fλ = 100 × 3 = 300 m/s.</span>
-</div>
-</div>
-
-<div class="question" data-answer="d">
-<h3>Question 30. Which application uses high-frequency sound waves to detect internal defects in materials?</h3>
-<p class="vn">Ứng dụng nào sử dụng sóng âm tần số cao để phát hiện khuyết tật bên trong vật liệu?</p>
-<div class="options">
-<label><input type="radio" name="q30" value="a"> A. Visual inspection only</label>
-<label><input type="radio" name="q30" value="b"> B. Magnetic compass</label>
-<label><input type="radio" name="q30" value="c"> C. Infrared thermometer</label>
-<label><input type="radio" name="q30" value="d"> D. Ultrasonic testing</label>
-</div>
-<div class="explanation">
-<strong>Correct answer: D. Ultrasonic testing.</strong><br>
-Ultrasonic testing uses high-frequency sound waves to detect internal discontinuities in suitable materials.<br>
-<span class="vn">Kiểm tra siêu âm sử dụng sóng âm tần số cao để phát hiện các khuyết tật bên trong những vật liệu phù hợp.</span>
-</div>
-</div>
-
-<div style="text-align:center;margin:25px 0">
-  <button type="button" onclick="submitQuiz()">Submit Assessment / Nộp bài</button>
-  <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
-</div>
-
-</form>
-
-<section class="result" id="result">
-  <h2>Assessment Result / Kết quả đánh giá</h2>
-
-  <div class="score" id="score"></div>
-
-  <div class="progress">
+  <div class="progress-wrap">
     <div class="progress-bar" id="progressBar"></div>
   </div>
 
-  <p id="feedback"></p>
-  <p id="answered"></p>
+  <p class="subtitle">
+    Progress updates automatically when you select an answer.
+    <br>Tiến độ tự động cập nhật khi bạn chọn đáp án.
+  </p>
+</section>
 
-  <div class="result-detail">
-    <strong>Suggested learning target / Mục tiêu luyện tập đề xuất:</strong>
-    75% or above (23/30).
-    <br>
-    <span class="vn">
-      Đạt từ 75% trở lên (23/30 câu đúng) là mục tiêu luyện tập tham khảo.
-    </span>
+<section class="panel">
+  <h2>Final Assessment Questions – Câu hỏi tổng kết</h2>
+
+  <form id="quizForm">
+    <div id="questions"></div>
+  </form>
+
+  <div style="margin-top:20px">
+    <button class="primary" id="submitBtn" type="button">
+      Submit Assessment – Nộp bài
+    </button>
+    <button class="secondary" id="resetBtn" type="button">
+      Restart – Làm lại
+    </button>
+  </div>
+
+  <div class="result" id="result" aria-live="polite">
+    <h2>Assessment Result – Kết quả bài đánh giá</h2>
+
+    <div class="score" id="score"></div>
+    <p id="resultMessage"></p>
+
+    <h3>Topic Performance – Kết quả theo chủ đề</h3>
+    <div id="topicResults"></div>
+
+    <h3>Answer Review – Xem lại đáp án</h3>
+    <p>
+      Green indicates the correct answer. Red indicates your incorrect selection.
+      <br>Màu xanh thể hiện đáp án đúng. Màu đỏ thể hiện lựa chọn sai của bạn.
+    </p>
   </div>
 </section>
 
-<p>
-  <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-</p>
+<section class="panel">
+  <h2>Learning Recommendations – Khuyến nghị học tập</h2>
+  <ul>
+    <li>Review all incorrect answers and understand the explanations.</li>
+    <li>Identify topics where your score is lower.</li>
+    <li>Return to the corresponding lessons and formula summary.</li>
+    <li>Repeat the assessment after further study.</li>
+  </ul>
 
-</div>
+  <ul>
+    <li>Ôn lại các câu trả lời sai và hiểu rõ phần giải thích.</li>
+    <li>Xác định các chủ đề có kết quả thấp.</li>
+    <li>Quay lại bài học và bảng tổng hợp công thức tương ứng.</li>
+    <li>Làm lại bài đánh giá sau khi ôn tập thêm.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Related Learning Materials – Tài liệu học tập liên quan</h2>
+  <ul>
+    <li><a href="lesson-2-1.html">Lesson 2.1 – Matter</a></li>
+    <li><a href="lesson-2-2.html">Lesson 2.2 – Mechanics</a></li>
+    <li><a href="lesson-2-3.html">Lesson 2.3 – Fluid Dynamics</a></li>
+    <li><a href="lesson-2-4.html">Lesson 2.4 – Thermodynamics</a></li>
+    <li><a href="lesson-2-5.html">Lesson 2.5 – Optics</a></li>
+    <li><a href="lesson-2-6.html">Lesson 2.6 – Wave Motion and Sound</a></li>
+    <li><a href="module-2-formula-summary.html">Module 2 – Formula Summary</a></li>
+    <li><a href="module-2-practice-exercises.html">Module 2 – Practice Exercises</a></li>
+    <li><a href="../module-2.html">Back to Module 2</a></li>
+  </ul>
+</section>
+
+</main>
 
 <footer>
   AVIATION TRAINING BY BA VUONG<br>
-  Module 2 – Physics | Final Assessment
-  <br><br>
-  Educational material only. Not approved aircraft maintenance data.
-  <br>
-  Tài liệu phục vụ đào tạo, không phải dữ liệu bảo dưỡng tàu bay được phê chuẩn.
+  Independent educational resource – For learning purposes only.
 </footer>
 
 <script>
+const EXAM_DURATION = 60 * 60;
+
+const questions = [
+
+/* MATTER – 5 QUESTIONS */
+
+{
+topic:"Matter",
+en:"Which statement best defines matter?",
+vi:"Phát biểu nào định nghĩa đúng nhất về vật chất?",
+options:[
+"Anything that has mass and occupies space",
+"Anything that produces heat",
+"Anything that emits light",
+"Anything that moves"
+],
+answer:0,
+explanation:"Matter has mass and occupies space. Vật chất có khối lượng và chiếm không gian."
+},
+{
+topic:"Matter",
+en:"What is the SI unit of density?",
+vi:"Đơn vị SI của khối lượng riêng là gì?",
+options:["kg","N","kg/m³","Pa"],
+answer:2,
+explanation:"Density is mass per unit volume. Its SI unit is kg/m³. Khối lượng riêng là khối lượng trên một đơn vị thể tích."
+},
+{
+topic:"Matter",
+en:"A component has a mass of 8 kg and a volume of 0.004 m³. What is its density?",
+vi:"Một chi tiết có khối lượng 8 kg và thể tích 0,004 m³. Khối lượng riêng là bao nhiêu?",
+options:["200 kg/m³","500 kg/m³","2,000 kg/m³","4,000 kg/m³"],
+answer:2,
+explanation:"Density = m/V = 8/0.004 = 2,000 kg/m³. Khối lượng riêng bằng khối lượng chia thể tích."
+},
+{
+topic:"Matter",
+en:"Which state of matter has neither a fixed shape nor a fixed volume?",
+vi:"Trạng thái vật chất nào không có hình dạng và thể tích cố định?",
+options:["Solid","Liquid","Gas","All solids"],
+answer:2,
+explanation:"A gas expands to fill its container and has no fixed shape or volume. Chất khí giãn nở để chiếm toàn bộ vật chứa."
+},
+{
+topic:"Matter",
+en:"What is the process called when a gas changes directly into a solid?",
+vi:"Quá trình chất khí chuyển trực tiếp thành chất rắn được gọi là gì?",
+options:["Melting","Sublimation","Deposition","Evaporation"],
+answer:2,
+explanation:"Deposition is the direct change from gas to solid. Ngưng kết trực tiếp là quá trình khí chuyển thành rắn mà không qua trạng thái lỏng."
+},
+
+/* MECHANICS – 8 QUESTIONS */
+
+{
+topic:"Mechanics",
+en:"Which law states that an object remains at rest or in uniform motion unless acted upon by a resultant external force?",
+vi:"Định luật nào phát biểu rằng vật đứng yên hoặc chuyển động thẳng đều nếu không chịu tác dụng của hợp lực bên ngoài?",
+options:[
+"Newton's First Law",
+"Newton's Second Law",
+"Newton's Third Law",
+"Law of Conservation of Energy"
+],
+answer:0,
+explanation:"Newton's First Law is the law of inertia. Định luật I Newton là định luật quán tính."
+},
+{
+topic:"Mechanics",
+en:"A 12 kg object accelerates at 3 m/s². What is the resultant force?",
+vi:"Một vật có khối lượng 12 kg chuyển động với gia tốc 3 m/s². Hợp lực là bao nhiêu?",
+options:["4 N","15 N","36 N","48 N"],
+answer:2,
+explanation:"F = ma = 12 × 3 = 36 N. Theo định luật II Newton, lực bằng khối lượng nhân gia tốc."
+},
+{
+topic:"Mechanics",
+en:"What is the SI unit of work?",
+vi:"Đơn vị SI của công là gì?",
+options:["Watt","Joule","Newton","Pascal"],
+answer:1,
+explanation:"Work is measured in joules (J). Công được đo bằng joule."
+},
+{
+topic:"Mechanics",
+en:"A force of 50 N acts perpendicular to a lever arm of 0.4 m. What is the moment?",
+vi:"Một lực 50 N tác dụng vuông góc với cánh tay đòn dài 0,4 m. Mô men là bao nhiêu?",
+options:["12.5 Nm","20 Nm","50 Nm","125 Nm"],
+answer:1,
+explanation:"Moment = F × d = 50 × 0.4 = 20 Nm. Mô men bằng lực nhân cánh tay đòn vuông góc."
+},
+{
+topic:"Mechanics",
+en:"Which quantity is the rate of doing work?",
+vi:"Đại lượng nào thể hiện tốc độ thực hiện công?",
+options:["Energy","Power","Momentum","Acceleration"],
+answer:1,
+explanation:"Power is the rate of doing work: P = W/t. Công suất là công thực hiện trong một đơn vị thời gian."
+},
+{
+topic:"Mechanics",
+en:"An object moves at a constant speed in a straight line. What is its acceleration?",
+vi:"Một vật chuyển động thẳng với tốc độ không đổi. Gia tốc của vật là bao nhiêu?",
+options:["Zero","Constant positive","Constant negative","Equal to its speed"],
+answer:0,
+explanation:"Constant velocity means no change in velocity, so acceleration is zero. Vận tốc không đổi nên gia tốc bằng không."
+},
+{
+topic:"Mechanics",
+en:"What is the weight of a 10 kg mass when g = 9.81 m/s²?",
+vi:"Trọng lượng của vật có khối lượng 10 kg khi g = 9,81 m/s² là bao nhiêu?",
+options:["10 N","19.62 N","98.1 N","981 N"],
+answer:2,
+explanation:"Weight = mg = 10 × 9.81 = 98.1 N. Trọng lượng bằng khối lượng nhân gia tốc trọng trường."
+},
+{
+topic:"Mechanics",
+en:"Which type of energy is associated with an object due to its height above a reference level?",
+vi:"Dạng năng lượng nào liên quan đến độ cao của vật so với một mốc tham chiếu?",
+options:[
+"Kinetic energy",
+"Gravitational potential energy",
+"Electrical energy",
+"Sound energy"
+],
+answer:1,
+explanation:"Gravitational potential energy is related to height: PE = mgh. Thế năng trọng trường phụ thuộc vào độ cao."
+},
+
+/* FLUID DYNAMICS – 7 QUESTIONS */
+
+{
+topic:"Fluid Dynamics",
+en:"What is pressure defined as?",
+vi:"Áp suất được định nghĩa như thế nào?",
+options:[
+"Force multiplied by area",
+"Force divided by area",
+"Mass divided by volume",
+"Work divided by time"
+],
+answer:1,
+explanation:"Pressure = Force / Area. Áp suất bằng lực chia diện tích."
+},
+{
+topic:"Fluid Dynamics",
+en:"A force of 240 N acts on an area of 0.08 m². What is the pressure?",
+vi:"Một lực 240 N tác dụng lên diện tích 0,08 m². Áp suất là bao nhiêu?",
+options:["300 Pa","1,920 Pa","3,000 Pa","30,000 Pa"],
+answer:2,
+explanation:"P = F/A = 240/0.08 = 3,000 Pa."
+},
+{
+topic:"Fluid Dynamics",
+en:"In a stationary liquid, how does hydrostatic pressure change with depth?",
+vi:"Trong chất lỏng đứng yên, áp suất thủy tĩnh thay đổi thế nào theo độ sâu?",
+options:[
+"It decreases with depth",
+"It increases with depth",
+"It remains constant at all depths",
+"It becomes zero at the bottom"
+],
+answer:1,
+explanation:"Hydrostatic pressure increases with depth: p = ρgh for gauge pressure in a uniform liquid. Áp suất thủy tĩnh tăng theo độ sâu."
+},
+{
+topic:"Fluid Dynamics",
+en:"Which principle explains the transmission of pressure throughout an enclosed fluid?",
+vi:"Nguyên lý nào giải thích sự truyền áp suất trong toàn bộ chất lỏng kín?",
+options:[
+"Bernoulli's principle",
+"Pascal's principle",
+"Newton's First Law",
+"Boyle's law"
+],
+answer:1,
+explanation:"Pascal's principle states that a pressure change applied to an enclosed fluid is transmitted throughout the fluid. Nguyên lý Pascal mô tả sự truyền áp suất trong chất lỏng kín."
+},
+{
+topic:"Fluid Dynamics",
+en:"For steady incompressible flow, if the cross-sectional area is reduced to half, what happens to the velocity?",
+vi:"Đối với dòng chảy ổn định không nén được, nếu tiết diện giảm còn một nửa thì vận tốc thay đổi thế nào?",
+options:[
+"It is halved",
+"It doubles",
+"It remains unchanged",
+"It becomes zero"
+],
+answer:1,
+explanation:"Continuity equation A₁V₁ = A₂V₂. If area is halved, velocity doubles for the same volume flow rate. Phương trình liên tục cho thấy vận tốc tăng gấp đôi."
+},
+{
+topic:"Fluid Dynamics",
+en:"Which quantity is represented by ½ρV² in Bernoulli's equation?",
+vi:"Đại lượng nào được biểu diễn bởi ½ρV² trong phương trình Bernoulli?",
+options:[
+"Static pressure",
+"Dynamic pressure",
+"Hydrostatic pressure",
+"Vapour pressure"
+],
+answer:1,
+explanation:"½ρV² is dynamic pressure. Đây là áp suất động của dòng chất lưu."
+},
+{
+topic:"Fluid Dynamics",
+en:"What is the main effect of increased viscosity on fluid flow, under comparable conditions?",
+vi:"Trong các điều kiện tương đương, độ nhớt tăng thường gây ra ảnh hưởng chính nào đối với dòng chảy?",
+options:[
+"Reduced resistance to flow",
+"Increased resistance to flow",
+"Zero density",
+"Automatic increase in temperature"
+],
+answer:1,
+explanation:"Higher viscosity generally means greater resistance to flow. Độ nhớt cao hơn thường làm tăng sức cản dòng chảy."
+},
+
+/* THERMODYNAMICS – 8 QUESTIONS */
+
+{
+topic:"Thermodynamics",
+en:"What is the SI unit of heat energy?",
+vi:"Đơn vị SI của nhiệt lượng là gì?",
+options:["Kelvin","Joule","Watt","Pascal"],
+answer:1,
+explanation:"Heat is energy transferred due to a temperature difference and is measured in joules. Nhiệt lượng là năng lượng truyền do chênh lệch nhiệt độ."
+},
+{
+topic:"Thermodynamics",
+en:"Convert 25°C to Kelvin.",
+vi:"Đổi 25°C sang Kelvin.",
+options:["248.15 K","273.15 K","298.15 K","325.15 K"],
+answer:2,
+explanation:"T(K) = T(°C) + 273.15 = 298.15 K."
+},
+{
+topic:"Thermodynamics",
+en:"Which heat transfer method occurs mainly through direct molecular interaction?",
+vi:"Phương thức truyền nhiệt nào chủ yếu xảy ra thông qua tương tác trực tiếp giữa các phân tử?",
+options:["Radiation","Convection","Conduction","Evaporation"],
+answer:2,
+explanation:"Conduction transfers heat through molecular interaction and collisions. Dẫn nhiệt truyền năng lượng thông qua tương tác giữa các phân tử."
+},
+{
+topic:"Thermodynamics",
+en:"According to Charles's law, at constant pressure, what happens to gas volume when absolute temperature increases?",
+vi:"Theo định luật Charles, ở áp suất không đổi, thể tích khí thay đổi thế nào khi nhiệt độ tuyệt đối tăng?",
+options:[
+"Volume increases",
+"Volume decreases",
+"Volume remains constant",
+"Volume becomes zero"
+],
+answer:0,
+explanation:"At constant pressure, V/T = constant. Volume increases with absolute temperature. Ở áp suất không đổi, thể tích tỷ lệ thuận với nhiệt độ tuyệt đối."
+},
+{
+topic:"Thermodynamics",
+en:"Which equation represents the ideal gas law?",
+vi:"Phương trình nào biểu diễn định luật khí lý tưởng?",
+options:[
+"PV = nRT",
+"F = ma",
+"P = F/A",
+"V = IR"
+],
+answer:0,
+explanation:"The ideal gas equation is PV = nRT. Phương trình khí lý tưởng là PV = nRT."
+},
+{
+topic:"Thermodynamics",
+en:"What happens to most solid materials when heated over a moderate temperature range?",
+vi:"Điều gì thường xảy ra với phần lớn vật liệu rắn khi được nung nóng trong một khoảng nhiệt độ vừa phải?",
+options:[
+"They contract",
+"They expand",
+"Their mass doubles",
+"Their density always becomes zero"
+],
+answer:1,
+explanation:"Most solids expand when heated. Hầu hết chất rắn giãn nở khi nhiệt độ tăng."
+},
+{
+topic:"Thermodynamics",
+en:"What is latent heat?",
+vi:"Nhiệt ẩn là gì?",
+options:[
+"Energy transferred during a change of state without a temperature change during the phase transition",
+"Energy required to increase speed",
+"Energy stored only in a vacuum",
+"Energy lost through friction only"
+],
+answer:0,
+explanation:"Latent heat is energy absorbed or released during a change of state without a temperature change during the phase transition. Nhiệt ẩn liên quan đến sự chuyển trạng thái."
+},
+{
+topic:"Thermodynamics",
+en:"In the equation ΔU = Q − W, what does W represent?",
+vi:"Trong phương trình ΔU = Q − W, W đại diện cho đại lượng nào?",
+options:[
+"Work done on the system",
+"Work done by the system",
+"Weight of the system",
+"Heat capacity"
+],
+answer:1,
+explanation:"With this sign convention, W is work done by the system. Theo quy ước dấu này, W là công do hệ thực hiện."
+},
+
+/* OPTICS – 6 QUESTIONS */
+
+{
+topic:"Optics",
+en:"What is the approximate speed of light in a vacuum?",
+vi:"Tốc độ ánh sáng trong chân không xấp xỉ bằng bao nhiêu?",
+options:[
+"3 × 10⁶ m/s",
+"3 × 10⁷ m/s",
+"3 × 10⁸ m/s",
+"3 × 10⁹ m/s"
+],
+answer:2,
+explanation:"The speed of light in vacuum is approximately 3 × 10⁸ m/s. Tốc độ ánh sáng xấp xỉ 3 × 10⁸ m/s."
+},
+{
+topic:"Optics",
+en:"What is the refractive index of a medium?",
+vi:"Chiết suất của một môi trường được xác định như thế nào?",
+options:[
+"n = v/c",
+"n = c/v",
+"n = c × v",
+"n = v²/c"
+],
+answer:1,
+explanation:"Refractive index n = c/v, where c is light speed in vacuum and v is light speed in the medium. Chiết suất bằng tốc độ ánh sáng trong chân không chia tốc độ trong môi trường."
+},
+{
+topic:"Optics",
+en:"What is the relationship between the angle of incidence and the angle of reflection?",
+vi:"Mối quan hệ giữa góc tới và góc phản xạ là gì?",
+options:[
+"Angle of incidence is always twice the reflection angle",
+"They are equal",
+"The reflection angle is always zero",
+"They are unrelated"
+],
+answer:1,
+explanation:"The angle of incidence equals the angle of reflection, measured from the normal. Góc tới bằng góc phản xạ."
+},
+{
+topic:"Optics",
+en:"Total internal reflection can occur when light travels:",
+vi:"Phản xạ toàn phần có thể xảy ra khi ánh sáng truyền:",
+options:[
+"From a lower refractive index to a higher one",
+"From a higher refractive index to a lower one, above the critical angle",
+"Only through a vacuum",
+"Only through a metal"
+],
+answer:1,
+explanation:"The light must travel from higher to lower refractive index and exceed the critical angle. Ánh sáng phải truyền từ môi trường chiết suất cao sang thấp và vượt góc giới hạn."
+},
+{
+topic:"Optics",
+en:"Which lens converges parallel rays of light?",
+vi:"Thấu kính nào hội tụ các tia sáng song song?",
+options:[
+"Concave lens",
+"Convex lens",
+"Plane glass plate",
+"Plane mirror"
+],
+answer:1,
+explanation:"A convex lens converges parallel rays to a focal point under the usual thin-lens conditions. Thấu kính hội tụ đưa các tia song song về tiêu điểm."
+},
+{
+topic:"Optics",
+en:"Which optical component separates white light into its constituent colours?",
+vi:"Bộ phận quang học nào phân tách ánh sáng trắng thành các màu thành phần?",
+options:["Plane mirror","Prism","Concave lens","Opaque screen"],
+answer:1,
+explanation:"A prism can disperse white light into its constituent colours because different wavelengths refract by different amounts. Lăng kính phân tán ánh sáng trắng thành các màu."
+},
+
+/* WAVE MOTION AND SOUND – 6 QUESTIONS */
+
+{
+topic:"Wave Motion and Sound",
+en:"What is the SI unit of frequency?",
+vi:"Đơn vị SI của tần số là gì?",
+options:["Metre","Second","Hertz","Watt"],
+answer:2,
+explanation:"Frequency is measured in hertz (Hz), equivalent to cycles per second. Tần số được đo bằng hertz."
+},
+{
+topic:"Wave Motion and Sound",
+en:"A wave has a frequency of 20 Hz and a wavelength of 0.5 m. What is its speed?",
+vi:"Một sóng có tần số 20 Hz và bước sóng 0,5 m. Tốc độ truyền sóng là bao nhiêu?",
+options:["5 m/s","10 m/s","20 m/s","40 m/s"],
+answer:1,
+explanation:"v = fλ = 20 × 0.5 = 10 m/s. Tốc độ sóng bằng tần số nhân bước sóng."
+},
+{
+topic:"Wave Motion and Sound",
+en:"Which type of wave has particle vibrations parallel to the direction of propagation?",
+vi:"Loại sóng nào có phương dao động của các phần tử song song với phương truyền sóng?",
+options:[
+"Transverse wave",
+"Longitudinal wave",
+"Electromagnetic wave only",
+"Standing transverse wave only"
+],
+answer:1,
+explanation:"In a longitudinal wave, particle vibration is parallel to the direction of propagation. Trong sóng dọc, phần tử dao động song song với phương truyền sóng."
+},
+{
+topic:"Wave Motion and Sound",
+en:"What is the audible frequency range for a typical healthy young human ear, approximately?",
+vi:"Dải tần số nghe được xấp xỉ của tai người trẻ khỏe mạnh thông thường là bao nhiêu?",
+options:[
+"2–200 Hz",
+"20–20,000 Hz",
+"200–200,000 Hz",
+"20,000–200,000 Hz"
+],
+answer:1,
+explanation:"The commonly quoted approximate audible range is 20 Hz to 20 kHz, varying with age and individual hearing. Dải nghe thông thường xấp xỉ 20 Hz đến 20 kHz."
+},
+{
+topic:"Wave Motion and Sound",
+en:"What is resonance in a mechanical system?",
+vi:"Cộng hưởng trong một hệ cơ học là gì?",
+options:[
+"A response that becomes large when excitation is near natural frequency",
+"A complete absence of vibration",
+"A reduction of all frequencies to zero",
+"A change from sound into light"
+],
+answer:0,
+explanation:"Resonance occurs when the excitation frequency is near a natural frequency, potentially producing large vibration amplitudes. Cộng hưởng có thể tạo biên độ dao động lớn."
+},
+{
+topic:"Wave Motion and Sound",
+en:"What is the Doppler effect?",
+vi:"Hiệu ứng Doppler là gì?",
+options:[
+"A change in observed frequency due to relative motion between source and observer",
+"A change in mass due to temperature",
+"A reflection of light from a mirror",
+"A change in fluid density"
+],
+answer:0,
+explanation:"The Doppler effect is the observed change in frequency due to relative motion between a wave source and an observer. Hiệu ứng Doppler là sự thay đổi tần số quan sát do chuyển động tương đối giữa nguồn và người quan sát."
+}
+
+];
+
+const topicNames = [
+"Matter",
+"Mechanics",
+"Fluid Dynamics",
+"Thermodynamics",
+"Optics",
+"Wave Motion and Sound"
+];
+
+const topicVietnamese = {
+"Matter":"Vật chất",
+"Mechanics":"Cơ học",
+"Fluid Dynamics":"Động lực học chất lưu",
+"Thermodynamics":"Nhiệt động lực học",
+"Optics":"Quang học",
+"Wave Motion and Sound":"Sóng và âm thanh"
+};
+
+let timeRemaining = EXAM_DURATION;
+let timerInterval = null;
 let submitted = false;
 
-function submitQuiz() {
-  if (submitted) {
+const questionsContainer = document.getElementById("questions");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const resultBox = document.getElementById("result");
+const timerDisplay = document.getElementById("timer");
+
+function renderQuestions(){
+  let html = "";
+  let currentTopic = "";
+
+  questions.forEach((q,index)=>{
+    if(q.topic !== currentTopic){
+      currentTopic = q.topic;
+      html += `
+        <h2 style="margin-top:28px">
+          ${topicNames.indexOf(q.topic)+1}. ${q.topic}
+          <span class="subtitle">– ${topicVietnamese[q.topic]}</span>
+        </h2>`;
+    }
+
+    html += `
+      <div class="question" id="question-${index}">
+        <h3>Question ${index+1}. ${q.en}</h3>
+        <p class="vietnamese">${q.vi}</p>
+
+        <div class="options">
+          ${q.options.map((option,optIndex)=>`
+            <label class="option" id="option-${index}-${optIndex}">
+              <input type="radio" name="q${index}" value="${optIndex}">
+              <span><strong>${String.fromCharCode(65+optIndex)}.</strong> ${option}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="explanation" id="explanation-${index}"></div>
+      </div>`;
+  });
+
+  questionsContainer.innerHTML = html;
+
+  document.querySelectorAll('input[type="radio"]').forEach(input=>{
+    input.addEventListener("change",updateProgress);
+  });
+}
+
+function updateProgress(){
+  const answered = questions.filter((q,index)=>
+    document.querySelector(`input[name="q${index}"]:checked`)
+  ).length;
+
+  progressText.textContent =
+    `${answered} / ${questions.length} questions answered`;
+
+  progressBar.style.width =
+    `${answered/questions.length*100}%`;
+}
+
+function updateTimer(){
+  const minutes = Math.floor(timeRemaining/60);
+  const seconds = timeRemaining%60;
+
+  timerDisplay.textContent =
+    `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+  if(timeRemaining <= 300){
+    timerDisplay.classList.add("warning");
+  }else{
+    timerDisplay.classList.remove("warning");
+  }
+
+  if(timeRemaining <= 0){
+    clearInterval(timerInterval);
+    submitQuiz(true);
     return;
   }
 
-  const questions = document.querySelectorAll('.question');
-  let score = 0;
-  let answered = 0;
+  timeRemaining--;
+}
 
-  questions.forEach(question => {
-    const correct = question.dataset.answer;
-    const selected = question.querySelector('input:checked');
-    const explanation = question.querySelector('.explanation');
+function startTimer(){
+  clearInterval(timerInterval);
+  updateTimer();
+  timerInterval = setInterval(updateTimer,1000);
+}
 
-    explanation.style.display = 'block';
+function submitQuiz(timeExpired=false){
+  if(submitted) return;
 
-    const labels = question.querySelectorAll('label');
+  const unanswered = questions.filter((q,index)=>
+    !document.querySelector(`input[name="q${index}"]:checked`)
+  ).length;
 
-    labels.forEach(label => {
-      label.style.borderColor = '';
-      label.style.background = '';
-    });
+  if(unanswered > 0 && !timeExpired){
+    const proceed = confirm(
+      `You have ${unanswered} unanswered question(s). Submit anyway?\n`+
+      `Bạn còn ${unanswered} câu chưa trả lời. Bạn có muốn nộp bài không?`
+    );
 
-    if (selected) {
-      answered++;
-
-      if (selected.value === correct) {
-        score++;
-        selected.parentElement.style.borderColor = '#198754';
-        selected.parentElement.style.background = '#e8f5ee';
-      } else {
-        selected.parentElement.style.borderColor = '#c0392b';
-        selected.parentElement.style.background = '#fdecea';
-
-        const correctInput = question.querySelector(
-          'input[value="' + correct + '"]'
-        );
-
-        if (correctInput) {
-          correctInput.parentElement.style.borderColor = '#198754';
-          correctInput.parentElement.style.background = '#e8f5ee';
-        }
-      }
-    } else {
-      const correctInput = question.querySelector(
-        'input[value="' + correct + '"]'
-      );
-
-      if (correctInput) {
-        correctInput.parentElement.style.borderColor = '#198754';
-        correctInput.parentElement.style.background = '#e8f5ee';
-      }
-    }
-  });
-
-  const total = questions.length;
-  const percentage = Math.round((score / total) * 100);
-
-  document.getElementById('score').textContent =
-    score + ' / ' + total + ' (' + percentage + '%)';
-
-  document.getElementById('progressBar').style.width =
-    percentage + '%';
-
-  document.getElementById('answered').textContent =
-    'Answered: ' + answered + ' / ' + total +
-    ' | Đã trả lời: ' + answered + ' / ' + total;
-
-  let message = '';
-
-  if (percentage >= 90) {
-    message = 'Outstanding! Excellent understanding of Module 2. / Xuất sắc! Bạn nắm vững kiến thức Module 2.';
-  } else if (percentage >= 75) {
-    message = 'Good result! You have achieved the suggested learning target. / Kết quả tốt! Bạn đã đạt mục tiêu luyện tập đề xuất.';
-  } else if (percentage >= 60) {
-    message = 'Fair result. Review the explanations and practise again. / Kết quả khá. Hãy xem lại phần giải thích và luyện tập thêm.';
-  } else {
-    message = 'More revision is recommended. Review all five lessons before trying again. / Bạn nên ôn tập thêm cả 5 bài học trước khi làm lại.';
+    if(!proceed) return;
   }
 
-  document.getElementById('feedback').textContent = message;
-  document.getElementById('result').style.display = 'block';
-
   submitted = true;
+  clearInterval(timerInterval);
 
-  document.querySelectorAll('#quizForm input').forEach(input => {
-    input.disabled = true;
+  let correct = 0;
+  let topicScores = {};
+
+  topicNames.forEach(topic=>{
+    topicScores[topic]={correct:0,total:0};
   });
 
-  document.getElementById('result').scrollIntoView({
-    behavior:'smooth',
-    block:'center'
+  questions.forEach((q,index)=>{
+    const selectedInput =
+      document.querySelector(`input[name="q${index}"]:checked`);
+
+    const selected = selectedInput
+      ? Number(selectedInput.value)
+      : -1;
+
+    const isCorrect = selected === q.answer;
+
+    if(isCorrect){
+      correct++;
+      topicScores[q.topic].correct++;
+    }
+
+    topicScores[q.topic].total++;
+
+    q.options.forEach((option,optIndex)=>{
+      const label =
+        document.getElementById(`option-${index}-${optIndex}`);
+
+      const radio = label.querySelector("input");
+      radio.disabled = true;
+
+      if(optIndex === q.answer){
+        label.classList.add("correct");
+      }else if(optIndex === selected){
+        label.classList.add("incorrect");
+      }
+    });
+
+    const explanation =
+      document.getElementById(`explanation-${index}`);
+
+    explanation.innerHTML = `
+      <strong>${isCorrect ? "Correct – Chính xác" : "Incorrect – Chưa chính xác"}</strong><br>
+      <strong>Correct answer:</strong>
+      ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}<br>
+      <strong>Explanation:</strong> ${q.explanation}
+    `;
+
+    explanation.classList.add("show");
+  });
+
+  const percentage = Math.round(correct/questions.length*100);
+
+  document.getElementById("score").textContent =
+    `${correct} / ${questions.length} (${percentage}%)`;
+
+  let message = "";
+
+  if(timeExpired){
+    message = "Time expired. Your answers have been submitted automatically. / Hết giờ. Bài làm đã được tự động nộp.";
+  }else if(percentage >= 90){
+    message = "Excellent performance! / Kết quả xuất sắc!";
+  }else if(percentage >= 75){
+    message = "Good performance. Review the remaining incorrect answers. / Kết quả tốt. Hãy ôn lại các câu sai.";
+  }else if(percentage >= 60){
+    message = "More revision is recommended. / Bạn nên tiếp tục ôn tập.";
+  }else{
+    message = "Please review the lessons and try again. / Vui lòng ôn lại các bài học và làm lại.";
+  }
+
+  document.getElementById("resultMessage").textContent = message;
+
+  let topicHTML = "";
+
+  topicNames.forEach(topic=>{
+    const score = topicScores[topic];
+    const percent = Math.round(score.correct/score.total*100);
+
+    topicHTML += `
+      <div class="topic-row">
+        <span>
+          ${topic}<br>
+          <span class="subtitle">${topicVietnamese[topic]}</span>
+        </span>
+        <strong>${score.correct}/${score.total} (${percent}%)</strong>
+      </div>`;
+  });
+
+  document.getElementById("topicResults").innerHTML = topicHTML;
+
+  resultBox.classList.add("show");
+  document.getElementById("submitBtn").disabled = true;
+
+  resultBox.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
   });
 }
 
-function resetQuiz() {
-  document.getElementById('quizForm').reset();
+function resetQuiz(){
+  const proceed = confirm(
+    "Restart the assessment? All current answers will be cleared.\n"+
+    "Bạn muốn làm lại bài thi? Tất cả câu trả lời hiện tại sẽ bị xóa."
+  );
 
-  document.querySelectorAll('.explanation').forEach(item => {
-    item.style.display = 'none';
-  });
-
-  document.querySelectorAll('.options label').forEach(label => {
-    label.style.borderColor = '';
-    label.style.background = '';
-  });
-
-  document.querySelectorAll('#quizForm input').forEach(input => {
-    input.disabled = false;
-  });
-
-  document.getElementById('result').style.display = 'none';
-  document.getElementById('progressBar').style.width = '0';
+  if(!proceed) return;
 
   submitted = false;
+  timeRemaining = EXAM_DURATION;
 
-  window.scrollTo({
-    top:0,
-    behavior:'smooth'
+  resultBox.classList.remove("show");
+  document.getElementById("submitBtn").disabled = false;
+
+  renderQuestions();
+  updateProgress();
+  startTimer();
+
+  document.getElementById("quizForm").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
   });
 }
+
+document.getElementById("submitBtn").addEventListener(
+  "click",()=>submitQuiz(false)
+);
+
+document.getElementById("resetBtn").addEventListener(
+  "click",resetQuiz
+);
+
+renderQuestions();
+updateProgress();
+startTimer();
+
 </script>
 
 </body>
