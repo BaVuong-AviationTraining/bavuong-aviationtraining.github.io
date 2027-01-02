@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 - Formula Summary | Aviation Training by Ba Vuong</title>
+
+<style>
+:root {
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #263445;
+  --border: #d6e3ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7fb;
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #dcecff; }
+.container {
+  max-width: 1050px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+.navigation { margin-bottom: 20px; }
+.navigation a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+.intro, .formula-card, .notice {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h2 {
+  color: var(--navy);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+h3 { color: var(--blue); margin-top: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 11px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--navy);
+  color: white;
+}
+tr:nth-child(even) { background: #f4f8fc; }
+.formula {
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.note {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  padding: 12px 15px;
+  margin-top: 14px;
+  border-radius: 5px;
+}
+.back-link {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  margin-top: 35px;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  table { font-size: 12px; }
+  th, td { padding: 7px; }
+  .formula { font-size: 13px; }
+  .container { padding: 0 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MODULE 2 – PHYSICS</h1>
+  <p>Formula Summary | Bảng tổng hợp công thức</p>
+  <p>Aviation Training by Ba Vuong</p>
+</header>
+
+<div class="container">
+
+  <div class="navigation">
+    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
+  </div>
+
+  <section class="intro">
+    <h2>How to Use This Summary / Hướng dẫn sử dụng</h2>
+    <p>
+      This page summarizes the main physics formulas introduced in Module 2.
+      It is designed as a quick revision reference for Basic Aircraft Maintenance students.
+    </p>
+    <p>
+      Trang này tổng hợp các công thức vật lý chính trong Module 2,
+      hỗ trợ học viên ôn tập nhanh kiến thức cơ bản về bảo dưỡng tàu bay.
+    </p>
+    <div class="note">
+      <strong>Study tip / Mẹo học tập:</strong>
+      Understand the meaning of each symbol, its unit and the conditions
+      under which a formula can be used. Do not memorize formulas without understanding them.
+    </div>
+  </section>
+
+  <!-- 2.1 MATTER -->
+  <section class="formula-card">
+    <h2>2.1 Matter – Vật chất</h2>
+    <table>
+      <tr>
+        <th>Quantity / Đại lượng</th>
+        <th>Formula / Công thức</th>
+        <th>Symbols and Units / Ký hiệu và đơn vị</th>
+      </tr>
+      <tr>
+        <td>Density / Khối lượng riêng</td>
+        <td class="formula">ρ = m / V</td>
+        <td>
+          ρ: density (kg/m³)<br>
+          m: mass (kg)<br>
+          V: volume (m³)
+        </td>
+      </tr>
+      <tr>
+        <td>Mass / Khối lượng</td>
+        <td class="formula">m = ρ × V</td>
+        <td>kg</td>
+      </tr>
+      <tr>
+        <td>Volume / Thể tích</td>
+        <td class="formula">V = m / ρ</td>
+        <td>m³</td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Aircraft application / Ứng dụng hàng không:</strong>
+      Density is important when considering fuel, oil, hydraulic fluid and material properties.
+      <br>
+      Khối lượng riêng có ý nghĩa khi xem xét nhiên liệu, dầu, chất lỏng thủy lực và đặc tính vật liệu.
+    </div>
+  </section>
+
+  <!-- 2.2 MECHANICS -->
+  <section class="formula-card">
+    <h2>2.2 Mechanics – Cơ học</h2>
+    <table>
+      <tr>
+        <th>Quantity / Đại lượng</th>
+        <th>Formula / Công thức</th>
+        <th>Symbols and Units / Ký hiệu và đơn vị</th>
+      </tr>
+      <tr>
+        <td>Speed / Tốc độ</td>
+        <td class="formula">v = s / t</td>
+        <td>v: m/s; s: m; t: s</td>
+      </tr>
+      <tr>
+        <td>Acceleration / Gia tốc</td>
+        <td class="formula">a = (v - u) / t</td>
+        <td>
+          a: m/s²; v: final velocity (m/s);
+          u: initial velocity (m/s); t: s
+        </td>
+      </tr>
+      <tr>
+        <td>Newton's Second Law / Định luật II Newton</td>
+        <td class="formula">F = m × a</td>
+        <td>F: force (N); m: kg; a: m/s²</td>
+      </tr>
+      <tr>
+        <td>Weight / Trọng lượng</td>
+        <td class="formula">W = m × g</td>
+        <td>
+          W: weight (N); m: kg;
+          g: gravitational acceleration (m/s²)
+        </td>
+      </tr>
+      <tr>
+        <td>Work / Công cơ học</td>
+        <td class="formula">Work = F × d</td>
+        <td>F: force (N); d: displacement (m). Force acts along displacement.</td>
+      </tr>
+      <tr>
+        <td>Kinetic Energy / Động năng</td>
+        <td class="formula">KE = ½ × m × v²</td>
+        <td>KE: joule (J); m: kg; v: m/s</td>
+      </tr>
+      <tr>
+        <td>Potential Energy / Thế năng</td>
+        <td class="formula">PE = m × g × h</td>
+        <td>PE: J; m: kg; g: m/s²; h: m</td>
+      </tr>
+      <tr>
+        <td>Power / Công suất</td>
+        <td class="formula">P = Work / t</td>
+        <td>P: watt (W); Work: joule (J); t: second (s)</td>
+      </tr>
+      <tr>
+        <td>Moment / Mô men lực</td>
+        <td class="formula">M = F × d</td>
+        <td>
+          M: N·m; F: force (N);
+          d: perpendicular distance from pivot (m)
+        </td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Important / Lưu ý:</strong>
+      Moment depends on the perpendicular distance from the pivot to the force's line of action.
+      <br>
+      Mô men lực phụ thuộc vào khoảng cách vuông góc từ điểm tựa đến đường tác dụng của lực.
+    </div>
+  </section>
+
+  <!-- 2.3 FLUID DYNAMICS -->
+  <section class="formula-card">
+    <h2>2.3 Fluid Dynamics – Động lực học chất lưu</h2>
+    <table>
+      <tr>
+        <th>Quantity / Đại lượng</th>
+        <th>Formula / Công thức</th>
+        <th>Symbols and Units / Ký hiệu và đơn vị</th>
+      </tr>
+      <tr>
+        <td>Pressure / Áp suất</td>
+        <td class="formula">P = F / A</td>
+        <td>P: pascal (Pa); F: N; A: m²</td>
+      </tr>
+      <tr>
+        <td>Hydrostatic Pressure Difference / Độ chênh áp suất thủy tĩnh</td>
+        <td class="formula">ΔP = ρ × g × h</td>
+        <td>ρ: kg/m³; g: m/s²; h: m; ΔP: Pa</td>
+      </tr>
+      <tr>
+        <td>Pascal's Principle / Nguyên lý Pascal</td>
+        <td class="formula">F₁ / A₁ = F₂ / A₂</td>
+        <td>F: N; A: m²</td>
+      </tr>
+      <tr>
+        <td>Volume Flow Rate / Lưu lượng thể tích</td>
+        <td class="formula">Q = A × v</td>
+        <td>Q: m³/s; A: m²; v: m/s</td>
+      </tr>
+      <tr>
+        <td>Continuity Equation / Phương trình liên tục</td>
+        <td class="formula">A₁v₁ = A₂v₂</td>
+        <td>For steady, incompressible flow in a stream tube.</td>
+      </tr>
+      <tr>
+        <td>Bernoulli's Equation / Phương trình Bernoulli</td>
+        <td class="formula">P + ½ρv² + ρgh = constant</td>
+        <td>
+          P: Pa; ρ: kg/m³; v: m/s;
+          g: m/s²; h: m
+        </td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Important / Lưu ý:</strong>
+      Bernoulli's equation is applied under idealized flow assumptions,
+      such as steady, incompressible and negligible-viscosity flow along a streamline.
+      <br>
+      Phương trình Bernoulli được áp dụng với các giả thiết dòng chảy lý tưởng,
+      ví dụ dòng ổn định, không nén được và ảnh hưởng độ nhớt không đáng kể dọc theo đường dòng.
+    </div>
+  </section>
+
+  <!-- 2.4 THERMODYNAMICS -->
+  <section class="formula-card">
+    <h2>2.4 Thermodynamics – Nhiệt động lực học</h2>
+    <table>
+      <tr>
+        <th>Quantity / Đại lượng</th>
+        <th>Formula / Công thức</th>
+        <th>Symbols and Units / Ký hiệu và đơn vị</th>
+      </tr>
+      <tr>
+        <td>Temperature Conversion / Chuyển đổi nhiệt độ</td>
+        <td class="formula">T(K) = θ(°C) + 273.15</td>
+        <td>T: Kelvin; θ: degrees Celsius</td>
+      </tr>
+      <tr>
+        <td>Heat Energy / Nhiệt lượng</td>
+        <td class="formula">Q = m × c × ΔT</td>
+        <td>
+          Q: J; m: kg; c: J/(kg·K);
+          ΔT: K or °C temperature difference
+        </td>
+      </tr>
+      <tr>
+        <td>Thermal Expansion / Sự giãn nở nhiệt</td>
+        <td class="formula">ΔL = α × L₀ × ΔT</td>
+        <td>
+          ΔL: m; α: 1/K; L₀: original length (m);
+          ΔT: temperature change
+        </td>
+      </tr>
+      <tr>
+        <td>Boyle's Law / Định luật Boyle</td>
+        <td class="formula">P₁V₁ = P₂V₂</td>
+        <td>Constant temperature / Nhiệt độ không đổi</td>
+      </tr>
+      <tr>
+        <td>Charles's Law / Định luật Charles</td>
+        <td class="formula">V₁/T₁ = V₂/T₂</td>
+        <td>Constant pressure / Áp suất không đổi</td>
+      </tr>
+      <tr>
+        <td>Pressure Law / Định luật áp suất</td>
+        <td class="formula">P₁/T₁ = P₂/T₂</td>
+        <td>Constant volume / Thể tích không đổi</td>
+      </tr>
+      <tr>
+        <td>Ideal Gas Equation / Phương trình khí lý tưởng</td>
+        <td class="formula">PV = nRT</td>
+        <td>
+          P: Pa; V: m³; n: mol; R: 8.314 J/(mol·K);
+          T: K
+        </td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Critical reminder / Lưu ý quan trọng:</strong>
+      Gas-law calculations require absolute temperature (Kelvin).
+      Pressure must be absolute pressure, not gauge pressure.
+      <br>
+      Khi tính toán theo định luật chất khí, phải sử dụng nhiệt độ tuyệt đối (Kelvin)
+      và áp suất tuyệt đối, không sử dụng trực tiếp áp suất dư (gauge pressure).
+    </div>
+  </section>
+
+  <!-- 2.5 OPTICS AND WAVES -->
+  <section class="formula-card">
+    <h2>2.5 Optics and Waves – Quang học và sóng</h2>
+    <table>
+      <tr>
+        <th>Quantity / Đại lượng</th>
+        <th>Formula / Công thức</th>
+        <th>Symbols and Units / Ký hiệu và đơn vị</th>
+      </tr>
+      <tr>
+        <td>Speed of Light / Tốc độ ánh sáng trong chân không</td>
+        <td class="formula">c ≈ 3 × 10⁸ m/s</td>
+        <td>c: speed of light (m/s)</td>
+      </tr>
+      <tr>
+        <td>Refractive Index / Chiết suất</td>
+        <td class="formula">n = c / v</td>
+        <td>n: refractive index; c and v: m/s</td>
+      </tr>
+      <tr>
+        <td>Law of Reflection / Định luật phản xạ</td>
+        <td class="formula">i = r</td>
+        <td>
+          i: angle of incidence;
+          r: angle of reflection
+        </td>
+      </tr>
+      <tr>
+        <td>Snell's Law / Định luật Snell</td>
+        <td class="formula">n₁ sin θ₁ = n₂ sin θ₂</td>
+        <td>
+          n₁, n₂: refractive indices;
+          θ₁, θ₂: angles measured from the normal
+        </td>
+      </tr>
+      <tr>
+        <td>Wave Equation / Phương trình sóng</td>
+        <td class="formula">v = f × λ</td>
+        <td>v: m/s; f: Hz; λ: wavelength (m)</td>
+      </tr>
+      <tr>
+        <td>Frequency and Period / Tần số và chu kỳ</td>
+        <td class="formula">f = 1 / T</td>
+        <td>f: Hz; T: period (s)</td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Aircraft application / Ứng dụng hàng không:</strong>
+      These principles help explain optical instruments, displays, communication,
+      sensors and ultrasonic inspection.
+      <br>
+      Các nguyên lý này giúp giải thích hoạt động của thiết bị quang học,
+      màn hình hiển thị, hệ thống thông tin, cảm biến và kiểm tra siêu âm.
+    </div>
+  </section>
+
+  <section class="notice">
+    <h2>Final Revision Checklist / Danh sách ôn tập</h2>
+    <ul>
+      <li>Understand each formula and its physical meaning.</li>
+      <li>Identify all symbols and their SI units.</li>
+      <li>Convert units correctly before calculations.</li>
+      <li>Check the assumptions and limitations of each formula.</li>
+      <li>Practice applying formulas to simple aircraft-related examples.</li>
+    </ul>
+    <ul>
+      <li>Hiểu ý nghĩa vật lý của từng công thức.</li>
+      <li>Xác định đúng các ký hiệu và đơn vị SI.</li>
+      <li>Chuyển đổi đơn vị chính xác trước khi tính toán.</li>
+      <li>Kiểm tra các giả thiết và giới hạn áp dụng.</li>
+      <li>Luyện tập áp dụng công thức qua các ví dụ liên quan đến tàu bay.</li>
+    </ul>
+    <p><strong>Remember:</strong> Understanding is more important than memorization.</p>
+    <p><strong>Hãy nhớ:</strong> Hiểu bản chất quan trọng hơn học thuộc lòng.</p>
+  </section>
+
+  <a class="back-link" href="../module-2.html">← Back to Module 2</a>
+
+</div>
+
+<footer>
+  AVIATION TRAINING BY BA VUONG<br>
+  Module 2 – Physics | Educational Reference
+  <br><br>
+  This material is for educational purposes only. It is not approved aircraft maintenance data.
+  <br>
+  Tài liệu chỉ phục vụ mục đích đào tạo, không phải dữ liệu bảo dưỡng tàu bay được phê chuẩn.
+</footer>
+
+</body>
+</html>
