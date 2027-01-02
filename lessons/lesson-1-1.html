@@ -5,296 +5,1027 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson 1.1 - Arithmetic | Aviation Training by Ba Vuong</title>
+
 <style>
 :root {
-  --navy:#102b4e;
-  --blue:#2878c8;
-  --light:#eaf4fc;
-  --text:#26384a;
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #263445;
+  --muted: #64748b;
+  --green: #16804a;
+  --red: #c0392b;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
-  color:var(--text);
-  background:#f4f7fb;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f8fc;
+  color: var(--text);
+  line-height: 1.7;
 }
-header{
-  background:var(--navy);
-  padding:18px 6%;
+
+header {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 30px 18px;
 }
-header a{color:white;text-decoration:none;font-weight:bold}
-.hero{
-  background:linear-gradient(120deg,#102b4e,#23649c);
-  color:white;
-  padding:45px 6%;
+
+header h1 { margin: 0; font-size: 27px; }
+header p { color: #d9eaff; margin: 8px 0 0; }
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 18px 45px;
 }
-.hero h1{margin:0 0 8px;font-size:32px}
-.container{max-width:1000px;margin:30px auto;padding:0 20px}
-.card{
-  background:white;
-  padding:24px;
-  margin-bottom:22px;
-  border-radius:10px;
-  box-shadow:0 3px 12px rgba(0,0,0,.05);
+
+.back {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
 }
-h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
-h3{color:var(--blue)}
-.formula{
-  background:var(--light);
-  padding:12px 18px;
-  border-radius:7px;
-  font-weight:bold;
-  margin:12px 0;
+
+h2, h3 { color: var(--navy); }
+
+h2 {
+  border-bottom: 2px solid #d7e8f7;
+  padding-bottom: 8px;
+  margin-top: 35px;
 }
-.example{
-  border-left:4px solid var(--blue);
-  background:#f7faff;
-  padding:12px 18px;
-  margin:15px 0;
+
+h3 { margin-top: 24px; }
+
+.intro, .content-card, .example, .question {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 18px 0;
+  box-shadow: 0 2px 9px rgba(16,43,78,0.06);
 }
-.question{
-  border:1px solid #d8e2ed;
-  padding:16px;
-  border-radius:8px;
-  margin:15px 0;
+
+.intro { border-left: 5px solid var(--blue); }
+
+.tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--navy);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin: 4px 5px 4px 0;
 }
-.question label{display:block;margin:7px 0;cursor:pointer}
-button{
-  background:var(--blue);
-  color:white;
-  border:0;
-  padding:12px 22px;
-  border-radius:6px;
-  cursor:pointer;
-  font-size:15px;
-  font-weight:bold;
+
+.vn {
+  color: var(--muted);
+  margin-top: 5px;
 }
-button:hover{background:var(--navy)}
-#result{font-weight:bold;margin-top:15px}
-footer{
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:22px;
-  margin-top:45px;
+
+.formula {
+  background: var(--light);
+  padding: 13px 16px;
+  border-radius: 7px;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 12px 0;
+  overflow-x: auto;
 }
-.note{background:#fff6df;padding:15px;border-radius:8px}
-@media(max-width:600px){
-  .hero h1{font-size:26px}
-  .card{padding:18px}
+
+.example {
+  border-left: 4px solid var(--blue);
+}
+
+.example strong { color: var(--navy); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #d9e2ec;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+}
+
+tr:nth-child(even) { background: #f5f8fc; }
+
+.note {
+  background: #fff8e7;
+  border-left: 4px solid #d69e2e;
+  padding: 14px;
+  border-radius: 7px;
+  margin: 18px 0;
+}
+
+.quiz {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 35px;
+  box-shadow: 0 2px 10px rgba(16,43,78,0.07);
+}
+
+.question {
+  border: 1px solid #e1e8f0;
+  box-shadow: none;
+}
+
+.question p { font-weight: bold; }
+
+.option {
+  display: block;
+  padding: 9px 12px;
+  margin: 8px 0;
+  border: 1px solid #d9e2ec;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.option:hover { background: var(--light); }
+
+.option input { margin-right: 8px; }
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 5px 8px 0;
+}
+
+button:hover { background: var(--navy); }
+
+.result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+}
+
+.explanation {
+  display: none;
+  background: #f1f6fb;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.progress {
+  height: 9px;
+  background: #e1e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+footer p { margin: 5px; }
+
+@media(max-width:600px) {
+  header h1 { font-size: 22px; }
+  .container { padding: 18px 13px; }
+  .intro, .content-card, .example { padding: 15px; }
+  table { font-size: 13px; }
+  th, td { padding: 7px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+  <h1>LESSON 1.1 – ARITHMETIC</h1>
+  <p>Module 1 – Mathematics | Basic Aircraft Maintenance B1/B2</p>
 </header>
-
-<section class="hero">
-<h1>LESSON 1.1 – ARITHMETIC</h1>
-<p>MODULE 1 – MATHEMATICS | BASIC B1.1 / B2</p>
-<p>Bài 1.1 – Số học trong đào tạo kỹ thuật bảo dưỡng tàu bay</p>
-</section>
 
 <main class="container">
 
-<section class="card">
-<h2>1. Learning Objectives / Mục tiêu học tập</h2>
-<p>After completing this lesson, learners should be able to:</p>
+<a class="back" href="../module-1.html">← Back to Module 1</a>
+
+<section class="intro">
+  <h2>1. Learning Objectives – Mục tiêu học tập</h2>
+
+  <p>After completing this lesson, students should be able to:</p>
+  <ul>
+    <li>Understand basic arithmetic terms and mathematical signs.</li>
+    <li>Perform addition, subtraction, multiplication and division.</li>
+    <li>Calculate with fractions and decimal numbers.</li>
+    <li>Identify factors, multiples and common denominators.</li>
+    <li>Convert units of measurement.</li>
+    <li>Solve ratio, proportion, average and percentage problems.</li>
+    <li>Calculate basic areas and volumes.</li>
+    <li>Use squares, cubes, square roots and cube roots.</li>
+  </ul>
+
+  <p class="vn">
+    Sau bài học, học viên có thể thực hiện các phép tính số học,
+    xử lý phân số, số thập phân, chuyển đổi đơn vị và giải các bài toán
+    cơ bản thường gặp trong lĩnh vực kỹ thuật hàng không.
+  </p>
+
+  <div>
+    <span class="tag">EASA Part-66: 1.1 Arithmetic</span>
+    <span class="tag">B1/B2: Level 2</span>
+    <span class="tag">FAA: Aviation Mechanic General – Mathematics</span>
+  </div>
+</section>
+
+<section>
+<h2>2. Basic Arithmetic – Số học cơ bản</h2>
+
+<div class="content-card">
+  <h3>2.1 Arithmetic Operations – Các phép tính</h3>
+
+  <table>
+    <tr><th>Operation</th><th>Symbol</th><th>Example</th></tr>
+    <tr><td>Addition – Cộng</td><td>+</td><td>12 + 8 = 20</td></tr>
+    <tr><td>Subtraction – Trừ</td><td>−</td><td>20 − 8 = 12</td></tr>
+    <tr><td>Multiplication – Nhân</td><td>×</td><td>6 × 4 = 24</td></tr>
+    <tr><td>Division – Chia</td><td>÷</td><td>24 ÷ 4 = 6</td></tr>
+  </table>
+
+  <p><strong>Important terms:</strong></p>
+  <ul>
+    <li>Sum: kết quả phép cộng.</li>
+    <li>Difference: hiệu của phép trừ.</li>
+    <li>Product: tích của phép nhân.</li>
+    <li>Quotient: thương của phép chia.</li>
+  </ul>
+
+  <h3>2.2 Order of Operations – Thứ tự thực hiện phép tính</h3>
+
+  <p>Use the following order:</p>
+  <ol>
+    <li>Brackets – Ngoặc.</li>
+    <li>Orders / Powers – Lũy thừa và căn.</li>
+    <li>Multiplication and Division – Nhân và chia.</li>
+    <li>Addition and Subtraction – Cộng và trừ.</li>
+  </ol>
+
+  <div class="example">
+    <strong>Worked Example 1:</strong>
+    <p>Calculate: 12 + 6 × 3</p>
+    <p>Step 1: 6 × 3 = 18</p>
+    <p>Step 2: 12 + 18 = 30</p>
+    <p><strong>Answer = 30</strong></p>
+  </div>
+
+  <h3>2.3 Positive and Negative Numbers – Số dương và số âm</h3>
+
+  <ul>
+    <li>Positive + Positive: add the values.</li>
+    <li>Negative + Negative: add the values and keep the negative sign.</li>
+    <li>Positive − Negative: equivalent to addition.</li>
+    <li>For multiplication and division, same signs give a positive result; different signs give a negative result.</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example 2:</strong>
+    <p>(−8) + 3 = −5</p>
+    <p>(−4) × (−5) = 20</p>
+    <p>18 ÷ (−3) = −6</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>3. Fractions – Phân số</h2>
+
+<div class="content-card">
+  <p>
+    A fraction represents a part of a whole number.
+    A fraction consists of a numerator and a denominator.
+  </p>
+  <p class="vn">
+    Phân số biểu diễn một phần của tổng thể. Tử số nằm phía trên,
+    mẫu số nằm phía dưới.
+  </p>
+
+  <div class="formula">Fraction = Numerator / Denominator</div>
+
+  <p>Example: 3/8 means three parts out of eight equal parts.</p>
+
+  <h3>3.1 Equivalent Fractions – Phân số bằng nhau</h3>
+  <p>Multiply or divide both numerator and denominator by the same non-zero number.</p>
+
+  <div class="example">
+    2/4 = 1/2
+
+    <p>Both numerator and denominator are divided by 2.</p>
+  </div>
+
+  <h3>3.2 Simplifying Fractions – Rút gọn phân số</h3>
+  <div class="example">
+    Simplify 12/18.
+
+    <p>Greatest common factor = 6</p>
+    <p>12 ÷ 6 = 2</p>
+    <p>18 ÷ 6 = 3</p>
+    <strong>Answer = 2/3</strong>
+  </div>
+
+  <h3>3.3 Addition and Subtraction – Cộng và trừ</h3>
+  <p>Fractions must have a common denominator.</p>
+
+  <div class="formula">a/b + c/b = (a+c)/b</div>
+
+  <div class="example">
+    <strong>Worked Example 3:</strong>
+    <p>Calculate: 1/4 + 1/8</p>
+    <p>Common denominator = 8</p>
+    <p>1/4 = 2/8</p>
+    <p>2/8 + 1/8 = 3/8</p>
+    <strong>Answer = 3/8</strong>
+  </div>
+
+  <h3>3.4 Multiplication and Division – Nhân và chia</h3>
+
+  <div class="formula">
+    Multiplication: a/b × c/d = ac/bd
+    <br><br>
+    Division: a/b ÷ c/d = a/b × d/c
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 4:</strong>
+    <p>2/3 × 3/4 = 6/12 = 1/2</p>
+    <p>2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6</p>
+  </div>
+
+  <h3>3.5 Least Common Denominator – Mẫu số chung nhỏ nhất</h3>
+
+  <p>
+    The least common denominator (LCD) is the smallest positive
+    common multiple of the denominators.
+  </p>
+
+  <div class="example">
+    For 1/6 and 1/8:
+
+    <p>Multiples of 6: 6, 12, 18, 24, ...</p>
+    <p>Multiples of 8: 8, 16, 24, ...</p>
+    <strong>LCD = 24</strong>
+  </div>
+
+  <div class="note">
+    Aircraft maintenance example: Dimensions may be expressed as
+    fractions of an inch. Always use the specified measuring units
+    and required precision in the applicable maintenance instructions.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>4. Decimal Numbers – Số thập phân</h2>
+
+<div class="content-card">
+  <p>
+    A decimal number uses a decimal point to separate the whole-number
+    part from the fractional part.
+  </p>
+
+  <h3>4.1 Fraction to Decimal – Chuyển phân số sang số thập phân</h3>
+
+  <div class="formula">Decimal = Numerator ÷ Denominator</div>
+
+  <div class="example">
+    <p>3/4 = 3 ÷ 4 = 0.75</p>
+    <p>3/8 = 3 ÷ 8 = 0.375</p>
+    <p>1/2 = 1 ÷ 2 = 0.5</p>
+  </div>
+
+  <h3>4.2 Decimal to Fraction – Chuyển số thập phân sang phân số</h3>
+
+  <div class="example">
+    <p>0.25 = 25/100 = 1/4</p>
+    <p>0.125 = 125/1000 = 1/8</p>
+  </div>
+
+  <h3>4.3 Decimal Operations – Các phép tính với số thập phân</h3>
+
+  <ul>
+    <li>Addition and subtraction: align decimal points.</li>
+    <li>Multiplication: multiply first, then place the decimal point.</li>
+    <li>Division: move decimal points equally to make the divisor a whole number.</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example 5:</strong>
+    <p>Calculate 0.144 ÷ 0.12</p>
+    <p>Multiply both numbers by 100:</p>
+    <p>14.4 ÷ 12 = 1.2</p>
+    <strong>Answer = 1.2</strong>
+  </div>
+
+  <h3>4.4 Rounding – Làm tròn số</h3>
+
+  <p>
+    If the next digit is 5 or greater, round up.
+    If the next digit is less than 5, keep the previous digit.
+  </p>
+
+  <div class="example">
+    <p>3.746 rounded to two decimal places = 3.75</p>
+    <p>3.742 rounded to two decimal places = 3.74</p>
+  </div>
+
+  <div class="note">
+    Never round intermediate calculations unnecessarily.
+    Use the precision specified by the relevant technical data
+    or measurement requirement.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>5. Factors and Multiples – Ước và bội</h2>
+
+<div class="content-card">
+  <h3>5.1 Factors – Ước số</h3>
+  <p>
+    A factor is a number that divides another number exactly
+    without leaving a remainder.
+  </p>
+
+  <p>Example: Factors of 12 are 1, 2, 3, 4, 6 and 12.</p>
+
+  <h3>5.2 Multiples – Bội số</h3>
+  <p>
+    A multiple is obtained by multiplying a number by an integer.
+  </p>
+
+  <p>Example: Multiples of 5 are 5, 10, 15, 20, 25, ...</p>
+
+  <h3>5.3 Greatest Common Factor – Ước chung lớn nhất</h3>
+  <div class="example">
+    Factors of 12: 1, 2, 3, 4, 6, 12
+
+    <p>Factors of 18: 1, 2, 3, 6, 9, 18</p>
+    <strong>Greatest common factor = 6</strong>
+  </div>
+
+  <h3>5.4 Least Common Multiple – Bội chung nhỏ nhất</h3>
+  <div class="example">
+    <p>Multiples of 4: 4, 8, 12, 16, 20, ...</p>
+    <p>Multiples of 6: 6, 12, 18, 24, ...</p>
+    <strong>Least common multiple = 12</strong>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>6. Weights, Measures and Conversion Factors – Đo lường và chuyển đổi</h2>
+
+<div class="content-card">
+  <p>
+    Aircraft maintenance uses different measurement systems.
+    Students should understand metric and imperial units and
+    how to convert between them.
+  </p>
+
+  <h3>6.1 Common Metric Units – Đơn vị hệ mét</h3>
+
+  <table>
+    <tr><th>Quantity</th><th>Conversion</th></tr>
+    <tr><td>Length</td><td>1 m = 100 cm = 1,000 mm</td></tr>
+    <tr><td>Mass</td><td>1 kg = 1,000 g</td></tr>
+    <tr><td>Volume</td><td>1 L = 1,000 mL</td></tr>
+    <tr><td>Area</td><td>1 m² = 10,000 cm²</td></tr>
+  </table>
+
+  <h3>6.2 Common Aviation Conversions – Chuyển đổi thường gặp</h3>
+
+  <table>
+    <tr><th>Conversion</th><th>Value</th></tr>
+    <tr><td>1 inch</td><td>25.4 mm</td></tr>
+    <tr><td>1 foot</td><td>0.3048 m</td></tr>
+    <tr><td>1 yard</td><td>0.9144 m</td></tr>
+    <tr><td>1 statute mile</td><td>1.609344 km</td></tr>
+    <tr><td>1 nautical mile</td><td>1,852 m</td></tr>
+    <tr><td>1 kg</td><td>Approximately 2.20462 lb</td></tr>
+    <tr><td>1 US gallon</td><td>Approximately 3.78541 L</td></tr>
+  </table>
+
+  <h3>6.3 Conversion Method – Phương pháp chuyển đổi</h3>
+
+  <div class="example">
+    <strong>Worked Example 6:</strong>
+    <p>Convert 5 inches to millimetres.</p>
+    <p>1 inch = 25.4 mm</p>
+    <p>5 × 25.4 = 127 mm</p>
+    <strong>Answer = 127 mm</strong>
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 7:</strong>
+    <p>Convert 100 kg to pounds.</p>
+    <p>100 × 2.20462 = 220.462 lb</p>
+    <strong>Answer ≈ 220.46 lb</strong>
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong> Always identify the unit before performing
+    a calculation. Do not confuse US gallons with Imperial gallons.
+    Conversion values in this lesson are educational references;
+    use the units and conversion factors specified by the applicable
+    approved data for actual maintenance work.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>7. Ratio and Proportion – Tỷ số và tỷ lệ</h2>
+
+<div class="content-card">
+  <h3>7.1 Ratio – Tỷ số</h3>
+
+  <p>
+    A ratio compares two quantities. It can be written as 2:3
+    or as the fraction 2/3.
+  </p>
+
+  <div class="example">
+    <strong>Worked Example 8:</strong>
+    <p>A ratio is 2:3. The total is 25 units.</p>
+    <p>Total parts = 2 + 3 = 5</p>
+    <p>One part = 25 ÷ 5 = 5</p>
+    <p>First quantity = 2 × 5 = 10</p>
+    <p>Second quantity = 3 × 5 = 15</p>
+    <strong>Answer = 10 and 15</strong>
+  </div>
+
+  <h3>7.2 Proportion – Tỷ lệ</h3>
+
+  <p>
+    A proportion states that two ratios are equal.
+  </p>
+
+  <div class="formula">a/b = c/d</div>
+
+  <div class="example">
+    <strong>Worked Example 9:</strong>
+    <p>5 bolts require 20 washers. How many washers are required for 12 bolts?</p>
+    <p>5/20 = 12/x</p>
+    <p>5x = 240</p>
+    <p>x = 48</p>
+    <strong>Answer = 48 washers</strong>
+  </div>
+
+  <h3>7.3 Aviation Application – Ứng dụng hàng không</h3>
+
+  <p>
+    Ratios are used in engineering calculations, including gear ratios,
+    aspect ratios and compression ratios.
+  </p>
+
+  <div class="example">
+    A compression ratio is defined as:
+
+    <div class="formula">
+      Compression Ratio = Maximum Cylinder Volume / Minimum Cylinder Volume
+    </div>
+
+    <p>Example: 500 cm³ / 50 cm³ = 10:1</p>
+    <strong>This is an illustrative calculation, not an engine specification.</strong>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>8. Averages and Percentages – Trung bình và phần trăm</h2>
+
+<div class="content-card">
+  <h3>8.1 Arithmetic Mean – Giá trị trung bình</h3>
+
+  <div class="formula">
+    Average = Sum of Values / Number of Values
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 10:</strong>
+    <p>Find the average of 12, 15, 18 and 15.</p>
+    <p>Sum = 12 + 15 + 18 + 15 = 60</p>
+    <p>Average = 60 ÷ 4</p>
+    <strong>Answer = 15</strong>
+  </div>
+
+  <h3>8.2 Percentage – Phần trăm</h3>
+
+  <div class="formula">
+    Percentage = (Part / Whole) × 100%
+  </div>
+
+  <p>To convert a percentage into a decimal, divide by 100.</p>
+
+  <p>Examples:</p>
+  <ul>
+    <li>25% = 0.25</li>
+    <li>50% = 0.50</li>
+    <li>125% = 1.25</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example 11:</strong>
+    <p>A batch contains 200 components. 5% are defective.</p>
+    <p>Defective components = 200 × 0.05</p>
+    <strong>Answer = 10 components</strong>
+  </div>
+
+  <h3>8.3 Percentage Change – Phần trăm thay đổi</h3>
+
+  <div class="formula">
+    Percentage Change =
+    (Change / Original Value) × 100%
+  </div>
+
+  <div class="example">
+    A measured value changes from 80 to 100.
+
+    <p>Change = 100 − 80 = 20</p>
+    <p>Percentage increase = (20/80) × 100%</p>
+    <strong>Answer = 25% increase</strong>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>9. Areas and Volumes – Diện tích và thể tích</h2>
+
+<div class="content-card">
+  <h3>9.1 Common Areas – Công thức diện tích</h3>
+
+  <table>
+    <tr><th>Shape</th><th>Formula</th></tr>
+    <tr><td>Rectangle – Hình chữ nhật</td><td>A = length × width</td></tr>
+    <tr><td>Triangle – Hình tam giác</td><td>A = 1/2 × base × height</td></tr>
+    <tr><td>Circle – Hình tròn</td><td>A = πr²</td></tr>
+    <tr><td>Square – Hình vuông</td><td>A = side²</td></tr>
+  </table>
+
+  <h3>9.2 Common Volumes – Công thức thể tích</h3>
+
+  <table>
+    <tr><th>Shape</th><th>Formula</th></tr>
+    <tr><td>Cube – Hình lập phương</td><td>V = side³</td></tr>
+    <tr><td>Rectangular box – Hình hộp chữ nhật</td><td>V = length × width × height</td></tr>
+    <tr><td>Cylinder – Hình trụ</td><td>V = πr²h</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example 12 – Rectangle:</strong>
+    <p>Length = 8 m; Width = 3 m</p>
+    <p>Area = 8 × 3</p>
+    <strong>Answer = 24 m²</strong>
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 13 – Cylinder:</strong>
+    <p>Radius = 2 cm; Height = 10 cm</p>
+    <p>V = π × 2² × 10</p>
+    <p>V = 40π</p>
+    <strong>Answer ≈ 125.66 cm³</strong>
+  </div>
+
+  <div class="note">
+    These examples teach mathematical principles only.
+    Actual aircraft tank, compartment and structural calculations
+    must follow the applicable approved drawings, limits and data.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>10. Squares, Cubes and Roots – Bình phương, lập phương và căn</h2>
+
+<div class="content-card">
+  <h3>10.1 Squares – Bình phương</h3>
+  <div class="formula">a² = a × a</div>
+  <p>Example: 6² = 6 × 6 = 36</p>
+
+  <h3>10.2 Cubes – Lập phương</h3>
+  <div class="formula">a³ = a × a × a</div>
+  <p>Example: 3³ = 3 × 3 × 3 = 27</p>
+
+  <h3>10.3 Square Roots – Căn bậc hai</h3>
+  <div class="formula">√a = number which, when squared, equals a</div>
+  <p>Example: √81 = 9 because 9 × 9 = 81.</p>
+
+  <h3>10.4 Cube Roots – Căn bậc ba</h3>
+  <div class="formula">∛a = number which, when cubed, equals a</div>
+  <p>Example: ∛64 = 4 because 4 × 4 × 4 = 64.</p>
+
+  <table>
+    <tr><th>Number</th><th>Square</th><th>Cube</th></tr>
+    <tr><td>2</td><td>4</td><td>8</td></tr>
+    <tr><td>3</td><td>9</td><td>27</td></tr>
+    <tr><td>4</td><td>16</td><td>64</td></tr>
+    <tr><td>5</td><td>25</td><td>125</td></tr>
+    <tr><td>6</td><td>36</td><td>216</td></tr>
+    <tr><td>7</td><td>49</td><td>343</td></tr>
+    <tr><td>8</td><td>64</td><td>512</td></tr>
+    <tr><td>9</td><td>81</td><td>729</td></tr>
+    <tr><td>10</td><td>100</td><td>1000</td></tr>
+  </table>
+</div>
+</section>
+
+<section>
+<h2>11. Aircraft Maintenance Applications – Ứng dụng bảo dưỡng máy bay</h2>
+
+<div class="content-card">
+  <h3>Example A – Unit Conversion</h3>
+  <p>A dimension is given as 2 inches.</p>
+  <p>2 × 25.4 = 50.8 mm</p>
+  <strong>Mathematical result: 50.8 mm</strong>
+
+  <h3>Example B – Ratio</h3>
+  <p>A theoretical system ratio is 3:2.</p>
+  <p>If the first quantity is 30 units, the second is:</p>
+  <p>30 ÷ 3 × 2 = 20 units.</p>
+
+  <h3>Example C – Percentage</h3>
+  <p>A training exercise has 40 questions. A student answers 32 correctly.</p>
+  <p>Score = (32/40) × 100% = 80%.</p>
+
+  <h3>Example D – Compression Ratio</h3>
+  <p>Maximum volume = 600 cm³; minimum volume = 60 cm³.</p>
+  <p>Compression ratio = 600/60 = 10:1.</p>
+
+  <div class="note">
+    <strong>Maintenance safety:</strong>
+    Mathematical calculations in this lesson are not authorization
+    to perform maintenance. Always use current approved maintenance
+    data, specified units, tolerances, tooling instructions and
+    independent verification where required.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>12. Knowledge Check – Kiểm tra kiến thức</h2>
+
+<div class="quiz">
+  <p>Answer all questions. Select one answer for each question.</p>
+  <p class="vn">Chọn một đáp án cho mỗi câu hỏi.</p>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="quizQuestions">
+
+    <div class="question" data-answer="b">
+      <p>1. Calculate: 15 + 5 × 4.</p>
+      <label class="option"><input type="radio" name="q1" value="a"> A. 80</label>
+      <label class="option"><input type="radio" name="q1" value="b"> B. 35</label>
+      <label class="option"><input type="radio" name="q1" value="c"> C. 40</label>
+      <label class="option"><input type="radio" name="q1" value="d"> D. 20</label>
+      <div class="explanation">Multiplication first: 5 × 4 = 20; then 15 + 20 = 35.</div>
+    </div>
+
+    <div class="question" data-answer="c">
+      <p>2. Simplify the fraction 12/18. – Rút gọn 12/18.</p>
+      <label class="option"><input type="radio" name="q2" value="a"> A. 3/4</label>
+      <label class="option"><input type="radio" name="q2" value="b"> B. 4/5</label>
+      <label class="option"><input type="radio" name="q2" value="c"> C. 2/3</label>
+      <label class="option"><input type="radio" name="q2" value="d"> D. 6/9</label>
+      <div class="explanation">Divide numerator and denominator by 6: 12/18 = 2/3.</div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <p>3. Convert 3/8 into a decimal. – Chuyển 3/8 sang số thập phân.</p>
+      <label class="option"><input type="radio" name="q3" value="a"> A. 0.375</label>
+      <label class="option"><input type="radio" name="q3" value="b"> B. 0.35</label>
+      <label class="option"><input type="radio" name="q3" value="c"> C. 0.625</label>
+      <label class="option"><input type="radio" name="q3" value="d"> D. 0.875</label>
+      <div class="explanation">3 ÷ 8 = 0.375.</div>
+    </div>
+
+    <div class="question" data-answer="d">
+      <p>4. What is the LCD of 6 and 8?</p>
+      <label class="option"><input type="radio" name="q4" value="a"> A. 12</label>
+      <label class="option"><input type="radio" name="q4" value="b"> B. 16</label>
+      <label class="option"><input type="radio" name="q4" value="c"> C. 36</label>
+      <label class="option"><input type="radio" name="q4" value="d"> D. 24</label>
+      <div class="explanation">The smallest common multiple of 6 and 8 is 24.</div>
+    </div>
+
+    <div class="question" data-answer="b">
+      <p>5. Convert 4 inches into millimetres.</p>
+      <label class="option"><input type="radio" name="q5" value="a"> A. 25.4 mm</label>
+      <label class="option"><input type="radio" name="q5" value="b"> B. 101.6 mm</label>
+      <label class="option"><input type="radio" name="q5" value="c"> C. 100 mm</label>
+      <label class="option"><input type="radio" name="q5" value="d"> D. 152.4 mm</label>
+      <div class="explanation">4 × 25.4 = 101.6 mm.</div>
+    </div>
+
+    <div class="question" data-answer="c">
+      <p>6. Divide 40 units in the ratio 3:5. What is the larger share?</p>
+      <label class="option"><input type="radio" name="q6" value="a"> A. 15</label>
+      <label class="option"><input type="radio" name="q6" value="b"> B. 20</label>
+      <label class="option"><input type="radio" name="q6" value="c"> C. 25</label>
+      <label class="option"><input type="radio" name="q6" value="d"> D. 30</label>
+      <div class="explanation">Total parts = 8. One part = 40/8 = 5. Larger share = 5 × 5 = 25.</div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <p>7. What is 15% of 200?</p>
+      <label class="option"><input type="radio" name="q7" value="a"> A. 30</label>
+      <label class="option"><input type="radio" name="q7" value="b"> B. 15</label>
+      <label class="option"><input type="radio" name="q7" value="c"> C. 20</label>
+      <label class="option"><input type="radio" name="q7" value="d"> D. 45</label>
+      <div class="explanation">200 × 0.15 = 30.</div>
+    </div>
+
+    <div class="question" data-answer="d">
+      <p>8. Calculate the area of a rectangle measuring 8 m × 5 m.</p>
+      <label class="option"><input type="radio" name="q8" value="a"> A. 13 m²</label>
+      <label class="option"><input type="radio" name="q8" value="b"> B. 26 m²</label>
+      <label class="option"><input type="radio" name="q8" value="c"> C. 80 m²</label>
+      <label class="option"><input type="radio" name="q8" value="d"> D. 40 m²</label>
+      <div class="explanation">Area = length × width = 8 × 5 = 40 m².</div>
+    </div>
+
+    <div class="question" data-answer="b">
+      <p>9. What is the square root of 144?</p>
+      <label class="option"><input type="radio" name="q9" value="a"> A. 10</label>
+      <label class="option"><input type="radio" name="q9" value="b"> B. 12</label>
+      <label class="option"><input type="radio" name="q9" value="c"> C. 14</label>
+      <label class="option"><input type="radio" name="q9" value="d"> D. 16</label>
+      <div class="explanation">12 × 12 = 144, therefore √144 = 12.</div>
+    </div>
+
+    <div class="question" data-answer="c">
+      <p>10. A cylinder has radius 2 cm and height 5 cm. What is its volume?</p>
+      <label class="option"><input type="radio" name="q10" value="a"> A. 10π cm³</label>
+      <label class="option"><input type="radio" name="q10" value="b"> B. 15π cm³</label>
+      <label class="option"><input type="radio" name="q10" value="c"> C. 20π cm³</label>
+      <label class="option"><input type="radio" name="q10" value="d"> D. 25π cm³</label>
+      <div class="explanation">V = πr²h = π × 2² × 5 = 20π cm³.</div>
+    </div>
+
+  </div>
+
+  <button onclick="checkAnswers()">Submit Answers – Nộp bài</button>
+  <button onclick="resetQuiz()">Try Again – Làm lại</button>
+
+  <div class="result" id="result"></div>
+</div>
+</section>
+
+<section class="content-card">
+<h2>13. Lesson Completion – Hoàn thành bài học</h2>
+
+<p>Before moving to Lesson 1.2, make sure you can:</p>
+
 <ul>
-<li>Perform basic addition, subtraction, multiplication and division.</li>
-<li>Work with fractions and decimal numbers.</li>
-<li>Calculate percentages and ratios.</li>
-<li>Apply arithmetic to simple aircraft maintenance examples.</li>
+  <li>Perform the four basic arithmetic operations.</li>
+  <li>Work with fractions and decimal numbers.</li>
+  <li>Find factors, multiples and common denominators.</li>
+  <li>Convert common measurement units.</li>
+  <li>Solve ratio, proportion and percentage problems.</li>
+  <li>Calculate basic areas and volumes.</li>
+  <li>Use squares, cubes and roots.</li>
 </ul>
-<p><strong>Sau khi hoàn thành bài học, học viên có thể:</strong></p>
-<ul>
-<li>Thực hiện các phép cộng, trừ, nhân và chia cơ bản.</li>
-<li>Sử dụng phân số và số thập phân.</li>
-<li>Tính toán phần trăm và tỷ lệ.</li>
-<li>Áp dụng số học vào các ví dụ kỹ thuật bảo dưỡng tàu bay đơn giản.</li>
-</ul>
+
+<p class="vn">
+  Hãy chắc chắn bạn hiểu và thực hiện được các nội dung trên
+  trước khi chuyển sang Lesson 1.2 – Algebra.
+</p>
+
+<a class="back" href="../module-1.html">← Return to Module 1</a>
 </section>
 
-<section class="card">
-<h2>2. Basic Arithmetic Operations / Các phép tính cơ bản</h2>
-
-<h3>Addition – Phép cộng</h3>
-<p>Addition combines two or more values.</p>
-<p>Phép cộng dùng để tính tổng của hai hoặc nhiều giá trị.</p>
-<div class="formula">12 + 8 = 20</div>
-
-<h3>Subtraction – Phép trừ</h3>
-<p>Subtraction calculates the difference between values.</p>
-<p>Phép trừ dùng để xác định hiệu giữa các giá trị.</p>
-<div class="formula">28 - 3 = 25</div>
-
-<h3>Multiplication – Phép nhân</h3>
-<p>Multiplication is repeated addition.</p>
-<p>Phép nhân là phép cộng lặp lại nhiều lần.</p>
-<div class="formula">4 × 5 = 20</div>
-
-<h3>Division – Phép chia</h3>
-<p>Division separates a value into equal parts.</p>
-<p>Phép chia dùng để chia một giá trị thành các phần bằng nhau.</p>
-<div class="formula">20 ÷ 4 = 5</div>
+<section class="note">
+  <strong>References and learning scope:</strong>
+  <ul>
+    <li>EASA Part-66, Appendix I, Module 1.1 – Arithmetic.</li>
+    <li>FAA Aviation Mechanic General – Mathematics.</li>
+    <li>FAA Aviation Maintenance Technician Handbook – General.</li>
+  </ul>
+  This is independent educational material. It does not replace
+  official regulatory publications, approved training programmes,
+  aircraft maintenance manuals or other approved maintenance data.
 </section>
-
-<section class="card">
-<h2>3. Fractions and Decimals / Phân số và số thập phân</h2>
-<p>A fraction represents part of a whole. A decimal is another way of expressing a fraction.</p>
-<p>Phân số biểu diễn một phần của tổng thể. Số thập phân là một cách biểu diễn khác của phân số.</p>
-
-<div class="formula">1/2 = 0.5 = 50%</div>
-<div class="formula">1/4 = 0.25 = 25%</div>
-<div class="formula">3/4 = 0.75 = 75%</div>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>Convert 0.75 into a percentage.</p>
-<p>Đổi 0,75 sang phần trăm.</p>
-<p>0.75 × 100 = <strong>75%</strong></p>
-</div>
-</section>
-
-<section class="card">
-<h2>4. Percentages and Ratios / Phần trăm và tỷ lệ</h2>
-
-<h3>Percentage – Phần trăm</h3>
-<div class="formula">
-Percentage = (Part / Total) × 100%
-</div>
-<p>Phần trăm = (Phần giá trị / Tổng giá trị) × 100%</p>
-
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>A component has 80 units available out of a total of 100 units.</p>
-<p>Có 80 đơn vị khả dụng trên tổng số 100 đơn vị.</p>
-<p>(80 / 100) × 100 = <strong>80%</strong></p>
-</div>
-
-<h3>Ratio – Tỷ lệ</h3>
-<p>A ratio compares two or more quantities.</p>
-<p>Tỷ lệ dùng để so sánh hai hoặc nhiều đại lượng.</p>
-<div class="formula">2 : 1 means two parts to one part.</div>
-</section>
-
-<section class="card">
-<h2>5. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng tàu bay</h2>
-
-<div class="example">
-<h3>Example 1 – Voltage Difference / Chênh lệch điện áp</h3>
-<p>A nominal reference value is 28 V. A measured value in this learning example is 27.4 V.</p>
-<p>Giá trị tham chiếu danh định là 28 V. Giá trị đo trong ví dụ học tập này là 27,4 V.</p>
-<p>Difference = 28 - 27.4 = <strong>0.6 V</strong></p>
-<p>Chênh lệch = 28 - 27,4 = <strong>0,6 V</strong></p>
-</div>
-
-<div class="example">
-<h3>Example 2 – Percentage Calculation / Tính phần trăm</h3>
-<p>A training exercise contains 40 questions. A learner answers 32 questions correctly.</p>
-<p>Một bài tập có 40 câu hỏi. Học viên trả lời đúng 32 câu.</p>
-<p>Score = (32 / 40) × 100 = <strong>80%</strong></p>
-</div>
-
-<div class="example">
-<h3>Example 3 – Unit Conversion / Chuyển đổi đơn vị</h3>
-<p>Convert 2.5 hours into minutes.</p>
-<p>Đổi 2,5 giờ sang phút.</p>
-<p>2.5 × 60 = <strong>150 minutes</strong></p>
-</div>
-</section>
-
-<section class="card">
-<h2>6. Knowledge Check / Kiểm tra kiến thức</h2>
-<p>Select one correct answer for each question.</p>
-<p>Chọn một đáp án đúng cho mỗi câu hỏi.</p>
-
-<form id="quiz">
-
-<div class="question">
-<p><strong>Question 1:</strong> What is 15 + 27?</p>
-<p><em>15 + 27 bằng bao nhiêu?</em></p>
-<label><input type="radio" name="q1" value="a"> A. 32</label>
-<label><input type="radio" name="q1" value="b"> B. 40</label>
-<label><input type="radio" name="q1" value="c"> C. 42</label>
-<label><input type="radio" name="q1" value="d"> D. 45</label>
-</div>
-
-<div class="question">
-<p><strong>Question 2:</strong> What is 0.25 expressed as a percentage?</p>
-<p><em>0,25 được biểu diễn dưới dạng phần trăm là bao nhiêu?</em></p>
-<label><input type="radio" name="q2" value="a"> A. 2.5%</label>
-<label><input type="radio" name="q2" value="b"> B. 25%</label>
-<label><input type="radio" name="q2" value="c"> C. 50%</label>
-<label><input type="radio" name="q2" value="d"> D. 75%</label>
-</div>
-
-<div class="question">
-<p><strong>Question 3:</strong> A measured value is 27.4 V and the reference value is 28 V. What is the difference?</p>
-<p><em>Giá trị đo là 27,4 V và giá trị tham chiếu là 28 V. Chênh lệch là bao nhiêu?</em></p>
-<label><input type="radio" name="q3" value="a"> A. 0.4 V</label>
-<label><input type="radio" name="q3" value="b"> B. 0.5 V</label>
-<label><input type="radio" name="q3" value="c"> C. 0.6 V</label>
-<label><input type="radio" name="q3" value="d"> D. 1.6 V</label>
-</div>
-
-<button type="button" onclick="checkQuiz()">Submit Answers / Nộp bài</button>
-<p id="result"></p>
-</form>
-</section>
-
-<section class="card note">
-<h2>Important Note / Lưu ý</h2>
-<p>This lesson is for educational purposes only. Numerical examples are illustrative and must not be treated as approved aircraft maintenance limits or procedures.</p>
-<p>Bài học chỉ phục vụ mục đích đào tạo. Các ví dụ số liệu chỉ mang tính minh họa, không được xem là giới hạn hoặc quy trình bảo dưỡng tàu bay được phê chuẩn.</p>
-</section>
-
-<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
 
 </main>
 
 <footer>
-<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
-<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
+  <p>Aircraft Maintenance Engineering Knowledge and Training</p>
 </footer>
 
 <script>
-function checkQuiz() {
-  const answers = {q1:"c", q2:"b", q3:"c"};
+function updateProgress() {
+  const questions = document.querySelectorAll(".question");
+  let answered = 0;
+
+  questions.forEach((question, index) => {
+    if (document.querySelector('input[name="q' + (index + 1) + '"]:checked')) {
+      answered++;
+    }
+  });
+
+  document.getElementById("progressBar").style.width =
+    (answered / questions.length * 100) + "%";
+}
+
+document.querySelectorAll(".option input").forEach(input => {
+  input.addEventListener("change", updateProgress);
+});
+
+function checkAnswers() {
+  const questions = document.querySelectorAll(".question");
   let score = 0;
   let unanswered = 0;
 
-  for (const question in answers) {
+  questions.forEach((question, index) => {
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      'input[name="q' + (index + 1) + '"]:checked'
     );
+
+    const explanation = question.querySelector(".explanation");
+    explanation.style.display = "block";
 
     if (!selected) {
       unanswered++;
-    } else if (selected.value === answers[question]) {
+      question.style.border = "2px solid #d69e2e";
+    } else if (selected.value === question.dataset.answer) {
       score++;
+      question.style.border = "2px solid #16804a";
+    } else {
+      question.style.border = "2px solid #c0392b";
     }
-  }
+  });
 
+  const percentage = Math.round(score / questions.length * 100);
   const result = document.getElementById("result");
 
-  if (unanswered > 0) {
-    result.textContent = "Please answer all questions. / Vui lòng trả lời tất cả câu hỏi.";
-    result.style.color = "#b45309";
-    return;
-  }
+  result.style.display = "block";
+  result.style.background = percentage >= 75 ? "#e7f6ed" : "#fff0ed";
+  result.style.color = "#263445";
 
-  result.textContent =
-    "Your score: " + score + "/3 – " +
-    (score === 3 ? "Excellent! / Xuất sắc!" :
-    score === 2 ? "Good work! / Làm tốt!" :
-    "Please review the lesson. / Hãy ôn tập lại bài học.");
+  result.innerHTML =
+    "<h3>Assessment Result – Kết quả</h3>" +
+    "<p><strong>Score: " + score + " / " + questions.length +
+    " (" + percentage + "%)</strong></p>" +
+    "<p>Correct answers: " + score + "</p>" +
+    "<p>Unanswered questions: " + unanswered + "</p>" +
+    "<p><strong>" +
+    (percentage >= 75 ? "Good work! – Bạn đã đạt mục tiêu học tập." :
+    "Please review the lesson and try again. – Hãy ôn tập và làm lại.") +
+    "</strong></p>" +
+    "<p>Learning target: 75%. This is a practice benchmark, not an official EASA or FAA examination pass standard.</p>";
 
-  result.style.color = score >= 2 ? "green" : "#b91c1c";
+  result.scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function resetQuiz() {
+  document.querySelectorAll(".option input").forEach(input => {
+    input.checked = false;
+  });
+
+  document.querySelectorAll(".question").forEach(question => {
+    question.style.border = "1px solid #e1e8f0";
+    question.querySelector(".explanation").style.display = "none";
+  });
+
+  const result = document.getElementById("result");
+  result.style.display = "none";
+  result.innerHTML = "";
+
+  updateProgress();
 }
 </script>
 
