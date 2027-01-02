@@ -424,50 +424,85 @@ footer {
 
   <!-- 01 TRAINING MATERIALS -->
 
-  <section id="materials" class="content-section">
+ 
+<!-- 01 TRAINING MATERIALS -->
 
-    <h2>01. TRAINING MATERIALS</h2>
+<section id="materials" class="content-section">
 
-    <p class="section-description">
-      Select a training document below to view its contents.
-    </p>
+  <h2>01. TRAINING MATERIALS</h2>
 
-    <div class="document-card">
+  <p class="section-description">
+    Select a training document below to view its contents.
+  </p>
 
-      <div class="document-info">
-        <div class="pdf-icon">PDF</div>
+  <!-- DOCUMENT M35 -->
 
-        <div>
-          <h3>M35-ATA 34 – Navigation Systems</h3>
-          <p>Training Document | PDF</p>
-        </div>
+  <div class="document-card">
+
+    <div class="document-info">
+      <div class="pdf-icon">PDF</div>
+      <div>
+        <h3>M35-ATA 34 – Navigation Systems</h3>
+        <p>Training Document | PDF</p>
       </div>
+    </div>
 
-      <button class="view-button" onclick="openTrainingDocument()">
-        VIEW DOCUMENT →
+    <button class="view-button"
+      onclick="openTrainingDocument('pdf-m35')">
+      VIEW DOCUMENT →
+    </button>
+
+  </div>
+
+  <div id="pdf-m35" class="pdf-viewer" hidden>
+    <div class="pdf-toolbar">
+      <span>M35-ATA 34 – Navigation Systems</span>
+      <button class="close-button"
+        onclick="closeTrainingDocument('pdf-m35')">
+        CLOSE DOCUMENT ✕
       </button>
-
     </div>
+    <iframe
+      title="M35-ATA 34 Navigation Systems"
+      allow="autoplay">
+    </iframe>
+  </div>
 
-    <div id="pdf-viewer" class="pdf-viewer" hidden>
+  <!-- DOCUMENT M45 -->
 
-      <div class="pdf-toolbar">
-        <span>ATA 34 – NAVIGATION</span>
+  <div class="document-card" style="margin-top:15px;">
 
-        <button class="close-button" onclick="closeTrainingDocument()">
-          CLOSE DOCUMENT ✕
-        </button>
+    <div class="document-info">
+      <div class="pdf-icon">PDF</div>
+      <div>
+        <h3>M45-ATA 34 – Navigation Systems</h3>
+        <p>Training Document | PDF</p>
       </div>
-
-      <iframe
-        id="training-pdf"
-        title="ATA 34 Navigation Training Material"
-        allow="autoplay">
-      </iframe>
-
     </div>
 
-  </section>
+    <button class="view-button"
+      onclick="openTrainingDocument('pdf-m45')">
+      VIEW DOCUMENT →
+    </button>
+
+  </div>
+
+  <div id="pdf-m45" class="pdf-viewer" hidden>
+    <div class="pdf-toolbar">
+      <span>M45-ATA 34 – Navigation Systems</span>
+      <button class="close-button"
+        onclick="closeTrainingDocument('pdf-m45')">
+        CLOSE DOCUMENT ✕
+      </button>
+    </div>
+    <iframe
+      title="M45-ATA 34 Navigation Systems"
+      allow="autoplay">
+    </iframe>
+  </div>
+
+</section>
+
 
   <!-- 02 LESSONS -->
 
@@ -516,13 +551,26 @@ footer {
   AIRBUS A320 FAMILY – ATA 34 NAVIGATION
 </footer>
 
-<script>
-function openTrainingDocument() {
-  const viewer = document.getElementById("pdf-viewer");
-  const pdf = document.getElementById("training-pdf");
 
-  if (!pdf.src) {
-    pdf.src = "https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview";
+<script>
+const trainingDocuments = {
+  "pdf-m35": "https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview",
+
+  "pdf-m45": "https://drive.google.com/file/d/1TlrstfUCOsX0FHx1jYzbeSY43734Iub4/preview"
+};
+
+function openTrainingDocument(id) {
+  const viewers = document.querySelectorAll(".pdf-viewer");
+
+  viewers.forEach(viewer => {
+    viewer.hidden = true;
+  });
+
+  const viewer = document.getElementById(id);
+  const iframe = viewer.querySelector("iframe");
+
+  if (!iframe.src) {
+    iframe.src = trainingDocuments[id];
   }
 
   viewer.hidden = false;
@@ -533,12 +581,12 @@ function openTrainingDocument() {
   });
 }
 
-function closeTrainingDocument() {
-  const viewer = document.getElementById("pdf-viewer");
-  const pdf = document.getElementById("training-pdf");
+function closeTrainingDocument(id) {
+  const viewer = document.getElementById(id);
+  const iframe = viewer.querySelector("iframe");
 
   viewer.hidden = true;
-  pdf.src = "";
+  iframe.src = "";
 }
 </script>
 
