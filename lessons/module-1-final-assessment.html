@@ -4,152 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 - Final Assessment | Aviation Training</title>
+<title>Module 1 - Final Assessment | Aviation Training by Ba Vuong</title>
 
 <style>
 :root {
-  --navy: #102b4e;
-  --blue: #1769aa;
-  --light-blue: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --muted: #64748b;
-  --border: #d8e1eb;
-  --green: #16834a;
-  --red: #c0392b;
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --white:#fff;
+  --text:#243447;
+  --muted:#60758a;
+  --border:#d8e4ef;
+  --green:#e8f5ee;
+  --red:#fff0ef;
+  --orange:#fff7e8;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f3f6fa;
-  color: var(--text);
-  line-height: 1.6;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.6;
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 18px;
-  text-align: center;
+header{
+  background:linear-gradient(120deg,var(--navy),#1c568b);
+  color:white;
+  text-align:center;
+  padding:32px 18px;
 }
-header h1 { margin: 0 0 8px; font-size: 27px; }
-header p { margin: 4px 0; color: #d9e9f8; }
-.container {
-  max-width: 950px;
-  margin: 25px auto;
-  padding: 0 15px;
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:5px;color:#e4f1ff}
+.container{
+  max-width:1000px;
+  margin:25px auto;
+  padding:0 18px;
 }
-.panel, .question {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
+nav{font-size:14px;margin-bottom:20px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
 }
-.panel h2 { color: var(--navy); margin-top: 0; }
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 15px;
+.panel h2{color:var(--navy);margin-top:0}
+.info{
+  background:var(--light);
+  border-left:4px solid var(--blue);
+  padding:13px 16px;
+  border-radius:6px;
+  margin:14px 0;
 }
-.info-item {
-  background: var(--light-blue);
-  padding: 12px;
-  border-radius: 8px;
-  text-align: center;
+.warning{
+  background:var(--orange);
+  border-left:4px solid #d99a22;
+  padding:13px 16px;
+  border-radius:6px;
+  margin:14px 0;
 }
-.info-item strong {
-  display: block;
-  color: var(--navy);
-  font-size: 19px;
+.progress-area{margin:18px 0}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  margin-bottom:7px;
 }
-.topic {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: .5px;
+.progress-track{
+  height:11px;
+  background:#e4ebf2;
+  border-radius:20px;
+  overflow:hidden;
 }
-.question h3 {
-  color: var(--navy);
-  font-size: 17px;
-  margin: 7px 0 5px;
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--blue);
+  transition:width .2s;
 }
-.vn {
-  color: var(--muted);
-  margin: 0 0 14px;
+.question{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  margin:17px 0;
+  background:white;
 }
-.option {
-  display: block;
-  border: 1px solid var(--border);
-  padding: 10px 12px;
-  margin: 8px 0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background .15s;
+.question h3{
+  color:var(--navy);
+  font-size:16px;
+  margin:5px 0 13px;
 }
-.option:hover { background: var(--light-blue); }
-.option input { margin-right: 9px; }
-.option.correct {
-  background: #e8f7ee;
-  border-color: var(--green);
+.topic{
+  display:inline-block;
+  font-size:12px;
+  background:var(--light);
+  color:#20588a;
+  padding:3px 10px;
+  border-radius:20px;
 }
-.option.incorrect {
-  background: #fff0ee;
-  border-color: var(--red);
+.option{
+  display:block;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px 12px;
+  margin:8px 0;
+  cursor:pointer;
 }
-.explanation {
-  display: none;
-  margin-top: 12px;
-  padding: 12px;
-  background: #f1f6fb;
-  border-left: 4px solid var(--blue);
-  border-radius: 5px;
+.option:hover{background:var(--light)}
+.option input{margin-right:9px}
+.option.correct{
+  background:var(--green);
+  border-color:#39966a;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 22px 0;
+.option.incorrect{
+  background:var(--red);
+  border-color:#d45b52;
 }
-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+.explanation{
+  display:none;
+  background:#f1f5f9;
+  padding:12px 14px;
+  border-radius:7px;
+  margin-top:12px;
+  font-size:14px;
 }
-.primary { background: var(--blue); color: white; }
-.secondary { background: #e2e8f0; color: var(--navy); }
-button:hover { opacity: .9; }
-button:disabled { opacity: .55; cursor: not-allowed; }
-#result {
-  display: none;
-  background: white;
-  border: 2px solid var(--blue);
-  border-radius: 12px;
-  padding: 22px;
-  margin: 20px 0;
+.explanation.show{display:block}
+button{
+  border:0;
+  border-radius:7px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 7px 5px 0;
 }
-#result h2 { color: var(--navy); margin-top: 0; }
-.score {
-  font-size: 34px;
-  color: var(--blue);
-  font-weight: bold;
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--light);color:var(--navy)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.result{
+  display:none;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-top:22px;
+  background:#f7fafd;
 }
-.result-note { color: var(--muted); }
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  padding: 25px 15px;
+.result.show{display:block}
+.score{
+  font-size:34px;
+  font-weight:bold;
+  color:var(--navy);
 }
-@media (max-width: 600px) {
-  header h1 { font-size: 22px; }
-  .info-grid { grid-template-columns: 1fr; }
-  .panel, .question { padding: 15px; }
+.status{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+  margin:8px 0;
+}
+.status.good{background:var(--green);color:#216b48}
+.status.review{background:var(--orange);color:#8a5b0a}
+.topic-result{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.topic-result:last-child{border-bottom:0}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:35px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header h1{font-size:22px}
+  .panel{padding:15px}
+  .question{padding:13px}
+  .topic-result{font-size:12px}
 }
 </style>
 </head>
@@ -159,484 +198,581 @@ footer {
 <header>
   <h1>MODULE 1 – MATHEMATICS</h1>
   <p>FINAL ASSESSMENT | B1.1 & B2 BASIC TRAINING</p>
-  <p>KIỂM TRA CUỐI MODULE 1 – TOÁN HỌC</p>
+  <p>Aviation Training by Ba Vuong</p>
 </header>
 
-<main class="container">
+<div class="container">
 
-<section class="panel">
-  <h2>Assessment Instructions | Hướng dẫn làm bài</h2>
-  <p><strong>Purpose:</strong> Review the fundamental mathematics knowledge covered in Module 1.</p>
-  <p><strong>Mục đích:</strong> Ôn tập kiến thức toán học cơ bản đã học trong Module 1.</p>
+<nav>
+  <a href="../module-1.html">← Back to Module 1</a>
+  &nbsp; | &nbsp;
+  <a href="module-1-formula-summary.html">Formula Summary</a>
+  &nbsp; | &nbsp;
+  <a href="module-1-practice-exercises.html">Practice Exercises</a>
+</nav>
 
-  <div class="info-grid">
-    <div class="info-item">
-      <strong>30</strong>
-      Questions | Câu hỏi
-    </div>
-    <div class="info-item">
-      <strong>30</strong>
-      Maximum marks | Điểm tối đa
-    </div>
-    <div class="info-item">
-      <strong>45 min</strong>
-      Suggested time | Thời gian gợi ý
-    </div>
+<div class="panel">
+  <h2>Assessment Instructions – Hướng dẫn kiểm tra</h2>
+
+  <p><strong>English:</strong> This assessment contains 40 multiple-choice questions covering the six learning units of Module 1. Select one best answer for each question. Submit your answers to receive your score and review the explanations.</p>
+
+  <p><strong>Tiếng Việt:</strong> Bài kiểm tra gồm 40 câu hỏi trắc nghiệm, bao phủ 6 bài học của Module 1. Mỗi câu chỉ chọn một đáp án đúng nhất. Sau khi hoàn thành, nhấn Submit để xem điểm và giải thích.</p>
+
+  <div class="info">
+    <strong>Assessment coverage:</strong>
+    <ul>
+      <li>1.1 Arithmetic – Số học</li>
+      <li>1.2 Algebra – Đại số</li>
+      <li>1.3 Geometry and Mensuration – Hình học và đo lường</li>
+      <li>1.4 Graphical Representation – Biểu diễn đồ thị</li>
+      <li>1.5 Trigonometry – Lượng giác</li>
+      <li>1.6 Aircraft Maintenance Mathematics – Toán ứng dụng trong bảo dưỡng máy bay</li>
+    </ul>
   </div>
 
-  <ul>
-    <li>Select <strong>ONE</strong> answer for each question.</li>
-    <li>Chọn <strong>MỘT</strong> đáp án cho mỗi câu hỏi.</li>
-    <li>Each correct answer receives 1 mark.</li>
-    <li>Mỗi câu trả lời đúng được 1 điểm.</li>
-    <li>Submit your answers to see your score and explanations.</li>
-    <li>Nộp bài để xem điểm và phần giải thích.</li>
-  </ul>
-</section>
-
-<div id="questions"></div>
-
-<section class="panel">
-  <p><strong>Before submitting:</strong> Check that you have answered all 30 questions.</p>
-  <p><strong>Trước khi nộp bài:</strong> Hãy kiểm tra để chắc chắn bạn đã trả lời đủ 30 câu.</p>
-
-  <div class="actions">
-    <button class="primary" id="submitBtn" onclick="submitAssessment()">
-      Submit Assessment | Nộp bài
-    </button>
-    <button class="secondary" onclick="resetAssessment()">
-      Reset / Try Again | Làm lại
-    </button>
+  <div class="warning">
+    <strong>Important:</strong> This is an independent educational assessment. The questions, scoring and suggested performance levels are not an official EASA or FAA examination, examination pass mark or certification decision.
+    <br><br>
+    Đây là bài kiểm tra phục vụ đào tạo độc lập. Câu hỏi, cách tính điểm và mức đánh giá không phải đề thi, điểm đạt hoặc quyết định chứng nhận chính thức của EASA hay FAA.
   </div>
-</section>
 
-<section id="result">
-  <h2>Assessment Result | Kết quả bài kiểm tra</h2>
-  <div class="score" id="score"></div>
-  <p id="percentage"></p>
-  <p id="feedback"></p>
-  <p class="result-note">
-    This is a learning assessment only. It is not an official VAR/EASA examination or an official pass/fail decision.
-    <br>
-    Đây chỉ là bài kiểm tra phục vụ học tập, không phải kỳ thi VAR/EASA chính thức và không dùng để xác định kết quả đạt/trượt chính thức.
-  </p>
-</section>
+  <div class="progress-area">
+    <div class="progress-label">
+      <span>Questions answered – Số câu đã trả lời</span>
+      <strong id="progressText">0 / 40</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
 
-<section class="panel">
-  <h2>Learning Guidance | Định hướng học tập</h2>
-  <p>Use your result to identify topics that need further revision.</p>
-  <p>Hãy sử dụng kết quả để xác định những chủ đề cần ôn tập thêm.</p>
-  <ul>
-    <li>Arithmetic – Số học</li>
-    <li>Algebra – Đại số</li>
-    <li>Geometry and Mensuration – Hình học và đo lường</li>
-    <li>Trigonometry – Lượng giác</li>
-    <li>Graphs and Basic Statistics – Đồ thị và thống kê cơ bản</li>
-  </ul>
-</section>
+<div class="panel">
+  <h2>Final Assessment Questions – Câu hỏi tổng kết</h2>
 
-</main>
+  <div id="questions"></div>
+
+  <button class="primary" id="submitBtn" type="button">Submit Assessment</button>
+  <button class="secondary" id="resetBtn" type="button">Try Again</button>
+
+  <div class="result" id="result">
+    <h2>Assessment Result – Kết quả đánh giá</h2>
+
+    <div class="score" id="score"></div>
+    <div id="status"></div>
+    <p id="feedback"></p>
+    <p id="answeredInfo"></p>
+
+    <h3>Performance by Topic – Kết quả theo chủ đề</h3>
+    <div id="topicResults"></div>
+
+    <p id="reviewAdvice"></p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Learning Resources – Tài liệu học tập</h2>
+  <p><a href="module-1-formula-summary.html">Open Formula Summary →</a></p>
+  <p><a href="module-1-practice-exercises.html">Open Practice Exercises →</a></p>
+  <p><a href="../module-1.html">Back to Module 1 →</a></p>
+</div>
+
+</div>
 
 <footer>
-  AVIATION TRAINING BY NGUYEN BA VUONG<br>
-  Educational material for Basic Aircraft Maintenance Training
+  AVIATION TRAINING BY BA VUONG<br>
+  Aircraft Maintenance Engineering – Basic Training B1/B2
 </footer>
 
 <script>
 const questions = [
 
-  // TOPIC 1: ARITHMETIC – SỐ HỌC
+/* 1.1 ARITHMETIC – QUESTIONS 1-7 */
+{
+topic:"1.1 Arithmetic",
+q:"What is 2.5 + 3.75?",
+options:["5.25","6.25","6.75","7.25"],
+answer:1,
+explanation:"2.5 + 3.75 = 6.25."
+},
+{
+topic:"1.1 Arithmetic",
+q:"What is 5/6 − 1/3?",
+options:["1/6","1/2","2/3","4/3"],
+answer:1,
+explanation:"1/3 = 2/6. Therefore, 5/6 − 2/6 = 3/6 = 1/2."
+},
+{
+topic:"1.1 Arithmetic",
+q:"A quantity increases from 80 to 100. What is the percentage increase?",
+options:["20%","25%","30%","40%"],
+answer:1,
+explanation:"Percentage increase = (100 − 80) / 80 × 100 = 25%."
+},
+{
+topic:"1.1 Arithmetic",
+q:"What is the average of 10, 20, 25 and 45?",
+options:["20","22.5","25","27.5"],
+answer:2,
+explanation:"Average = (10 + 20 + 25 + 45) / 4 = 100 / 4 = 25."
+},
+{
+topic:"1.1 Arithmetic",
+q:"Convert 3.5 hours into minutes.",
+options:["180 minutes","200 minutes","210 minutes","240 minutes"],
+answer:2,
+explanation:"3.5 × 60 = 210 minutes."
+},
+{
+topic:"1.1 Arithmetic",
+q:"What is the value of 4² + 3²?",
+options:["14","25","35","49"],
+answer:1,
+explanation:"4² + 3² = 16 + 9 = 25."
+},
+{
+topic:"1.1 Arithmetic",
+q:"A component weighs 15 kg. Using 1 kg = 2.2 lb, what is its approximate weight in pounds?",
+options:["22 lb","30 lb","33 lb","35 lb"],
+answer:2,
+explanation:"15 × 2.2 = 33 lb."
+},
 
-  {
-    topic: "Arithmetic – Số học",
-    en: "What is 18% of 250?",
-    vn: "18% của 250 bằng bao nhiêu?",
-    options: ["35", "45", "50", "55"],
-    answer: 1,
-    explanation: "18% × 250 = 0.18 × 250 = 45."
-  },
-  {
-    topic: "Arithmetic – Số học",
-    en: "Convert 3.6 metres into millimetres.",
-    vn: "Đổi 3,6 mét sang milimét.",
-    options: ["360 mm", "3,060 mm", "3,600 mm", "36,000 mm"],
-    answer: 2,
-    explanation: "1 metre = 1,000 millimetres. Therefore, 3.6 × 1,000 = 3,600 mm."
-  },
-  {
-    topic: "Arithmetic – Số học",
-    en: "A quantity is divided in the ratio 2:3. If the total is 40, what is the smaller part?",
-    vn: "Một đại lượng được chia theo tỷ lệ 2:3. Nếu tổng là 40, phần nhỏ hơn bằng bao nhiêu?",
-    options: ["16", "18", "20", "24"],
-    answer: 0,
-    explanation: "Total parts = 2 + 3 = 5. Smaller part = (2/5) × 40 = 16."
-  },
-  {
-    topic: "Arithmetic – Số học",
-    en: "A measured voltage changes from 28.0 V to 27.6 V. What is the difference?",
-    vn: "Điện áp đo được thay đổi từ 28,0 V xuống 27,6 V. Độ chênh lệch là bao nhiêu?",
-    options: ["0.2 V", "0.4 V", "0.6 V", "0.8 V"],
-    answer: 1,
-    explanation: "28.0 − 27.6 = 0.4 V."
-  },
-  {
-    topic: "Arithmetic – Số học",
-    en: "What is 5/8 expressed as a decimal?",
-    vn: "Phân số 5/8 được biểu diễn dưới dạng số thập phân là bao nhiêu?",
-    options: ["0.525", "0.580", "0.625", "0.825"],
-    answer: 2,
-    explanation: "5 ÷ 8 = 0.625."
-  },
-  {
-    topic: "Arithmetic – Số học",
-    en: "A value increases from 80 to 100. What is the percentage increase?",
-    vn: "Một giá trị tăng từ 80 lên 100. Tỷ lệ phần trăm tăng là bao nhiêu?",
-    options: ["20%", "22.5%", "24%", "25%"],
-    answer: 3,
-    explanation: "Increase = 100 − 80 = 20. Percentage increase = (20/80) × 100 = 25%."
-  },
+/* 1.2 ALGEBRA – QUESTIONS 8-13 */
+{
+topic:"1.2 Algebra",
+q:"Solve the equation: 5x − 10 = 20.",
+options:["4","5","6","8"],
+answer:2,
+explanation:"5x = 20 + 10 = 30. Therefore x = 6."
+},
+{
+topic:"1.2 Algebra",
+q:"If y = 2x + 7, calculate y when x = 4.",
+options:["11","13","15","17"],
+answer:2,
+explanation:"y = 2 × 4 + 7 = 15."
+},
+{
+topic:"1.2 Algebra",
+q:"Make R the subject of the formula V = IR.",
+options:["R = I/V","R = V/I","R = VI","R = V + I"],
+answer:1,
+explanation:"Divide both sides by I: R = V/I, assuming I is not zero."
+},
+{
+topic:"1.2 Algebra",
+q:"Simplify: 3a + 5b − a + 2b.",
+options:["2a + 7b","4a + 3b","2a + 3b","8ab"],
+answer:0,
+explanation:"Combine like terms: 3a − a = 2a and 5b + 2b = 7b."
+},
+{
+topic:"1.2 Algebra",
+q:"If P = 2(l + w), which expression gives l?",
+options:["l = P/2 − w","l = P − 2w","l = 2P − w","l = P + w"],
+answer:0,
+explanation:"Divide by 2: P/2 = l + w. Therefore l = P/2 − w."
+},
+{
+topic:"1.2 Algebra",
+q:"A machine travels a distance d at constant speed v. Which formula calculates the time t?",
+options:["t = v/d","t = d/v","t = d × v","t = d + v"],
+answer:1,
+explanation:"From d = vt, divide both sides by v: t = d/v."
+},
 
-  // TOPIC 2: ALGEBRA – ĐẠI SỐ
+/* 1.3 GEOMETRY – QUESTIONS 14-20 */
+{
+topic:"1.3 Geometry",
+q:"What is the perimeter of a rectangle with length 12 cm and width 5 cm?",
+options:["17 cm","34 cm","60 cm","120 cm"],
+answer:1,
+explanation:"P = 2(l + w) = 2(12 + 5) = 34 cm."
+},
+{
+topic:"1.3 Geometry",
+q:"What is the area of a circle with radius 3 cm? Use π = 3.14.",
+options:["9.42 cm²","18.84 cm²","28.26 cm²","37.68 cm²"],
+answer:2,
+explanation:"A = πr² = 3.14 × 3² = 28.26 cm²."
+},
+{
+topic:"1.3 Geometry",
+q:"A triangle has a base of 14 cm and a perpendicular height of 5 cm. Calculate its area.",
+options:["19 cm²","35 cm²","70 cm²","140 cm²"],
+answer:1,
+explanation:"A = 1/2 × base × height = 1/2 × 14 × 5 = 35 cm²."
+},
+{
+topic:"1.3 Geometry",
+q:"Calculate the volume of a rectangular box measuring 5 cm × 4 cm × 3 cm.",
+options:["12 cm³","20 cm³","47 cm³","60 cm³"],
+answer:3,
+explanation:"V = l × w × h = 5 × 4 × 3 = 60 cm³."
+},
+{
+topic:"1.3 Geometry",
+q:"A right-angled triangle has sides of 5 cm and 12 cm forming the right angle. What is the hypotenuse?",
+options:["10 cm","12 cm","13 cm","17 cm"],
+answer:2,
+explanation:"c² = 5² + 12² = 25 + 144 = 169. Therefore c = 13 cm."
+},
+{
+topic:"1.3 Geometry",
+q:"Two parallel lines are crossed by a transversal. Corresponding angles are:",
+options:["Always equal","Always supplementary","Always 90°","Always unequal"],
+answer:0,
+explanation:"When parallel lines are crossed by a transversal, corresponding angles are equal."
+},
+{
+topic:"1.3 Geometry",
+q:"What is the area of a trapezium with parallel sides of 8 cm and 12 cm and height 5 cm?",
+options:["40 cm²","45 cm²","50 cm²","60 cm²"],
+answer:2,
+explanation:"A = 1/2(a + b)h = 1/2(8 + 12) × 5 = 50 cm²."
+},
 
-  {
-    topic: "Algebra – Đại số",
-    en: "Solve the equation: 3x + 5 = 20.",
-    vn: "Giải phương trình: 3x + 5 = 20.",
-    options: ["x = 3", "x = 5", "x = 7", "x = 8"],
-    answer: 1,
-    explanation: "3x = 20 − 5 = 15. Therefore, x = 15/3 = 5."
-  },
-  {
-    topic: "Algebra – Đại số",
-    en: "Using V = I × R, calculate the current when V = 24 V and R = 8 Ω.",
-    vn: "Sử dụng V = I × R, tính dòng điện khi V = 24 V và R = 8 Ω.",
-    options: ["3 A", "4 A", "8 A", "16 A"],
-    answer: 0,
-    explanation: "I = V/R = 24/8 = 3 A."
-  },
-  {
-    topic: "Algebra – Đại số",
-    en: "Calculate electrical power using P = V × I when V = 28 V and I = 2 A.",
-    vn: "Tính công suất điện theo P = V × I khi V = 28 V và I = 2 A.",
-    options: ["14 W", "28 W", "30 W", "56 W"],
-    answer: 3,
-    explanation: "P = 28 × 2 = 56 W."
-  },
-  {
-    topic: "Algebra – Đại số",
-    en: "If y = 2x + 3, what is y when x = 4?",
-    vn: "Nếu y = 2x + 3, hãy tính y khi x = 4.",
-    options: ["8", "9", "11", "14"],
-    answer: 2,
-    explanation: "y = 2 × 4 + 3 = 11."
-  },
-  {
-    topic: "Algebra – Đại số",
-    en: "Rearrange the formula F = m × a to make a the subject.",
-    vn: "Biến đổi công thức F = m × a để đưa a về một vế.",
-    options: ["a = F × m", "a = F/m", "a = m/F", "a = F + m"],
-    answer: 1,
-    explanation: "Divide both sides by m: a = F/m."
-  },
-  {
-    topic: "Algebra – Đại số",
-    en: "Solve: 5(x − 2) = 20.",
-    vn: "Giải phương trình: 5(x − 2) = 20.",
-    options: ["x = 2", "x = 4", "x = 6", "x = 8"],
-    answer: 2,
-    explanation: "Divide by 5: x − 2 = 4. Therefore, x = 6."
-  },
+/* 1.4 GRAPHICAL REPRESENTATION – QUESTIONS 21-26 */
+{
+topic:"1.4 Graphical Representation",
+q:"What is the gradient of a line passing through (2, 3) and (6, 11)?",
+options:["1","2","3","4"],
+answer:1,
+explanation:"m = (11 − 3)/(6 − 2) = 8/4 = 2."
+},
+{
+topic:"1.4 Graphical Representation",
+q:"In the equation y = 4x − 6, what is the y-intercept?",
+options:["4","−6","6","−4"],
+answer:1,
+explanation:"In y = mx + c, the y-intercept is c. Here c = −6."
+},
+{
+topic:"1.4 Graphical Representation",
+q:"A graph has a horizontal axis representing time and a vertical axis representing temperature. What does each point represent?",
+options:["A time-temperature pair","Only a temperature","Only a time","A distance"],
+answer:0,
+explanation:"Each plotted point represents the temperature corresponding to a particular time."
+},
+{
+topic:"1.4 Graphical Representation",
+q:"Which chart is generally suitable for showing changes in a measurement over time?",
+options:["Pie chart","Line graph","Organisational chart","Flowchart"],
+answer:1,
+explanation:"A line graph is commonly used to display trends and changes over time."
+},
+{
+topic:"1.4 Graphical Representation",
+q:"A straight line rises from left to right. What is the sign of its gradient?",
+options:["Negative","Zero","Positive","Undefined"],
+answer:2,
+explanation:"A line rising from left to right has a positive gradient."
+},
+{
+topic:"1.4 Graphical Representation",
+q:"If the vertical axis scale is 5 units per division, what value is represented by 4 divisions above zero?",
+options:["9 units","15 units","20 units","25 units"],
+answer:2,
+explanation:"4 divisions × 5 units per division = 20 units."
+},
 
-  // TOPIC 3: GEOMETRY – HÌNH HỌC
+/* 1.5 TRIGONOMETRY – QUESTIONS 27-33 */
+{
+topic:"1.5 Trigonometry",
+q:"In a right-angled triangle, sin θ is equal to:",
+options:["Adjacent / Hypotenuse","Opposite / Hypotenuse","Opposite / Adjacent","Hypotenuse / Adjacent"],
+answer:1,
+explanation:"sin θ = opposite side / hypotenuse."
+},
+{
+topic:"1.5 Trigonometry",
+q:"What is cos 60°?",
+options:["0","0.5","0.707","1"],
+answer:1,
+explanation:"cos 60° = 1/2 = 0.5."
+},
+{
+topic:"1.5 Trigonometry",
+q:"What is tan 45°?",
+options:["0","0.5","1","√3"],
+answer:2,
+explanation:"tan 45° = 1."
+},
+{
+topic:"1.5 Trigonometry",
+q:"A right-angled triangle has a hypotenuse of 10 cm and one perpendicular side of 6 cm. Calculate the other perpendicular side.",
+options:["4 cm","6 cm","8 cm","12 cm"],
+answer:2,
+explanation:"b² = 10² − 6² = 100 − 36 = 64. Therefore b = 8 cm."
+},
+{
+topic:"1.5 Trigonometry",
+q:"Convert 90 degrees into radians.",
+options:["π/4","π/2","π","2π"],
+answer:1,
+explanation:"Radians = Degrees × π/180 = 90 × π/180 = π/2."
+},
+{
+topic:"1.5 Trigonometry",
+q:"A right-angled triangle has an opposite side of 5 cm and an adjacent side of 5 cm. What is angle θ?",
+options:["30°","45°","60°","90°"],
+answer:1,
+explanation:"tan θ = 5/5 = 1. Therefore θ = tan⁻¹(1) = 45°."
+},
+{
+topic:"1.5 Trigonometry",
+q:"Which calculator mode should be selected when calculating sin 30°?",
+options:["RAD mode only","DEG mode","Scientific notation mode","Binary mode"],
+answer:1,
+explanation:"Select DEG mode when the angle is expressed in degrees."
+},
 
-  {
-    topic: "Geometry – Hình học",
-    en: "A rectangle has a length of 8 cm and a width of 5 cm. What is its area?",
-    vn: "Hình chữ nhật có chiều dài 8 cm và chiều rộng 5 cm. Diện tích là bao nhiêu?",
-    options: ["13 cm²", "26 cm²", "40 cm²", "80 cm²"],
-    answer: 2,
-    explanation: "Area = length × width = 8 × 5 = 40 cm²."
-  },
-  {
-    topic: "Geometry – Hình học",
-    en: "A rectangle has sides of 7 cm and 4 cm. What is its perimeter?",
-    vn: "Hình chữ nhật có hai cạnh là 7 cm và 4 cm. Chu vi là bao nhiêu?",
-    options: ["22 cm", "28 cm", "11 cm", "14 cm"],
-    answer: 0,
-    explanation: "Perimeter = 2 × (7 + 4) = 22 cm."
-  },
-  {
-    topic: "Geometry – Hình học",
-    en: "What is the circumference of a circle with a diameter of 12 cm? Use π = 3.14.",
-    vn: "Tính chu vi hình tròn có đường kính 12 cm. Sử dụng π = 3,14.",
-    options: ["18.84 cm", "37.68 cm", "75.36 cm", "113.04 cm"],
-    answer: 1,
-    explanation: "Circumference = π × diameter = 3.14 × 12 = 37.68 cm."
-  },
-  {
-    topic: "Geometry – Hình học",
-    en: "A triangle has a base of 10 cm and a height of 6 cm. What is its area?",
-    vn: "Hình tam giác có đáy 10 cm và chiều cao 6 cm. Diện tích là bao nhiêu?",
-    options: ["16 cm²", "24 cm²", "60 cm²", "30 cm²"],
-    answer: 3,
-    explanation: "Area = 1/2 × base × height = 0.5 × 10 × 6 = 30 cm²."
-  },
-  {
-    topic: "Geometry – Hình học",
-    en: "A rectangular container measures 0.5 m × 0.4 m × 0.2 m. What is its volume in litres?",
-    vn: "Một thùng hình hộp chữ nhật có kích thước 0,5 m × 0,4 m × 0,2 m. Thể tích bằng bao nhiêu lít?",
-    options: ["40 L", "4 L", "400 L", "0.4 L"],
-    answer: 0,
-    explanation: "Volume = 0.5 × 0.4 × 0.2 = 0.04 m³. Since 1 m³ = 1,000 L, the volume is 40 L."
-  },
-  {
-    topic: "Geometry – Hình học",
-    en: "Convert 2,500 mm into metres.",
-    vn: "Đổi 2.500 mm sang mét.",
-    options: ["0.25 m", "25 m", "2.5 m", "250 m"],
-    answer: 2,
-    explanation: "1,000 mm = 1 m. Therefore, 2,500 mm = 2.5 m."
-  },
-
-  // TOPIC 4: TRIGONOMETRY – LƯỢNG GIÁC
-
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "A right-angled triangle has two shorter sides of 9 cm and 12 cm. What is the hypotenuse?",
-    vn: "Tam giác vuông có hai cạnh góc vuông dài 9 cm và 12 cm. Cạnh huyền dài bao nhiêu?",
-    options: ["13 cm", "15 cm", "18 cm", "21 cm"],
-    answer: 1,
-    explanation: "Using Pythagoras: c = √(9² + 12²) = √225 = 15 cm."
-  },
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "Which formula defines sin θ in a right-angled triangle?",
-    vn: "Công thức nào định nghĩa sin θ trong tam giác vuông?",
-    options: ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Opposite"],
-    answer: 0,
-    explanation: "SOH: sin θ = Opposite / Hypotenuse."
-  },
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "A force of 50 N acts at 30° above the horizontal. What is its vertical component? Use sin 30° = 0.5.",
-    vn: "Một lực 50 N tác dụng ở góc 30° so với phương ngang. Thành phần theo phương đứng bằng bao nhiêu? Sử dụng sin 30° = 0,5.",
-    options: ["15 N", "20 N", "25 N", "50 N"],
-    answer: 2,
-    explanation: "Vertical component = F × sin θ = 50 × 0.5 = 25 N."
-  },
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "What is cos 60°?",
-    vn: "cos 60° bằng bao nhiêu?",
-    options: ["0", "0.25", "0.866", "0.5"],
-    answer: 3,
-    explanation: "The standard trigonometric value is cos 60° = 0.5."
-  },
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "If tan θ = 3/4, approximately what is θ?",
-    vn: "Nếu tan θ = 3/4, góc θ xấp xỉ bằng bao nhiêu?",
-    options: ["36.9°", "45°", "53.1°", "60°"],
-    answer: 0,
-    explanation: "θ = tan⁻¹(3/4) ≈ 36.9°."
-  },
-  {
-    topic: "Trigonometry – Lượng giác",
-    en: "Which calculator mode should be selected when calculating sin 30°?",
-    vn: "Nên chọn chế độ nào trên máy tính khi tính sin 30°?",
-    options: ["RAD only", "DEG", "GRAD only", "STAT"],
-    answer: 1,
-    explanation: "Select DEG when the angle is expressed in degrees. In DEG mode, sin 30° = 0.5."
-  },
-
-  // TOPIC 5: STATISTICS – THỐNG KÊ
-
-  {
-    topic: "Statistics – Thống kê",
-    en: "Calculate the mean of 4, 6, 8 and 10.",
-    vn: "Tính giá trị trung bình của 4, 6, 8 và 10.",
-    options: ["6", "6.5", "7", "8"],
-    answer: 2,
-    explanation: "Mean = (4 + 6 + 8 + 10) / 4 = 28/4 = 7."
-  },
-  {
-    topic: "Statistics – Thống kê",
-    en: "Find the median of 3, 5, 9, 11 and 20.",
-    vn: "Tìm trung vị của dãy số 3, 5, 9, 11 và 20.",
-    options: ["5", "9", "11", "20"],
-    answer: 1,
-    explanation: "The numbers are already in order. The middle value is 9."
-  },
-  {
-    topic: "Statistics – Thống kê",
-    en: "Find the mode of 2, 3, 3, 4 and 5.",
-    vn: "Tìm giá trị xuất hiện nhiều nhất trong dãy 2, 3, 3, 4 và 5.",
-    options: ["2", "4", "5", "3"],
-    answer: 3,
-    explanation: "The mode is the value that appears most frequently. The number 3 appears twice."
-  },
-  {
-    topic: "Statistics – Thống kê",
-    en: "A set of measurements ranges from 7 to 18. What is the range?",
-    vn: "Một tập hợp số đo có giá trị nhỏ nhất là 7 và lớn nhất là 18. Khoảng biến thiên là bao nhiêu?",
-    options: ["11", "12", "18", "25"],
-    answer: 0,
-    explanation: "Range = maximum − minimum = 18 − 7 = 11."
-  },
-  {
-    topic: "Statistics – Thống kê",
-    en: "Which chart is most suitable for comparing quantities across different categories?",
-    vn: "Loại biểu đồ nào phù hợp nhất để so sánh số lượng giữa các nhóm khác nhau?",
-    options: ["Line chart", "Bar chart", "Scatter plot", "Flowchart"],
-    answer: 1,
-    explanation: "A bar chart is useful for comparing quantities across different categories."
-  },
-  {
-    topic: "Statistics – Thống kê",
-    en: "Which chart is commonly used to show how a value changes over time?",
-    vn: "Loại biểu đồ nào thường được sử dụng để thể hiện sự thay đổi của một giá trị theo thời gian?",
-    options: ["Pie chart", "Bar chart only", "Line chart", "Diagram of a circle"],
-    answer: 2,
-    explanation: "A line chart is commonly used to show trends and changes over time."
-  }
-
+/* 1.6 APPLIED MATHEMATICS – QUESTIONS 34-40 */
+{
+topic:"1.6 Applied Mathematics",
+q:"Convert 2.4 metres into millimetres.",
+options:["24 mm","240 mm","2,400 mm","24,000 mm"],
+answer:2,
+explanation:"1 metre = 1,000 millimetres. Therefore 2.4 m = 2,400 mm."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"A 28 V electrical supply is connected to a 7 Ω resistance. Calculate the current.",
+options:["2 A","4 A","7 A","196 A"],
+answer:1,
+explanation:"Using Ohm's Law: I = V/R = 28/7 = 4 A."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"An electrical circuit operates at 28 V and draws 5 A. What is its electrical power?",
+options:["33 W","56 W","140 W","280 W"],
+answer:2,
+explanation:"P = V × I = 28 × 5 = 140 W."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"A force of 200 N acts on an area of 0.02 m². Calculate the pressure.",
+options:["100 Pa","1,000 Pa","5,000 Pa","10,000 Pa"],
+answer:2,
+explanation:"p = F/A = 200/0.02 = 10,000 Pa. Wait: 200 ÷ 0.02 = 10,000 Pa, so option D is correct."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"Convert 25°C into Fahrenheit.",
+options:["57°F","65°F","77°F","85°F"],
+answer:2,
+explanation:"°F = (25 × 9/5) + 32 = 77°F."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"A vehicle travels 150 km in 2.5 hours. What is its average speed?",
+options:["50 km/h","60 km/h","75 km/h","100 km/h"],
+answer:1,
+explanation:"Speed = Distance/Time = 150/2.5 = 60 km/h."
+},
+{
+topic:"1.6 Applied Mathematics",
+q:"A force of 50 N moves an object 4 m in the direction of the force. How much work is done?",
+options:["12.5 J","46 J","54 J","200 J"],
+answer:3,
+explanation:"Work = Force × Distance = 50 × 4 = 200 J."
+}
 ];
 
-function renderQuestions() {
-  const container = document.getElementById("questions");
+// Correct the pressure question answer (Question 37 in the assessment).
+// The correct result is 10,000 Pa, which is option D.
+questions[36].answer = 3;
 
-  container.innerHTML = questions.map((q, index) => `
-    <section class="question" id="question-${index}">
-      <div class="topic">${q.topic}</div>
-      <h3>Question ${index + 1}. ${q.en}</h3>
-      <p class="vn">${q.vn}</p>
+const questionContainer = document.getElementById("questions");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+const submitButton = document.getElementById("submitBtn");
+const resultBox = document.getElementById("result");
 
-      ${q.options.map((option, optionIndex) => `
+let submitted = false;
+
+function renderQuestions(){
+  questionContainer.innerHTML = "";
+
+  questions.forEach((item,index)=>{
+    const div = document.createElement("div");
+    div.className = "question";
+
+    let html = `
+      <span class="topic">${item.topic}</span>
+      <h3>Question ${index+1}. ${item.q}</h3>
+    `;
+
+    item.options.forEach((option,optionIndex)=>{
+      html += `
         <label class="option" id="option-${index}-${optionIndex}">
-          <input
-            type="radio"
-            name="q${index}"
-            value="${optionIndex}"
-          >
-          <strong>${String.fromCharCode(65 + optionIndex)}.</strong>
-          ${option}
+          <input type="radio" name="q${index}" value="${optionIndex}">
+          ${String.fromCharCode(65+optionIndex)}. ${option}
         </label>
-      `).join("")}
+      `;
+    });
 
-      <div class="explanation" id="explanation-${index}">
-        <strong>Explanation | Giải thích:</strong>
-        ${q.explanation}
-        <br>
-        <strong>Correct answer | Đáp án đúng:</strong>
-        ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}
-      </div>
-    </section>
-  `).join("");
+    html += `<div class="explanation" id="explanation-${index}"></div>`;
+
+    div.innerHTML = html;
+    questionContainer.appendChild(div);
+  });
 }
 
-function submitAssessment() {
-  let score = 0;
-  let unanswered = 0;
+function updateProgress(){
+  const answered = questions.filter((item,index)=>
+    document.querySelector(`input[name="q${index}"]:checked`)
+  ).length;
 
-  questions.forEach((q, index) => {
-    const selected = document.querySelector(
-      `input[name="q${index}"]:checked`
-    );
+  progressText.textContent = `${answered} / ${questions.length}`;
+  progressFill.style.width =
+    `${answered/questions.length*100}%`;
+}
 
-    if (!selected) {
-      unanswered++;
-      return;
-    }
+questionContainer.addEventListener("change",()=>{
+  if(!submitted) updateProgress();
+});
 
-    if (Number(selected.value) === q.answer) {
-      score++;
-    }
-  });
+function submitAssessment(){
+  if(submitted) return;
 
-  if (unanswered > 0) {
+  const answered = questions.filter((item,index)=>
+    document.querySelector(`input[name="q${index}"]:checked`)
+  ).length;
+
+  if(answered < questions.length){
     const confirmSubmit = confirm(
-      `You have ${unanswered} unanswered question(s). Submit anyway?\n` +
-      `Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài?`
+      `You have answered ${answered} out of ${questions.length} questions. Submit anyway?`
     );
-
-    if (!confirmSubmit) return;
+    if(!confirmSubmit) return;
   }
 
-  questions.forEach((q, index) => {
+  submitted = true;
+
+  let totalScore = 0;
+  const topicScores = {};
+
+  questions.forEach((item,index)=>{
+    if(!topicScores[item.topic]){
+      topicScores[item.topic] = {correct:0,total:0};
+    }
+
+    topicScores[item.topic].total++;
+
     const selected = document.querySelector(
       `input[name="q${index}"]:checked`
     );
 
-    q.options.forEach((option, optionIndex) => {
+    const explanation = document.getElementById(
+      `explanation-${index}`
+    );
+
+    if(selected && Number(selected.value) === item.answer){
+      totalScore++;
+      topicScores[item.topic].correct++;
+    }
+
+    item.options.forEach((option,optionIndex)=>{
       const label = document.getElementById(
         `option-${index}-${optionIndex}`
       );
 
-      label.classList.remove("correct", "incorrect");
+      const input = label.querySelector("input");
+      input.disabled = true;
 
-      if (optionIndex === q.answer) {
+      if(optionIndex === item.answer){
         label.classList.add("correct");
       }
 
-      if (
-        selected &&
-        Number(selected.value) === optionIndex &&
-        Number(selected.value) !== q.answer
-      ) {
+      if(selected &&
+         Number(selected.value) === optionIndex &&
+         Number(selected.value) !== item.answer){
         label.classList.add("incorrect");
       }
     });
 
-    document.getElementById(`explanation-${index}`).style.display = "block";
+    explanation.innerHTML =
+      `<strong>Correct answer: ${String.fromCharCode(65+item.answer)}. ${item.options[item.answer]}</strong><br>${item.explanation}`;
+
+    explanation.classList.add("show");
   });
 
-  const percentage = Math.round((score / questions.length) * 100);
-
-  document.getElementById("score").textContent =
-    `${score} / ${questions.length} marks`;
-
-  document.getElementById("percentage").textContent =
-    `Percentage: ${percentage}%`;
-
-  let feedback = "";
-
-  if (percentage >= 85) {
-    feedback = "Excellent result! Keep developing your knowledge. | Kết quả xuất sắc! Hãy tiếp tục phát triển kiến thức.";
-  } else if (percentage >= 70) {
-    feedback = "Good result. Review the questions you answered incorrectly. | Kết quả tốt. Hãy ôn lại những câu trả lời chưa đúng.";
-  } else if (percentage >= 50) {
-    feedback = "You have a basic understanding. More revision is recommended. | Bạn đã có kiến thức cơ bản. Nên tiếp tục ôn tập.";
-  } else {
-    feedback = "Please review the five topics and try again. | Hãy ôn tập lại năm chủ đề và thử làm bài lần nữa.";
-  }
-
-  document.getElementById("feedback").textContent = feedback;
-  document.getElementById("result").style.display = "block";
-  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
-
-  document.getElementById("submitBtn").disabled = true;
-
-  document.querySelectorAll('input[type="radio"]').forEach(input => {
-    input.disabled = true;
-  });
-}
-
-function resetAssessment() {
-  const confirmed = confirm(
-    "Reset all answers and try again?\nXóa tất cả câu trả lời và làm lại?"
+  const percentage = Math.round(
+    totalScore/questions.length*100
   );
 
-  if (!confirmed) return;
+  document.getElementById("score").textContent =
+    `${totalScore} / ${questions.length} (${percentage}%)`;
 
-  renderQuestions();
+  const status = document.getElementById("status");
 
-  document.getElementById("result").style.display = "none";
-  document.getElementById("submitBtn").disabled = false;
+  if(percentage >= 75){
+    status.innerHTML =
+      `<span class="status good">Practice benchmark achieved</span>`;
+    document.getElementById("feedback").textContent =
+      "Good result. You have reached the suggested 75% practice benchmark. Continue reviewing the explanations to strengthen your knowledge.";
+  }else{
+    status.innerHTML =
+      `<span class="status review">Further revision recommended</span>`;
+    document.getElementById("feedback").textContent =
+      "You have not reached the suggested 75% practice benchmark. Review the relevant lessons and try the assessment again.";
+  }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("answeredInfo").textContent =
+    `Questions answered: ${answered} / ${questions.length}. Unanswered questions are counted as incorrect.`;
+
+  let topicHTML = "";
+
+  Object.entries(topicScores).forEach(([topic,data])=>{
+    const percent = Math.round(
+      data.correct/data.total*100
+    );
+
+    topicHTML += `
+      <div class="topic-result">
+        <span>${topic}</span>
+        <strong>${data.correct}/${data.total} (${percent}%)</strong>
+      </div>
+    `;
+  });
+
+  document.getElementById("topicResults").innerHTML =
+    topicHTML;
+
+  document.getElementById("reviewAdvice").textContent =
+    "Review topics with lower scores first. Use the Formula Summary and individual lessons to strengthen your understanding.";
+
+  submitButton.disabled = true;
+  resultBox.classList.add("show");
+
+  resultBox.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
+function resetAssessment(){
+  submitted = false;
+  resultBox.classList.remove("show");
+  submitButton.disabled = false;
+
+  renderQuestions();
+  updateProgress();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+submitButton.addEventListener("click",submitAssessment);
+document.getElementById("resetBtn").addEventListener(
+  "click",resetAssessment
+);
+
 renderQuestions();
+updateProgress();
 </script>
 
 </body>
