@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 02 – Navigation Controls and Indications | Aviation Training</title>
+
+<style>
+:root {
+  --navy: #102b46;
+  --blue: #17649a;
+  --light-blue: #eaf4fb;
+  --pale: #f4f8fc;
+  --white: #ffffff;
+  --text: #243447;
+  --muted: #64748b;
+  --border: #dce6ef;
+  --green: #198754;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: linear-gradient(120deg, #102b46, #174f78);
+  color: white;
+  padding: 28px 6%;
+}
+
+.header-top {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #b8d9f1;
+  margin-bottom: 8px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.header-subtitle {
+  font-size: 14px;
+  color: #d5e7f5;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 25px 4%;
+}
+
+.back-row { margin-bottom: 22px; }
+
+.back-button {
+  display: inline-block;
+  background: #dceefa;
+  color: #174f78;
+  padding: 10px 18px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.back-button:hover { background: #c5e3f5; }
+
+.lesson-heading {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.lesson-label {
+  color: var(--blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.lesson-heading h2 {
+  color: var(--navy);
+  font-size: 29px;
+  margin: 8px 0;
+}
+
+.lesson-heading p { color: var(--muted); }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.tag {
+  background: var(--light-blue);
+  color: #17547e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.sidebar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  position: sticky;
+  top: 15px;
+}
+
+.sidebar h3 {
+  color: var(--navy);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 9px 10px;
+  color: #40556a;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 5px;
+}
+
+.sidebar a:hover {
+  background: var(--light-blue);
+  color: var(--blue);
+}
+
+.content { min-width: 0; }
+
+.lesson-section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 27px;
+  margin-bottom: 22px;
+  scroll-margin-top: 20px;
+}
+
+.lesson-section h2 {
+  color: var(--navy);
+  font-size: 21px;
+  border-bottom: 2px solid #d9eaf6;
+  padding-bottom: 12px;
+  margin-top: 0;
+}
+
+.lesson-section h3 {
+  color: #17547e;
+  font-size: 17px;
+  margin-top: 24px;
+}
+
+.lesson-section h4 {
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+ul, ol { padding-left: 23px; }
+
+li { margin-bottom: 7px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+  text-align: left;
+  padding: 12px;
+}
+
+td {
+  padding: 11px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #f7fafc; }
+
+.info-box {
+  background: var(--light-blue);
+  border-left: 4px solid var(--blue);
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin: 18px 0;
+}
+
+.warning-box {
+  background: #fff8e8;
+  border-left: 4px solid #d59a22;
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin: 18px 0;
+}
+
+.diagram {
+  background: #f4f8fc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.diagram-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.diagram-card {
+  flex: 1;
+  min-width: 140px;
+  max-width: 230px;
+  background: white;
+  border: 1px solid #b8d4e8;
+  border-radius: 7px;
+  padding: 15px 10px;
+}
+
+.diagram-card strong {
+  color: var(--navy);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.diagram-card small { color: var(--muted); }
+
+.diagram-arrow {
+  color: var(--blue);
+  font-size: 24px;
+  font-weight: bold;
+  align-self: center;
+}
+
+.diagram-caption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.control-card {
+  background: #f8fbfe;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 17px;
+  margin: 14px 0;
+}
+
+.control-card h3 { margin-top: 0; }
+
+.quiz-question {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.quiz-question:last-child { border-bottom: none; }
+
+.quiz-question p { font-weight: bold; }
+
+.quiz-option {
+  display: block;
+  padding: 7px 10px;
+  margin: 5px 0;
+  background: #f6f9fc;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.quiz-option:hover { background: var(--light-blue); }
+
+.quiz-option input { margin-right: 8px; }
+
+.quiz-button {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 23px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.quiz-button:hover { background: var(--blue); }
+
+#quiz-result {
+  display: none;
+  padding: 17px;
+  background: var(--light-blue);
+  border-radius: 7px;
+  margin-top: 17px;
+  font-weight: bold;
+}
+
+.reference {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--navy);
+  color: #d8e8f4;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  margin-top: 35px;
+}
+
+@media(max-width: 850px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+}
+
+@media(max-width: 550px) {
+  header { padding: 23px 5%; }
+  header h1 { font-size: 21px; }
+  .container { padding: 18px 4%; }
+  .lesson-heading { padding: 20px; }
+  .lesson-heading h2 { font-size: 23px; }
+  .lesson-section { padding: 19px; }
+  .diagram-arrow { width: 100%; }
+  table { font-size: 12px; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-top">AVIATION TRAINING BY BA VUONG</div>
+  <h1>ATA 34 – NAVIGATION</h1>
+  <div class="header-subtitle">AIRBUS A320 FAMILY | TYPE RATING COURSE</div>
+</header>
+
+<main class="container">
+
+  <div class="back-row">
+    <a class="back-button" href="../../../a320-ata-34.html">
+      ← BACK TO ATA 34
+    </a>
+  </div>
+
+  <section class="lesson-heading">
+    <div class="lesson-label">LESSON 02</div>
+    <h2>Navigation Controls and Indications</h2>
+    <p>
+      Understanding navigation control interfaces, flight deck
+      selections and navigation information presentation.
+    </p>
+
+    <div class="tags">
+      <span class="tag">ADVANCED – B1/B2</span>
+      <span class="tag">ATA 34</span>
+      <span class="tag">90 MINUTES</span>
+      <span class="tag">ENGLISH</span>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>LESSON CONTENT</h3>
+      <nav>
+        <a href="#section1">01. Learning Objectives</a>
+        <a href="#section2">02. Control Interfaces</a>
+        <a href="#section3">03. RMP</a>
+        <a href="#section4">04. EFIS Control Panel</a>
+        <a href="#section5">05. MCDU and FMGC</a>
+        <a href="#section6">06. PFD Indications</a>
+        <a href="#section7">07. ND Indications</a>
+        <a href="#section8">08. ISIS</a>
+        <a href="#section9">09. Maintenance Overview</a>
+        <a href="#section10">10. Knowledge Review</a>
+        <a href="#section11">11. Lesson Completion</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+
+      <section class="lesson-section" id="section1">
+        <h2>01. Learning Objectives</h2>
+        <p>At the end of this lesson, trainees should be able to:</p>
+        <ol>
+          <li>Identify the main navigation control interfaces installed in the A320 flight deck.</li>
+          <li>Explain the functions of the Radio Management Panel (RMP).</li>
+          <li>Describe the functions of the EFIS Control Panel.</li>
+          <li>Explain the relationship between MCDU, FMGC and radio navigation systems.</li>
+          <li>Interpret basic navigation information displayed on PFD and ND.</li>
+          <li>Identify the purpose of ISIS indications.</li>
+          <li>Understand basic maintenance considerations related to navigation controls and indications.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="section2">
+        <h2>02. Navigation Control Interfaces</h2>
+
+        <p>
+          The A320 navigation systems use several cockpit interfaces
+          to allow the flight crew to select, manage and monitor
+          navigation information.
+        </p>
+
+        <p>
+          These interfaces provide control inputs, display selections
+          or access to information processed by other aircraft systems.
+          They are not independent navigation sensors.
+        </p>
+
+        <h3>2.1 Main Control Interfaces</h3>
+
+        <table>
+          <tr><th>Interface</th><th>Main Function</th></tr>
+          <tr><td>RMP</td><td>Radio management and backup radio navigation tuning, according to aircraft configuration.</td></tr>
+          <tr><td>EFIS Control Panel</td><td>Selection of navigation display modes, ranges and display options.</td></tr>
+          <tr><td>MCDU</td><td>Flight management and navigation data entry.</td></tr>
+          <tr><td>FCU</td><td>Flight guidance mode selection and management.</td></tr>
+          <tr><td>ISIS</td><td>Independent standby flight information display.</td></tr>
+        </table>
+
+        <h3>2.2 Control and Display Concept</h3>
+
+        <div class="diagram">
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>FLIGHT CREW INPUTS</strong>
+              <small>RMP · EFIS CP · MCDU</small>
+            </div>
+          </div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>SYSTEM PROCESSING</strong>
+              <small>FMGC · Radio Receivers · ADIRS</small>
+            </div>
+          </div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>INFORMATION PRESENTATION</strong>
+              <small>PFD · ND · ECAM · ISIS (as applicable)</small>
+            </div>
+          </div>
+          <div class="diagram-caption">
+            Simplified functional concept – not an aircraft wiring diagram.
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section3">
+        <h2>03. Radio Management Panel (RMP)</h2>
+
+        <h3>3.1 General Description</h3>
+        <p>
+          The Radio Management Panel is a flight crew interface used
+          for managing radio communication systems and, depending on
+          aircraft configuration, providing backup tuning capability
+          for radio navigation receivers.
+        </p>
+
+        <h3>3.2 Main Functions</h3>
+        <ul>
+          <li>Radio frequency selection.</li>
+          <li>Radio communication management.</li>
+          <li>Access to available radio tuning functions.</li>
+          <li>Backup navigation receiver tuning, where installed and applicable.</li>
+          <li>Presentation of selected frequency information.</li>
+        </ul>
+
+        <h3>3.3 Functional Relationship</h3>
+        <ol>
+          <li>The flight crew selects a required frequency.</li>
+          <li>The RMP processes the selection.</li>
+          <li>The relevant radio system receives the tuning command.</li>
+          <li>The radio receiver operates using the selected frequency.</li>
+          <li>Associated information is made available to relevant aircraft systems.</li>
+        </ol>
+
+        <h3>3.4 Maintenance Considerations</h3>
+        <ul>
+          <li>RMP power supply.</li>
+          <li>Control panel operation.</li>
+          <li>Display readability.</li>
+          <li>Keypad and selector operation.</li>
+          <li>Communication and data interfaces.</li>
+          <li>Related radio receiver indications.</li>
+        </ul>
+
+        <div class="info-box">
+          A control input problem should not automatically be
+          interpreted as a receiver failure. The complete functional
+          chain should be considered.
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section4">
+        <h2>04. EFIS Control Panel</h2>
+
+        <h3>4.1 General Description</h3>
+        <p>
+          The Electronic Flight Instrument System (EFIS) Control Panel
+          allows the flight crew to select and manage the presentation
+          of flight and navigation information on the EFIS displays.
+        </p>
+
+        <h3>4.2 Main Control Functions</h3>
+
+        <table>
+          <tr><th>Control Group</th><th>Function</th></tr>
+          <tr><td>ND Mode Selector</td><td>Selects the navigation display presentation mode.</td></tr>
+          <tr><td>ND Range Selector</td><td>Selects the displayed navigation range.</td></tr>
+          <tr><td>Navigation Display Options</td><td>Selects available navigation information overlays.</td></tr>
+          <tr><td>LS Selection</td><td>Controls presentation of applicable landing system information.</td></tr>
+          <tr><td>TERR ON ND</td><td>Controls terrain display selection, when available and applicable.</td></tr>
+        </table>
+
+        <h3>4.3 Navigation Display Modes</h3>
+        <p>
+          The ND provides different presentation modes to support
+          flight crew navigation awareness.
+        </p>
+
+        <div class="control-card">
+          <h3>Typical ND Modes</h3>
+          <ul>
+            <li><strong>ROSE NAV:</strong> Navigation presentation.</li>
+            <li><strong>ROSE VOR:</strong> VOR-related presentation.</li>
+            <li><strong>ROSE ILS:</strong> ILS-related presentation.</li>
+            <li><strong>ARC:</strong> Arc navigation presentation.</li>
+            <li><strong>PLAN:</strong> Plan view presentation.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          Changing the ND mode changes the way information is
+          presented. It does not necessarily change the operating
+          mode of the navigation sensor or receiver itself.
+        </div>
+
+        <h3>4.4 Navigation Display Range</h3>
+        <p>
+          The range selector determines the geographical area
+          represented on the ND. A change of range affects the scale
+          of the displayed information.
+        </p>
+        <p>
+          The range selection should not be confused with the operating
+          range or measurement capability of an individual navigation sensor.
+        </p>
+
+        <h3>4.5 Navigation Display Options</h3>
+        <p>Depending on aircraft standard, additional information may include:</p>
+        <ul>
+          <li>Waypoints.</li>
+          <li>Navigation constraints.</li>
+          <li>Airports.</li>
+          <li>VOR stations.</li>
+          <li>NDB stations.</li>
+          <li>Terrain information.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section" id="section5">
+        <h2>05. MCDU and Navigation Control</h2>
+
+        <h3>5.1 General Description</h3>
+        <p>
+          The Multipurpose Control and Display Unit (MCDU) provides
+          the flight crew with an interface to the Flight Management
+          and Guidance System (FMGS).
+        </p>
+
+        <p>
+          It is used for flight plan management, navigation data entry,
+          performance data entry and access to various system pages.
+        </p>
+
+        <h3>5.2 Navigation-Related Functions</h3>
+        <ul>
+          <li>Flight plan information.</li>
+          <li>Navigation database information.</li>
+          <li>Radio navigation management pages.</li>
+          <li>Navigation position information.</li>
+          <li>Selected navigation parameters.</li>
+        </ul>
+
+        <h3>5.3 Relationship Between MCDU and FMGC</h3>
+        <ol>
+          <li>The flight crew enters or selects navigation information through the MCDU.</li>
+          <li>The FMGC processes the relevant information.</li>
+          <li>The FMGC manages associated flight management functions.</li>
+          <li>Navigation information is made available to relevant aircraft displays and systems.</li>
+        </ol>
+
+        <h3>5.4 Automatic and Manual Radio Tuning</h3>
+        <p>
+          Radio navigation receivers may be tuned automatically by
+          the FMGC or manually through available flight crew interfaces,
+          depending on system design and aircraft configuration.
+        </p>
+
+        <p>
+          The RMP may provide backup tuning functions for certain
+          radio navigation receivers.
+        </p>
+
+        <div class="warning-box">
+          A discrepancy between selected and displayed navigation
+          information requires consideration of the control interface,
+          processing system, receiver and display path.
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section6">
+        <h2>06. Navigation Indications on PFD</h2>
+
+        <h3>6.1 General Description</h3>
+        <p>
+          The Primary Flight Display (PFD) presents essential flight
+          information to the flight crew. Navigation-related information
+          is integrated with flight parameters to support aircraft
+          control and situational awareness.
+        </p>
+
+        <h3>6.2 Typical Navigation-Related Information</h3>
+        <ul>
+          <li>Heading information.</li>
+          <li>Selected heading.</li>
+          <li>Track information.</li>
+          <li>Flight Director commands.</li>
+          <li>ILS localizer deviation.</li>
+          <li>ILS glideslope deviation.</li>
+          <li>Radio altitude information.</li>
+          <li>Navigation-related flags and warnings.</li>
+        </ul>
+
+        <h3>6.3 ILS Indications</h3>
+        <p>
+          During an applicable ILS approach, the PFD can display
+          localizer and glideslope deviation information.
+        </p>
+
+        <p>
+          The display provides the flight crew with information
+          about the aircraft's position relative to the selected
+          ILS guidance signals.
+        </p>
+
+        <div class="info-box">
+          A display indication problem does not necessarily mean
+          that the ILS receiver itself has failed. The complete
+          signal and display chain should be considered.
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section7">
+        <h2>07. Navigation Indications on ND</h2>
+
+        <h3>7.1 General Description</h3>
+        <p>
+          The Navigation Display presents navigation and flight
+          management information to support flight crew situational
+          awareness.
+        </p>
+
+        <h3>7.2 Typical Information Presented</h3>
+        <ul>
+          <li>Aircraft position and track.</li>
+          <li>Heading information.</li>
+          <li>Flight plan route.</li>
+          <li>Waypoints.</li>
+          <li>Navigation aids.</li>
+          <li>Selected navigation information.</li>
+          <li>Weather radar information, where installed and selected.</li>
+          <li>Terrain information, where available and selected.</li>
+          <li>Traffic information, where available.</li>
+        </ul>
+
+        <h3>7.3 Navigation Symbols and Information</h3>
+        <p>
+          The ND uses different symbols and graphical representations
+          to distinguish navigation information.
+        </p>
+
+        <ul>
+          <li>A displayed symbol represents information received or processed by the relevant system.</li>
+          <li>Displayed information may depend on the selected ND mode and range.</li>
+          <li>Missing information does not automatically identify the failed component.</li>
+        </ul>
+
+        <h3>7.4 Maintenance Considerations</h3>
+        <p>When an ND navigation indication is missing or incorrect, possible areas for investigation include:</p>
+        <ol>
+          <li>Display selection and configuration.</li>
+          <li>Navigation data source.</li>
+          <li>Receiver or sensor operation.</li>
+          <li>FMGC processing.</li>
+          <li>Data communication interfaces.</li>
+          <li>Display unit operation.</li>
+        </ol>
+      </section>
+
+      <section class="lesson-section" id="section8">
+        <h2>08. Standby Navigation and ISIS Indications</h2>
+
+        <h3>8.1 General Description</h3>
+        <p>
+          The Integrated Standby Instrument System (ISIS) provides
+          standby flight information independently of the main
+          flight display presentation.
+        </p>
+
+        <h3>8.2 Typical Information</h3>
+        <ul>
+          <li>Attitude.</li>
+          <li>Airspeed.</li>
+          <li>Altitude.</li>
+          <li>Additional standby information where applicable.</li>
+        </ul>
+
+        <h3>8.3 Maintenance Considerations</h3>
+        <ul>
+          <li>Power supply.</li>
+          <li>Display operation.</li>
+          <li>System initialization.</li>
+          <li>Sensor inputs.</li>
+          <li>Built-in test and fault indications.</li>
+          <li>Associated interfaces.</li>
+        </ul>
+
+        <div class="info-box">
+          ISIS should not be considered a replacement for the main
+          navigation display. Its primary function is standby
+          flight information.
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section9">
+        <h2>09. System Monitoring and Maintenance Overview</h2>
+
+        <h3>9.1 General Maintenance Approach</h3>
+        <p>
+          Navigation control and indication discrepancies should
+          be assessed systematically.
+        </p>
+
+        <div class="diagram">
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>FLIGHT CREW REPORT</strong>
+              <small>Control or indication discrepancy</small>
+            </div>
+          </div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>CONTROL INTERFACE</strong>
+              <small>RMP · EFIS CP · MCDU</small>
+            </div>
+          </div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>PROCESSING AND SOURCE</strong>
+              <small>FMGC · Receivers · ADIRS</small>
+            </div>
+          </div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-card">
+              <strong>DISPLAY AND INDICATION</strong>
+              <small>PFD · ND · ISIS</small>
+            </div>
+          </div>
+        </div>
+
+        <h3>9.2 Examples of Discrepancies</h3>
+
+        <table>
+          <tr><th>Reported Discrepancy</th><th>Areas to Consider</th></tr>
+          <tr><td>RMP control not responding</td><td>Panel, power supply, interfaces.</td></tr>
+          <tr><td>Incorrect ND presentation</td><td>EFIS selection, display configuration, data source.</td></tr>
+          <tr><td>Missing navigation information</td><td>Receiver, FMGC, data interface.</td></tr>
+          <tr><td>Incorrect PFD navigation indication</td><td>Source system, processing, display path.</td></tr>
+          <tr><td>ISIS display abnormality</td><td>ISIS unit, power and associated inputs.</td></tr>
+        </table>
+
+        <div class="warning-box">
+          These are examples for technical learning only.
+          Actual maintenance actions, tests, limits and component
+          replacement decisions must follow the current approved
+          aircraft documentation and applicable aircraft configuration.
+        </div>
+      </section>
+
+      <section class="lesson-section" id="section10">
+        <h2>10. Knowledge Review</h2>
+
+        <p>Select one correct answer for each question.</p>
+
+        <form id="quiz-form">
+
+          <div class="quiz-question">
+            <p>Question 1. What is the primary function of the EFIS Control Panel?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="a"> A. To generate aircraft navigation signals</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b"> B. To select and manage flight and navigation display presentation</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="c"> C. To calculate aircraft position independently</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="d"> D. To control engine parameters</label>
+          </div>
+
+          <div class="quiz-question">
+            <p>Question 2. Which interface provides access to FMGS flight management functions?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="a"> A. MCDU</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b"> B. ISIS</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="c"> C. Radio Altimeter</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="d"> D. Weather Radar Antenna</label>
+          </div>
+
+          <div class="quiz-question">
+            <p>Question 3. What is the effect of changing the ND range?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="a"> A. It changes the receiver operating frequency</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="b"> B. It changes the scale of the displayed navigation area</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="c"> C. It changes the aircraft heading</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="d"> D. It resets the FMGC</label>
+          </div>
+
+          <div class="quiz-question">
+            <p>Question 4. Does an incorrect ND indication always mean that the display unit has failed?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="a"> A. Yes, in every case</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="b"> B. No, the source, processing and interface paths must also be considered</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="c"> C. Yes, if the aircraft is in flight</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="d"> D. No, because the ND has no electrical interfaces</label>
+          </div>
+
+          <div class="quiz-question">
+            <p>Question 5. What is the principal purpose of ISIS?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="a"> A. To replace the FMGC</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="b"> B. To provide standby flight information</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="c"> C. To control all radio navigation receivers</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="d"> D. To display the complete flight plan</label>
+          </div>
+
+          <button type="button" class="quiz-button" onclick="submitQuiz()">
+            SUBMIT ANSWERS
+          </button>
+
+          <button type="reset" class="quiz-button" onclick="resetQuiz()">
+            RESET
+          </button>
+
+          <div id="quiz-result"></div>
+
+        </form>
+      </section>
+
+      <section class="lesson-section" id="section11">
+        <h2>11. Lesson Completion and Review</h2>
+
+        <p>After completing this lesson, trainees should be able to explain:</p>
+
+        <ul>
+          <li>The roles of RMP, EFIS Control Panel and MCDU.</li>
+          <li>The difference between navigation control and navigation display selection.</li>
+          <li>The purpose of PFD and ND navigation indications.</li>
+          <li>The role of ISIS as a standby instrument system.</li>
+          <li>The relationship between control interfaces, processing systems, navigation sources and displays.</li>
+          <li>The importance of systematic maintenance fault assessment.</li>
+        </ul>
+
+        <h3>Technical References and Training Limitations</h3>
+
+        <p class="reference">
+          This lesson uses the previously supplied M35 and M45 ATA 34
+          training documents as historical learning references.
+          These documents are not current approved maintenance references.
+        </p>
+
+        <p class="reference">
+          System details and available functions may differ between
+          A320 aircraft standards and configurations. Simplified
+          diagrams are conceptual illustrations, not wiring diagrams.
+          Actual maintenance tasks and fault isolation must use
+          current, applicable approved technical documentation.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  AVIATION TRAINING BY BA VUONG<br>
+  Aircraft Maintenance Engineering Training
+</footer>
+
+<script>
+function submitQuiz() {
+  const answers = {
+    q1: "b",
+    q2: "a",
+    q3: "b",
+    q4: "b",
+    q5: "b"
+  };
+
+  let score = 0;
+  let unanswered = [];
+
+  for (let key in answers) {
+    const selected = document.querySelector(
+      'input[name="' + key + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered.push(key);
+    } else if (selected.value === answers[key]) {
+      score++;
+    }
+  }
+
+  if (unanswered.length > 0) {
+    alert("Please answer all five questions before submitting.");
+    return;
+  }
+
+  const result = document.getElementById("quiz-result");
+  let message = "";
+
+  if (score === 5) {
+    message = "Excellent! You answered all questions correctly.";
+  } else if (score >= 4) {
+    message = "Good performance! Review the incorrect answers.";
+  } else {
+    message = "Please review the lesson content and try again.";
+  }
+
+  result.style.display = "block";
+  result.innerHTML =
+    "YOUR SCORE: " + score + " / 5<br>" + message;
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetQuiz() {
+  document.getElementById("quiz-result").style.display = "none";
+}
+</script>
+
+</body>
+</html>
