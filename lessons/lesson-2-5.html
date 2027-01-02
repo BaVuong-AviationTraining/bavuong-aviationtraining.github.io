@@ -4,717 +4,1029 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 2.5 - Optics and Waves | Aviation Training by Ba Vuong</title>
-
+<title>Lesson 2.5 - Optics | Aviation Training by Ba Vuong</title>
 <style>
-:root {
-  --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --green: #16834a;
-  --red: #c0392b;
+:root{
+  --navy:#102b4e;--blue:#1769aa;--light:#eaf4fc;
+  --bg:#f4f8fc;--text:#263445;--muted:#63758a;
+  --border:#d8e3ee;--green:#16834b;--red:#c0392b;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8fc;
-  color: var(--text);
-  line-height: 1.7;
-}
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 20px;
-}
-.header-content, .container {
-  max-width: 1000px;
-  margin: auto;
-}
-header a { color: #b9dcff; text-decoration: none; }
-header h1 { margin: 12px 0 5px; font-size: 30px; }
-header p { margin: 5px 0; color: #dcecff; }
-.container { margin: 28px auto; padding: 0 18px; }
-.card {
-  background: white;
-  padding: 24px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(16,43,78,.07);
-}
-h2 {
-  color: var(--navy);
-  border-bottom: 2px solid #d8eafa;
-  padding-bottom: 9px;
-  margin-top: 0;
-}
-h3 { color: var(--blue); margin-top: 22px; }
-.highlight {
-  background: var(--light);
-  border-left: 4px solid var(--blue);
-  padding: 14px 18px;
-  margin: 16px 0;
-  border-radius: 5px;
-}
-.formula {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 17px;
-  border-radius: 8px;
-  font-size: 21px;
-  font-weight: bold;
-  margin: 16px 0;
-  overflow-wrap: anywhere;
-}
-.diagram {
-  background: #f8fbff;
-  border: 1px solid #d6e5f2;
-  border-radius: 10px;
-  padding: 15px;
-  margin: 18px 0;
-  text-align: center;
-}
-.diagram svg {
-  width: 100%;
-  max-width: 650px;
-  height: auto;
-}
-.diagram-caption {
-  font-size: 14px;
-  color: #526579;
-  margin-top: 8px;
-}
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-th, td { border: 1px solid #d6e0eb; padding: 11px; text-align: left; }
-th { background: var(--light); color: var(--navy); }
-.quiz-question { padding: 16px 0; border-bottom: 1px solid #e1e8f0; }
-.quiz-question p { font-weight: bold; }
-.quiz-question label {
-  display: block;
-  padding: 7px 10px;
-  margin: 5px 0;
-  background: #f5f8fc;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.quiz-question label:hover { background: var(--light); }
-button {
-  background: var(--blue);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  margin: 15px 8px 0 0;
-}
-button:hover { background: var(--navy); }
-#result {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 8px;
-  display: none;
-  background: var(--light);
-}
-.correct { color: var(--green); font-weight: bold; }
-.incorrect { color: var(--red); font-weight: bold; }
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 40px;
-}
-footer a { color: #b9dcff; text-decoration: none; }
-@media(max-width:600px) {
-  header h1 { font-size: 24px; }
-  .card { padding: 17px; }
-  table { font-size: 14px; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:linear-gradient(120deg,#102b4e,#1769aa);color:white;padding:35px 20px}
+.header-inner,main{max-width:1050px;margin:auto}
+header h1{margin:0 0 8px;font-size:29px}
+header p{margin:5px 0}
+nav{background:white;padding:12px 20px;border-bottom:1px solid var(--border)}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold}
+main{padding:25px 18px 55px}
+section{background:white;padding:24px;margin-bottom:20px;border-radius:12px;border:1px solid var(--border)}
+h2{color:var(--navy);margin-top:0;border-bottom:2px solid var(--light);padding-bottom:9px}
+h3{color:var(--blue)}
+.tag{display:inline-block;background:var(--light);color:var(--navy);padding:5px 10px;border-radius:5px;font-size:13px;margin:3px}
+.note,.warning{padding:14px 17px;margin:15px 0;border-radius:5px}
+.note{background:var(--light);border-left:4px solid var(--blue)}
+.warning{background:#fff5e8;border-left:4px solid #e39a32}
+.formula{background:#f2f7fc;border:1px solid var(--border);border-radius:8px;padding:13px;margin:12px 0;text-align:center;font-weight:bold;color:var(--navy);font-size:19px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--light);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:15px 0}
+.card{background:#f6faff;border:1px solid var(--border);border-radius:9px;padding:15px}
+.card h3{margin-top:0}
+.diagram{background:#f8fbfe;border:1px solid var(--border);padding:18px;border-radius:9px;margin:15px 0;text-align:center}
+.diagram svg{max-width:100%;height:auto}
+.quiz-question{border:1px solid var(--border);border-radius:9px;padding:17px;margin:17px 0}
+.quiz-question p{font-weight:bold}
+.quiz-question label{display:block;padding:8px 10px;margin:5px 0;background:#f6f9fc;border-radius:5px;cursor:pointer}
+.quiz-question label:hover{background:var(--light)}
+.quiz-question input{margin-right:8px}
+.feedback{margin-top:8px;font-size:14px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+button{background:var(--navy);color:white;border:0;border-radius:7px;padding:12px 22px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 7px 0}
+button:hover{background:var(--blue)}
+.progress-container{height:10px;background:#e4ebf2;border-radius:10px;overflow:hidden;margin:15px 0}
+#progress{width:0;height:100%;background:var(--blue);transition:width .3s}
+#result{display:none;padding:20px;margin-top:20px;border-radius:9px;background:var(--light)}
+footer{text-align:center;padding:22px;background:var(--navy);color:white;font-size:13px}
+@media(max-width:600px){
+ header h1{font-size:23px}section{padding:17px}
+ main{padding:15px 10px 35px}table{font-size:13px}
+ th,td{padding:7px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="header-content">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-    <h1>Lesson 2.5 – Optics and Waves</h1>
-    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
-    <p><strong>Bài 2.5 – Quang học và sóng</strong></p>
-  </div>
+ <div class="header-inner">
+  <p>AVIATION TRAINING BY BA VUONG</p>
+  <h1>MODULE 2 – PHYSICS</h1>
+  <h2 style="color:white;border:none;padding:0;margin:5px 0">LESSON 2.5 – OPTICS</h2>
+  <p>QUANG HỌC</p>
+  <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+ </div>
 </header>
 
-<main class="container">
+<nav>
+ <div class="header-inner">
+  <a href="../module-2.html">← Back to Module 2</a>
+ </div>
+</nav>
 
-<section class="card">
-  <h2>1. Learning Objectives / Mục tiêu bài học</h2>
+<main>
 
-  <p>After completing this lesson, learners should be able to:</p>
-  <p>Sau khi hoàn thành bài học, học viên có thể:</p>
-
-  <ul>
-    <li>Describe the basic properties of light. / Mô tả các tính chất cơ bản của ánh sáng.</li>
-    <li>Explain reflection and refraction. / Giải thích hiện tượng phản xạ và khúc xạ.</li>
-    <li>Understand the basic operation of lenses. / Hiểu nguyên lý cơ bản của thấu kính.</li>
-    <li>Describe waves, frequency and wavelength. / Mô tả sóng, tần số và bước sóng.</li>
-    <li>Explain basic applications of optics and waves in aircraft. / Giải thích các ứng dụng cơ bản của quang học và sóng trên máy bay.</li>
-  </ul>
+<section>
+ <h2>1. Lesson Information – Thông tin bài học</h2>
+ <span class="tag">EASA Part-66 Module 2 – Physics</span>
+ <span class="tag">B1.1 / B2</span>
+ <span class="tag">Optics</span>
+ <p><strong>Subject:</strong> Optics – Quang học</p>
+ <p><strong>Training level:</strong> Basic Aircraft Maintenance</p>
+ <div class="note">
+  This lesson introduces the basic principles of light, reflection,
+  refraction, mirrors, lenses, prisms and fibre optics. It also
+  explains selected applications in aircraft maintenance.
+  <br><br>
+  Bài học giới thiệu các nguyên lý cơ bản về ánh sáng, phản xạ,
+  khúc xạ, gương, thấu kính, lăng kính và sợi quang. Bài học
+  cũng trình bày một số ứng dụng trong lĩnh vực bảo dưỡng tàu bay.
+ </div>
 </section>
 
-<section class="card">
-  <h2>2. Nature of Light / Bản chất ánh sáng</h2>
-
-  <h3>2.1 What is Light? / Ánh sáng là gì?</h3>
-
-  <p><strong>English:</strong> Light is electromagnetic radiation that can be detected by the human eye. It travels through a vacuum at approximately 300,000,000 metres per second.</p>
-
-  <p><strong>Tiếng Việt:</strong> Ánh sáng là bức xạ điện từ có thể được mắt người nhận biết. Ánh sáng truyền trong chân không với tốc độ xấp xỉ 300.000.000 mét mỗi giây.</p>
-
-  <div class="formula">c ≈ 3 × 10⁸ m/s</div>
-
-  <p>Where c is the speed of light in a vacuum.</p>
-  <p>Trong đó c là tốc độ ánh sáng trong chân không.</p>
-
-  <h3>2.2 Properties of Light / Các tính chất của ánh sáng</h3>
-
-  <ul>
-    <li>Light travels in straight lines in a uniform medium. / Ánh sáng truyền theo đường thẳng trong môi trường đồng nhất.</li>
-    <li>Light can be reflected. / Ánh sáng có thể bị phản xạ.</li>
-    <li>Light can be refracted when it passes between different media. / Ánh sáng có thể bị khúc xạ khi truyền qua các môi trường khác nhau.</li>
-    <li>Light can be absorbed or transmitted by materials. / Ánh sáng có thể bị vật liệu hấp thụ hoặc truyền qua.</li>
-  </ul>
-
-  <h3>2.3 Electromagnetic Spectrum / Phổ điện từ</h3>
-
-  <p>Visible light is only a small part of the electromagnetic spectrum.</p>
-  <p>Ánh sáng nhìn thấy chỉ là một phần nhỏ của phổ điện từ.</p>
-
-  <table>
-    <tr>
-      <th>Region / Vùng phổ</th>
-      <th>Typical application / Ứng dụng điển hình</th>
-    </tr>
-    <tr>
-      <td>Radio waves / Sóng vô tuyến</td>
-      <td>Radio communication / Thông tin vô tuyến</td>
-    </tr>
-    <tr>
-      <td>Microwaves / Vi sóng</td>
-      <td>Radar and satellite communication / Radar và thông tin vệ tinh</td>
-    </tr>
-    <tr>
-      <td>Infrared / Hồng ngoại</td>
-      <td>Thermal imaging / Ảnh nhiệt</td>
-    </tr>
-    <tr>
-      <td>Visible light / Ánh sáng nhìn thấy</td>
-      <td>Visual observation / Quan sát bằng mắt</td>
-    </tr>
-    <tr>
-      <td>Ultraviolet / Tử ngoại</td>
-      <td>Special inspection applications / Một số ứng dụng kiểm tra chuyên biệt</td>
-    </tr>
-    <tr>
-      <td>X-rays / Tia X</td>
-      <td>Radiographic inspection / Kiểm tra bằng chụp ảnh bức xạ</td>
-    </tr>
-    <tr>
-      <td>Gamma rays / Tia gamma</td>
-      <td>Specialized scientific applications / Ứng dụng khoa học chuyên biệt</td>
-    </tr>
-  </table>
+<section>
+ <h2>2. Learning Objectives – Mục tiêu học tập</h2>
+ <p>After completing this lesson, students should be able to:</p>
+ <ol>
+  <li>Describe the nature and basic properties of light.
+   <br><em>Mô tả bản chất và các tính chất cơ bản của ánh sáng.</em></li>
+  <li>Explain reflection and the laws of reflection.
+   <br><em>Giải thích hiện tượng và định luật phản xạ ánh sáng.</em></li>
+  <li>Explain refraction and apply Snell's law.
+   <br><em>Giải thích hiện tượng khúc xạ và áp dụng định luật Snell.</em></li>
+  <li>Identify the characteristics of plane and curved mirrors.
+   <br><em>Nhận biết đặc điểm của gương phẳng và gương cong.</em></li>
+  <li>Explain the operation of converging and diverging lenses.
+   <br><em>Giải thích hoạt động của thấu kính hội tụ và phân kỳ.</em></li>
+  <li>Describe image formation and basic optical instruments.
+   <br><em>Mô tả sự tạo ảnh và các dụng cụ quang học cơ bản.</em></li>
+  <li>Explain the basic operating principle of fibre optics.
+   <br><em>Giải thích nguyên lý hoạt động cơ bản của sợi quang.</em></li>
+  <li>Identify selected applications of optics in aviation.
+   <br><em>Nhận biết một số ứng dụng quang học trong hàng không.</em></li>
+ </ol>
 </section>
 
-<section class="card">
-  <h2>3. Reflection of Light / Sự phản xạ ánh sáng</h2>
+<section>
+ <h2>3. Nature of Light – Bản chất của ánh sáng</h2>
+ <p>
+  Light is electromagnetic radiation that can be detected by the
+  human eye. Visible light is only a small part of the electromagnetic
+  spectrum.
+ </p>
+ <p>
+  Ánh sáng là bức xạ điện từ có thể được mắt người cảm nhận.
+  Ánh sáng nhìn thấy chỉ là một phần nhỏ trong phổ điện từ.
+ </p>
 
-  <h3>3.1 Definition / Định nghĩa</h3>
+ <h3>3.1 Wave-particle duality – Lưỡng tính sóng-hạt</h3>
+ <p>
+  Light exhibits both wave-like and particle-like behaviour.
+  Its particle units are called photons.
+ </p>
+ <p>
+  Ánh sáng thể hiện cả tính chất sóng và tính chất hạt.
+  Các hạt ánh sáng được gọi là photon.
+ </p>
 
-  <p><strong>English:</strong> Reflection occurs when light strikes a surface and changes direction, returning into the original medium.</p>
+ <h3>3.2 Speed of light – Tốc độ ánh sáng</h3>
+ <div class="formula">c ≈ 3.0 × 10⁸ m/s (in vacuum)</div>
+ <p>
+  The speed of light in a material medium is generally lower
+  than its speed in a vacuum.
+ </p>
+ <p>
+  Tốc độ ánh sáng trong môi trường vật chất thường nhỏ hơn
+  tốc độ của nó trong chân không.
+ </p>
 
-  <p><strong>Tiếng Việt:</strong> Phản xạ xảy ra khi ánh sáng chiếu vào một bề mặt và đổi hướng, quay trở lại môi trường ban đầu.</p>
+ <h3>3.3 Electromagnetic spectrum – Phổ điện từ</h3>
+ <table>
+  <tr><th>Radiation</th><th>General characteristics / Applications</th></tr>
+  <tr><td>Radio waves</td><td>Communication and radio navigation</td></tr>
+  <tr><td>Microwaves</td><td>Radar and satellite communication</td></tr>
+  <tr><td>Infrared (IR)</td><td>Thermal sensing and imaging</td></tr>
+  <tr><td>Visible light</td><td>Human vision, lighting and displays</td></tr>
+  <tr><td>Ultraviolet (UV)</td><td>Specialised inspection and material applications</td></tr>
+  <tr><td>X-rays</td><td>Medical and specialised inspection applications</td></tr>
+  <tr><td>Gamma rays</td><td>High-energy radiation applications</td></tr>
+ </table>
+ <div class="note">
+  The electromagnetic spectrum is arranged by wavelength
+  or frequency. Higher frequency corresponds to higher photon energy.
+  <br>
+  Phổ điện từ được sắp xếp theo bước sóng hoặc tần số.
+  Tần số càng cao thì năng lượng photon càng lớn.
+ </div>
 
-  <h3>3.2 Law of Reflection / Định luật phản xạ</h3>
-
-  <p>The angle of incidence is equal to the angle of reflection.</p>
-  <p>Góc tới bằng góc phản xạ.</p>
-
-  <div class="formula">Angle of incidence = Angle of reflection<br>i = r</div>
-
-  <div class="diagram">
-    <svg viewBox="0 0 600 300" role="img" aria-label="Diagram showing reflection of light">
-      <line x1="70" y1="230" x2="530" y2="230" stroke="#102b4e" stroke-width="4"/>
-      <line x1="300" y1="45" x2="300" y2="260" stroke="#777" stroke-width="2" stroke-dasharray="7 6"/>
-      <line x1="145" y1="75" x2="300" y2="230" stroke="#2878c8" stroke-width="4"/>
-      <polygon points="286,211 300,230 277,224" fill="#2878c8"/>
-      <line x1="300" y1="230" x2="455" y2="75" stroke="#16834a" stroke-width="4"/>
-      <polygon points="432,81 455,75 449,98" fill="#16834a"/>
-      <path d="M300 165 A65 65 0 0 0 254 184" fill="none" stroke="#2878c8" stroke-width="2"/>
-      <path d="M300 165 A65 65 0 0 1 346 184" fill="none" stroke="#16834a" stroke-width="2"/>
-      <text x="165" y="65" font-size="17" fill="#2878c8">Incident ray</text>
-      <text x="390" y="65" font-size="17" fill="#16834a">Reflected ray</text>
-      <text x="310" y="48" font-size="16" fill="#666">Normal</text>
-      <text x="230" y="200" font-size="17" fill="#2878c8">i</text>
-      <text x="358" y="200" font-size="17" fill="#16834a">r</text>
-      <text x="230" y="265" font-size="16" fill="#102b4e">Reflecting surface</text>
-    </svg>
-    <p class="diagram-caption">Illustration: Law of reflection / Minh họa: Định luật phản xạ</p>
-  </div>
-
-  <h3>3.3 Types of Reflection / Các loại phản xạ</h3>
-
-  <ul>
-    <li><strong>Regular reflection:</strong> Occurs on a smooth surface, producing a clear reflected image. / Phản xạ đều xảy ra trên bề mặt nhẵn, tạo ảnh phản chiếu rõ nét.</li>
-    <li><strong>Diffuse reflection:</strong> Occurs on a rough surface, scattering light in different directions. / Phản xạ khuếch tán xảy ra trên bề mặt gồ ghề, làm ánh sáng tán xạ theo nhiều hướng.</li>
-  </ul>
+ <h3>3.4 Wavelength and frequency – Bước sóng và tần số</h3>
+ <div class="formula">c = f × λ</div>
+ <ul>
+  <li>c = Speed of light (m/s) – Tốc độ ánh sáng.</li>
+  <li>f = Frequency (Hz) – Tần số.</li>
+  <li>λ = Wavelength (m) – Bước sóng.</li>
+ </ul>
+ <p><strong>Example – Ví dụ:</strong></p>
+ <p>
+  Calculate the wavelength of light with a frequency of
+  6 × 10¹⁴ Hz in vacuum.
+ </p>
+ <div class="formula">
+  λ = c / f = (3 × 10⁸) / (6 × 10¹⁴)
+  = 5 × 10⁻⁷ m = 500 nm
+ </div>
 </section>
 
-<section class="card">
-  <h2>4. Refraction of Light / Sự khúc xạ ánh sáng</h2>
+<section>
+ <h2>4. Reflection of Light – Sự phản xạ ánh sáng</h2>
+ <p>
+  Reflection occurs when light strikes a surface and returns
+  into the original medium.
+ </p>
+ <p>
+  Phản xạ xảy ra khi ánh sáng chiếu vào một bề mặt và quay trở lại
+  môi trường ban đầu.
+ </p>
 
-  <h3>4.1 Definition / Định nghĩa</h3>
+ <h3>4.1 Laws of reflection – Định luật phản xạ</h3>
+ <ol>
+  <li>The incident ray, reflected ray and normal lie in the same plane.
+   <br><em>Tia tới, tia phản xạ và pháp tuyến cùng nằm trong một mặt phẳng.</em></li>
+  <li>The angle of incidence equals the angle of reflection.
+   <br><em>Góc tới bằng góc phản xạ.</em></li>
+ </ol>
+ <div class="formula">Angle of incidence = Angle of reflection</div>
+ <p>Or: θᵢ = θᵣ</p>
 
-  <p><strong>English:</strong> Refraction is the change in direction of light when it passes from one transparent medium into another because its speed changes.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 520 245" role="img" aria-label="Law of reflection diagram">
+   <line x1="45" y1="180" x2="475" y2="180" stroke="#102b4e" stroke-width="4"/>
+   <line x1="260" y1="25" x2="260" y2="220" stroke="#63758a" stroke-width="2" stroke-dasharray="6 5"/>
+   <line x1="105" y1="55" x2="260" y2="180" stroke="#1769aa" stroke-width="3"/>
+   <polygon points="246,168 260,180 245,180" fill="#1769aa"/>
+   <line x1="260" y1="180" x2="415" y2="55" stroke="#16834b" stroke-width="3"/>
+   <polygon points="401,60 415,55 410,70" fill="#16834b"/>
+   <path d="M260 120 A60 60 0 0 0 213 143" fill="none" stroke="#d18b31" stroke-width="2"/>
+   <path d="M260 120 A60 60 0 0 1 307 143" fill="none" stroke="#d18b31" stroke-width="2"/>
+   <text x="130" y="45" font-size="14" fill="#1769aa">Incident ray</text>
+   <text x="340" y="45" font-size="14" fill="#16834b">Reflected ray</text>
+   <text x="270" y="30" font-size="13" fill="#63758a">Normal</text>
+   <text x="185" y="130" font-size="14" fill="#d18b31">θi</text>
+   <text x="315" y="130" font-size="14" fill="#d18b31">θr</text>
+   <text x="260" y="205" text-anchor="middle" font-size="13" fill="#102b4e">Reflecting surface</text>
+  </svg>
+  <small>Conceptual illustration – Minh họa nguyên lý</small>
+ </div>
 
-  <p><strong>Tiếng Việt:</strong> Khúc xạ là sự thay đổi hướng truyền của ánh sáng khi đi từ môi trường trong suốt này sang môi trường trong suốt khác do tốc độ truyền thay đổi.</p>
-
-  <h3>4.2 Refractive Index / Chiết suất</h3>
-
-  <div class="formula">n = c / v</div>
-
-  <ul>
-    <li>n = refractive index / chiết suất</li>
-    <li>c = speed of light in vacuum / tốc độ ánh sáng trong chân không</li>
-    <li>v = speed of light in the medium / tốc độ ánh sáng trong môi trường</li>
-  </ul>
-
-  <p>A higher refractive index means that light travels more slowly in that medium.</p>
-  <p>Chiết suất càng lớn thì ánh sáng truyền trong môi trường đó càng chậm.</p>
-
-  <h3>4.3 Snell's Law / Định luật Snell</h3>
-
-  <div class="formula">n₁ sin θ₁ = n₂ sin θ₂</div>
-
-  <p>Where θ₁ and θ₂ are measured from the normal to the boundary.</p>
-  <p>Trong đó θ₁ và θ₂ được đo so với pháp tuyến của mặt phân cách.</p>
-
-  <div class="diagram">
-    <svg viewBox="0 0 600 320" role="img" aria-label="Diagram showing refraction of light">
-      <rect x="50" y="160" width="500" height="115" fill="#dceeff"/>
-      <line x1="50" y1="160" x2="550" y2="160" stroke="#102b4e" stroke-width="3"/>
-      <line x1="300" y1="35" x2="300" y2="285" stroke="#777" stroke-width="2" stroke-dasharray="7 6"/>
-      <line x1="175" y1="45" x2="300" y2="160" stroke="#2878c8" stroke-width="4"/>
-      <polygon points="280,143 300,160 275,157" fill="#2878c8"/>
-      <line x1="300" y1="160" x2="360" y2="265" stroke="#16834a" stroke-width="4"/>
-      <polygon points="354,239 360,265 340,250" fill="#16834a"/>
-      <text x="75" y="40" font-size="17" fill="#2878c8">Incident ray</text>
-      <text x="365" y="265" font-size="17" fill="#16834a">Refracted ray</text>
-      <text x="310" y="40" font-size="16" fill="#666">Normal</text>
-      <text x="70" y="140" font-size="17" fill="#102b4e">Medium 1</text>
-      <text x="70" y="190" font-size="17" fill="#102b4e">Medium 2</text>
-      <text x="255" y="130" font-size="17" fill="#2878c8">θ₁</text>
-      <text x="310" y="195" font-size="17" fill="#16834a">θ₂</text>
-    </svg>
-    <p class="diagram-caption">Illustration: Refraction at a boundary / Minh họa: Khúc xạ tại mặt phân cách</p>
+ <h3>4.2 Types of reflection – Các loại phản xạ</h3>
+ <div class="grid">
+  <div class="card">
+   <h3>Regular reflection</h3>
+   <p>Occurs on a smooth surface, producing a clear reflected image.</p>
+   <p><em>Xảy ra trên bề mặt nhẵn, tạo ảnh phản xạ rõ nét.</em></p>
   </div>
-
-  <div class="highlight">
-    <strong>Remember / Ghi nhớ:</strong>
-    <p>When light enters a medium with a higher refractive index, it bends towards the normal (for non-normal incidence).</p>
-    <p>Khi ánh sáng đi vào môi trường có chiết suất lớn hơn, tia sáng lệch về phía pháp tuyến (nếu không chiếu vuông góc).</p>
+  <div class="card">
+   <h3>Diffuse reflection</h3>
+   <p>Occurs on a rough surface, scattering light in many directions.</p>
+   <p><em>Xảy ra trên bề mặt gồ ghề, làm ánh sáng tán xạ theo nhiều hướng.</em></p>
   </div>
+ </div>
 </section>
 
-<section class="card">
-  <h2>5. Lenses and Optical Instruments / Thấu kính và dụng cụ quang học</h2>
+<section>
+ <h2>5. Mirrors – Gương</h2>
 
-  <h3>5.1 Convex Lens / Thấu kính hội tụ</h3>
+ <h3>5.1 Plane mirror – Gương phẳng</h3>
+ <p>A plane mirror produces an image that is:</p>
+ <ul>
+  <li>Virtual – Ảnh ảo.</li>
+  <li>Upright – Cùng chiều.</li>
+  <li>The same size as the object – Có kích thước bằng vật.</li>
+  <li>Laterally reversed – Đảo chiều trái-phải.</li>
+  <li>At the same distance behind the mirror as the object is in front.
+   <br><em>Cách gương một khoảng bằng khoảng cách từ vật đến gương.</em></li>
+ </ul>
 
-  <p>A convex lens is thicker in the middle than at the edges. It can converge parallel light rays to a focal point.</p>
-  <p>Thấu kính hội tụ dày ở giữa và mỏng ở rìa. Nó có thể hội tụ các tia sáng song song tại tiêu điểm.</p>
+ <h3>5.2 Concave mirror – Gương lõm</h3>
+ <p>
+  A concave mirror curves inward. Depending on the object's position,
+  it can produce real or virtual images.
+ </p>
+ <p>
+  Gương lõm có bề mặt phản xạ cong vào trong. Tùy vị trí của vật,
+  gương có thể tạo ảnh thật hoặc ảnh ảo.
+ </p>
 
-  <div class="diagram">
-    <svg viewBox="0 0 600 230" role="img" aria-label="Convex lens diagram">
-      <line x1="40" y1="110" x2="560" y2="110" stroke="#777" stroke-width="2" stroke-dasharray="6 5"/>
-      <path d="M290 30 Q235 110 290 190 Q345 110 290 30" fill="#d8ecff" stroke="#2878c8" stroke-width="3"/>
-      <line x1="50" y1="60" x2="290" y2="60" stroke="#2878c8" stroke-width="3"/>
-      <line x1="290" y1="60" x2="420" y2="110" stroke="#2878c8" stroke-width="3"/>
-      <line x1="50" y1="110" x2="290" y2="110" stroke="#2878c8" stroke-width="3"/>
-      <line x1="290" y1="110" x2="420" y2="110" stroke="#2878c8" stroke-width="3"/>
-      <line x1="50" y1="160" x2="290" y2="160" stroke="#2878c8" stroke-width="3"/>
-      <line x1="290" y1="160" x2="420" y2="110" stroke="#2878c8" stroke-width="3"/>
-      <circle cx="420" cy="110" r="5" fill="#c0392b"/>
-      <text x="400" y="140" font-size="17" fill="#c0392b">F</text>
-      <text x="210" y="20" font-size="17" fill="#102b4e">Convex lens</text>
-      <text x="430" y="95" font-size="15" fill="#102b4e">Focal point</text>
-    </svg>
-    <p class="diagram-caption">Illustration: Convex lens converging light rays / Minh họa: Thấu kính hội tụ các tia sáng</p>
-  </div>
+ <h3>5.3 Convex mirror – Gương lồi</h3>
+ <p>
+  A convex mirror curves outward. It normally produces a virtual,
+  upright and reduced image, providing a wider field of view.
+ </p>
+ <p>
+  Gương lồi có bề mặt phản xạ cong ra ngoài. Thông thường,
+  gương tạo ảnh ảo, cùng chiều và nhỏ hơn vật, giúp mở rộng
+  trường quan sát.
+ </p>
 
-  <h3>5.2 Concave Lens / Thấu kính phân kỳ</h3>
-
-  <p>A concave lens is thinner in the middle than at the edges. It causes parallel light rays to diverge.</p>
-  <p>Thấu kính phân kỳ mỏng ở giữa và dày ở rìa. Nó làm các tia sáng song song phân kỳ.</p>
-
-  <h3>5.3 Optical Instruments / Dụng cụ quang học</h3>
-
-  <ul>
-    <li><strong>Magnifying glass:</strong> Enlarges the appearance of small objects. / Kính lúp: Phóng đại hình ảnh vật nhỏ.</li>
-    <li><strong>Camera:</strong> Uses a lens to focus light onto an image sensor. / Máy ảnh: Sử dụng thấu kính để hội tụ ánh sáng lên cảm biến hình ảnh.</li>
-    <li><strong>Binoculars:</strong> Use optical elements to view distant objects. / Ống nhòm: Sử dụng các phần tử quang học để quan sát vật ở xa.</li>
-    <li><strong>Optical fibre:</strong> Transmits light through a fibre using total internal reflection under suitable conditions. / Sợi quang: Truyền ánh sáng trong sợi nhờ hiện tượng phản xạ toàn phần khi đáp ứng điều kiện thích hợp.</li>
-  </ul>
-
-  <div class="highlight">
-    <strong>Aircraft connection / Liên hệ hàng không:</strong>
-    <p>Optical principles are used in cameras, inspection equipment, displays and fibre-optic communication systems.</p>
-    <p>Các nguyên lý quang học được ứng dụng trong camera, thiết bị kiểm tra, màn hình và hệ thống truyền thông sợi quang.</p>
-  </div>
+ <div class="note">
+  The type of mirror determines the image characteristics.
+  Always distinguish between real and virtual images.
+  <br>
+  Loại gương quyết định đặc điểm của ảnh. Cần phân biệt
+  ảnh thật và ảnh ảo.
+ </div>
 </section>
 
-<section class="card">
-  <h2>6. Waves / Sóng</h2>
+<section>
+ <h2>6. Refraction of Light – Sự khúc xạ ánh sáng</h2>
+ <p>
+  Refraction is the change in direction of light when it passes
+  from one medium into another because its speed changes.
+ </p>
+ <p>
+  Khúc xạ là sự thay đổi hướng truyền của ánh sáng khi đi từ
+  môi trường này sang môi trường khác do tốc độ truyền thay đổi.
+ </p>
 
-  <h3>6.1 What is a Wave? / Sóng là gì?</h3>
+ <h3>6.1 Refractive index – Chiết suất</h3>
+ <div class="formula">n = c / v</div>
+ <ul>
+  <li>n = Refractive index – Chiết suất.</li>
+  <li>c = Speed of light in vacuum – Tốc độ ánh sáng trong chân không.</li>
+  <li>v = Speed of light in the medium – Tốc độ ánh sáng trong môi trường.</li>
+ </ul>
+ <p>
+  The refractive index of a medium is related to the speed
+  of light in that medium.
+ </p>
+ <p>
+  Chiết suất của môi trường liên quan đến tốc độ truyền ánh sáng
+  trong môi trường đó.
+ </p>
 
-  <p><strong>English:</strong> A wave is a disturbance that transfers energy from one location to another without requiring the overall transfer of matter.</p>
+ <h3>6.2 Snell's Law – Định luật Snell</h3>
+ <div class="formula">n₁ sin θ₁ = n₂ sin θ₂</div>
+ <p>
+  The angles are measured from the normal to the boundary.
+  <br>
+  Các góc được đo so với pháp tuyến của mặt phân cách.
+ </p>
 
-  <p><strong>Tiếng Việt:</strong> Sóng là sự nhiễu loạn truyền năng lượng từ vị trí này đến vị trí khác mà không cần sự dịch chuyển tổng thể của vật chất.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 520 255" role="img" aria-label="Refraction diagram">
+   <rect x="35" y="125" width="450" height="95" fill="#dceefa"/>
+   <line x1="35" y1="125" x2="485" y2="125" stroke="#102b4e" stroke-width="2"/>
+   <line x1="260" y1="25" x2="260" y2="225" stroke="#63758a" stroke-dasharray="6 5" stroke-width="2"/>
+   <line x1="130" y1="35" x2="260" y2="125" stroke="#1769aa" stroke-width="3"/>
+   <line x1="260" y1="125" x2="325" y2="220" stroke="#16834b" stroke-width="3"/>
+   <text x="100" y="28" font-size="14" fill="#1769aa">Incident ray</text>
+   <text x="330" y="205" font-size="14" fill="#16834b">Refracted ray</text>
+   <text x="270" y="32" font-size="13" fill="#63758a">Normal</text>
+   <text x="280" y="112" font-size="13" fill="#102b4e">Boundary</text>
+   <text x="80" y="175" font-size="13" fill="#102b4e">Medium 1</text>
+   <text x="80" y="195" font-size="13" fill="#102b4e">n₁</text>
+   <text x="390" y="175" font-size="13" fill="#102b4e">Medium 2</text>
+   <text x="390" y="195" font-size="13" fill="#102b4e">n₂</text>
+  </svg>
+  <small>Conceptual illustration – Minh họa nguyên lý</small>
+ </div>
 
-  <h3>6.2 Types of Waves / Các loại sóng</h3>
+ <h3>6.3 Direction of bending – Hướng lệch của tia sáng</h3>
+ <ul>
+  <li>
+   When light enters a medium with a higher refractive index
+   at an angle, it bends towards the normal.
+   <br><em>Khi ánh sáng đi vào môi trường có chiết suất cao hơn
+   theo phương xiên, tia sáng lệch về phía pháp tuyến.</em>
+  </li>
+  <li>
+   When light enters a medium with a lower refractive index
+   at an angle, it bends away from the normal.
+   <br><em>Khi ánh sáng đi vào môi trường có chiết suất thấp hơn
+   theo phương xiên, tia sáng lệch ra xa pháp tuyến.</em>
+  </li>
+  <li>
+   At normal incidence, the direction does not change,
+   although the speed changes.
+   <br><em>Khi tia tới vuông góc mặt phân cách, hướng truyền không đổi,
+   mặc dù tốc độ truyền thay đổi.</em>
+  </li>
+ </ul>
 
-  <table>
-    <tr>
-      <th>Type / Loại</th>
-      <th>Description / Mô tả</th>
-      <th>Example / Ví dụ</th>
-    </tr>
-    <tr>
-      <td>Transverse wave / Sóng ngang</td>
-      <td>Particle vibration is perpendicular to the direction of wave travel. / Dao động vuông góc với hướng truyền sóng.</td>
-      <td>Electromagnetic waves / Sóng điện từ</td>
-    </tr>
-    <tr>
-      <td>Longitudinal wave / Sóng dọc</td>
-      <td>Particle vibration is parallel to the direction of wave travel. / Dao động song song với hướng truyền sóng.</td>
-      <td>Sound in air / Âm thanh trong không khí</td>
-    </tr>
-  </table>
-
-  <h3>6.3 Wave Characteristics / Các đặc tính của sóng</h3>
-
-  <ul>
-    <li><strong>Amplitude:</strong> Maximum displacement from the equilibrium position. / Biên độ: Độ lệch lớn nhất so với vị trí cân bằng.</li>
-    <li><strong>Wavelength (λ):</strong> Distance between two successive points in the same phase. / Bước sóng: Khoảng cách giữa hai điểm liên tiếp cùng pha.</li>
-    <li><strong>Frequency (f):</strong> Number of complete cycles per second. / Tần số: Số chu kỳ hoàn chỉnh trong một giây.</li>
-    <li><strong>Period (T):</strong> Time taken for one complete cycle. / Chu kỳ: Thời gian để hoàn thành một chu kỳ.</li>
-  </ul>
-
-  <div class="diagram">
-    <svg viewBox="0 0 650 260" role="img" aria-label="Wave characteristics diagram">
-      <line x1="35" y1="130" x2="615" y2="130" stroke="#777" stroke-width="2"/>
-      <path d="M40 130 C80 30 120 30 160 130 S240 230 280 130 S360 30 400 130 S480 230 520 130 S600 30 620 80"
-            fill="none" stroke="#2878c8" stroke-width="4"/>
-      <line x1="80" y1="130" x2="80" y2="45" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="90" y="65" font-size="17" fill="#c0392b">Amplitude</text>
-      <line x1="80" y1="220" x2="240" y2="220" stroke="#16834a" stroke-width="2"/>
-      <line x1="80" y1="212" x2="80" y2="228" stroke="#16834a" stroke-width="2"/>
-      <line x1="240" y1="212" x2="240" y2="228" stroke="#16834a" stroke-width="2"/>
-      <text x="140" y="247" font-size="17" fill="#16834a">Wavelength (λ)</text>
-      <text x="45" y="18" font-size="15" fill="#102b4e">Wave profile</text>
-    </svg>
-    <p class="diagram-caption">Illustration: Basic wave characteristics / Minh họa: Các đặc tính cơ bản của sóng</p>
-  </div>
-
-  <h3>6.4 Wave Equation / Phương trình sóng</h3>
-
-  <div class="formula">v = f × λ</div>
-
-  <ul>
-    <li>v = wave speed / tốc độ truyền sóng (m/s)</li>
-    <li>f = frequency / tần số (Hz)</li>
-    <li>λ = wavelength / bước sóng (m)</li>
-  </ul>
-
-  <p>The relationship between frequency and period is:</p>
-  <p>Mối quan hệ giữa tần số và chu kỳ:</p>
-
-  <div class="formula">f = 1 / T</div>
-
-  <h3>Worked Example / Ví dụ minh họa</h3>
-
-  <p>A wave has a frequency of 100 Hz and a wavelength of 3 m. Calculate its speed.</p>
-  <p>Một sóng có tần số 100 Hz và bước sóng 3 m. Tính tốc độ truyền sóng.</p>
-
-  <div class="highlight">
-    <p>v = f × λ</p>
-    <p>v = 100 × 3</p>
-    <p><strong>v = 300 m/s</strong></p>
-  </div>
+ <p><strong>Example – Ví dụ:</strong></p>
+ <p>
+  Light travels from air (n₁ = 1.00) into glass (n₂ = 1.50).
+  The angle of incidence is 30°. Calculate the angle of refraction.
+ </p>
+ <div class="formula">
+  sin θ₂ = (1.00 × sin 30°) / 1.50
+ </div>
+ <div class="formula">
+  θ₂ = sin⁻¹(0.3333) ≈ 19.5°
+ </div>
 </section>
 
-<section class="card">
-  <h2>7. Sound Waves / Sóng âm</h2>
+<section>
+ <h2>7. Total Internal Reflection – Phản xạ toàn phần</h2>
+ <p>
+  Total internal reflection occurs when light travels from a medium
+  with a higher refractive index towards a medium with a lower
+  refractive index, and the angle of incidence exceeds the critical angle.
+ </p>
+ <p>
+  Phản xạ toàn phần xảy ra khi ánh sáng truyền từ môi trường có
+  chiết suất cao sang môi trường có chiết suất thấp hơn và góc tới
+  lớn hơn góc giới hạn.
+ </p>
 
-  <p><strong>English:</strong> Sound is a mechanical wave produced by vibrations. It requires a medium such as air, liquid or solid to travel.</p>
+ <h3>Critical angle – Góc giới hạn</h3>
+ <p>For light travelling from medium 1 to medium 2, where n₁ > n₂:</p>
+ <div class="formula">sin θc = n₂ / n₁</div>
 
-  <p><strong>Tiếng Việt:</strong> Âm thanh là sóng cơ được tạo ra bởi dao động. Sóng âm cần môi trường như không khí, chất lỏng hoặc chất rắn để truyền.</p>
+ <p><strong>Example – Ví dụ:</strong></p>
+ <p>
+  Light travels from glass (n₁ = 1.50) to air (n₂ = 1.00).
+  Calculate the critical angle.
+ </p>
+ <div class="formula">
+  θc = sin⁻¹(1.00 / 1.50) ≈ 41.8°
+ </div>
 
-  <h3>7.1 Characteristics of Sound / Đặc tính của âm thanh</h3>
+ <div class="diagram">
+  <svg viewBox="0 0 520 220" role="img" aria-label="Total internal reflection diagram">
+   <rect x="30" y="30" width="460" height="160" fill="#dceefa"/>
+   <line x1="30" y1="65" x2="490" y2="65" stroke="#102b4e" stroke-width="2"/>
+   <line x1="260" y1="20" x2="260" y2="205" stroke="#63758a" stroke-dasharray="5 5" stroke-width="2"/>
+   <line x1="160" y1="180" x2="260" y2="65" stroke="#1769aa" stroke-width="3"/>
+   <line x1="260" y1="65" x2="360" y2="180" stroke="#16834b" stroke-width="3"/>
+   <text x="45" y="50" font-size="13" fill="#102b4e">Air – Lower n</text>
+   <text x="45" y="170" font-size="13" fill="#102b4e">Glass – Higher n</text>
+   <text x="275" y="28" font-size="12" fill="#63758a">Normal</text>
+   <text x="365" y="178" font-size="12" fill="#16834b">Reflected ray</text>
+  </svg>
+  <small>Simplified illustration – Minh họa đơn giản</small>
+ </div>
 
-  <ul>
-    <li><strong>Frequency:</strong> Determines perceived pitch. / Tần số: Quyết định độ cao của âm.</li>
-    <li><strong>Amplitude:</strong> Related to sound intensity. / Biên độ: Có liên quan đến cường độ âm.</li>
-    <li><strong>Wavelength:</strong> Distance between corresponding points in a sound wave. / Bước sóng: Khoảng cách giữa các điểm tương ứng trên sóng âm.</li>
-  </ul>
+ <div class="note">
+  Total internal reflection is the fundamental principle used
+  to guide light through optical fibres.
+  <br>
+  Phản xạ toàn phần là nguyên lý cơ bản giúp dẫn ánh sáng
+  bên trong sợi quang.
+ </div>
+</section>
 
-  <h3>7.2 Frequency Range / Dải tần số</h3>
+<section>
+ <h2>8. Lenses – Thấu kính</h2>
+ <p>
+  A lens is a transparent optical component that refracts light
+  to form an image.
+ </p>
+ <p>
+  Thấu kính là bộ phận quang học trong suốt làm khúc xạ ánh sáng
+  để tạo ảnh.
+ </p>
 
-  <table>
-    <tr>
-      <th>Range / Dải tần</th>
-      <th>Frequency / Tần số</th>
-    </tr>
-    <tr>
-      <td>Infrasound / Hạ âm</td>
-      <td>Below 20 Hz / Dưới 20 Hz</td>
-    </tr>
-    <tr>
-      <td>Audible sound / Âm nghe được</td>
-      <td>Approximately 20 Hz to 20,000 Hz / Khoảng 20 Hz đến 20.000 Hz</td>
-    </tr>
-    <tr>
-      <td>Ultrasound / Siêu âm</td>
-      <td>Above 20,000 Hz / Trên 20.000 Hz</td>
-    </tr>
-  </table>
-
-  <h3>7.3 Ultrasound / Siêu âm</h3>
-
-  <p>Ultrasound uses sound waves at frequencies above the normal human hearing range. It can be used in specialized inspection methods to detect internal discontinuities in suitable materials.</p>
-
-  <p>Siêu âm sử dụng sóng âm có tần số cao hơn dải nghe thông thường của con người. Phương pháp này có thể được sử dụng trong một số kỹ thuật kiểm tra chuyên biệt để phát hiện khuyết tật bên trong các vật liệu phù hợp.</p>
-
-  <div class="highlight">
-    <strong>Aircraft maintenance connection / Liên hệ bảo dưỡng máy bay:</strong>
-    <p>Ultrasonic inspection is one of several non-destructive testing (NDT) methods. Its suitability depends on the material, component and approved inspection procedure.</p>
-    <p>Kiểm tra siêu âm là một trong các phương pháp kiểm tra không phá hủy (NDT). Việc áp dụng phụ thuộc vào vật liệu, chi tiết và quy trình kiểm tra được phê chuẩn.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>8.1 Convex Lens – Thấu kính hội tụ</h3>
+   <p>
+    Usually thicker at the centre than at the edges.
+    It converges parallel rays towards a focal point.
+   </p>
+   <p><em>Thường dày ở giữa và mỏng ở rìa.
+   Có khả năng hội tụ các tia sáng song song về tiêu điểm.</em></p>
   </div>
-</section>
-
-<section class="card">
-  <h2>8. Aircraft Applications / Ứng dụng trong máy bay</h2>
-
-  <table>
-    <tr>
-      <th>System or equipment / Hệ thống hoặc thiết bị</th>
-      <th>Scientific principle / Nguyên lý khoa học</th>
-    </tr>
-    <tr>
-      <td>Aircraft lighting / Hệ thống đèn máy bay</td>
-      <td>Visible light and reflection / Ánh sáng nhìn thấy và phản xạ</td>
-    </tr>
-    <tr>
-      <td>Cameras and inspection equipment / Camera và thiết bị kiểm tra</td>
-      <td>Optics and image formation / Quang học và tạo ảnh</td>
-    </tr>
-    <tr>
-      <td>Weather radar / Radar thời tiết</td>
-      <td>Electromagnetic waves and reflection / Sóng điện từ và phản xạ</td>
-    </tr>
-    <tr>
-      <td>Radio communication / Thông tin vô tuyến</td>
-      <td>Radio-frequency electromagnetic waves / Sóng điện từ tần số vô tuyến</td>
-    </tr>
-    <tr>
-      <td>Fibre-optic systems / Hệ thống sợi quang</td>
-      <td>Light transmission and total internal reflection / Truyền ánh sáng và phản xạ toàn phần</td>
-    </tr>
-    <tr>
-      <td>Ultrasonic NDT / Kiểm tra siêu âm</td>
-      <td>Sound-wave propagation and reflection / Sự truyền và phản xạ sóng âm</td>
-    </tr>
-  </table>
-
-  <div class="highlight">
-    <strong>Important maintenance note / Lưu ý bảo dưỡng:</strong>
-    <p>This lesson explains scientific principles only. Actual aircraft inspection methods, equipment settings and maintenance procedures must follow applicable approved aircraft documentation.</p>
-    <p>Bài học chỉ giải thích các nguyên lý khoa học. Phương pháp kiểm tra, cài đặt thiết bị và quy trình bảo dưỡng thực tế phải tuân thủ tài liệu máy bay được phê chuẩn.</p>
+  <div class="card">
+   <h3>8.2 Concave Lens – Thấu kính phân kỳ</h3>
+   <p>
+    Usually thinner at the centre than at the edges.
+    It diverges parallel rays.
+   </p>
+   <p><em>Thường mỏng ở giữa và dày ở rìa.
+   Có khả năng làm phân kỳ các tia sáng song song.</em></p>
   </div>
+ </div>
+
+ <div class="diagram">
+  <svg viewBox="0 0 520 225" role="img" aria-label="Convex and concave lenses">
+   <line x1="20" y1="105" x2="245" y2="105" stroke="#63758a" stroke-width="1.5"/>
+   <path d="M125 35 Q75 105 125 175 Q175 105 125 35" fill="#b9d9ef" stroke="#1769aa" stroke-width="2"/>
+   <line x1="20" y1="65" x2="75" y2="65" stroke="#1769aa" stroke-width="2"/>
+   <line x1="20" y1="105" x2="75" y2="105" stroke="#1769aa" stroke-width="2"/>
+   <line x1="20" y1="145" x2="75" y2="145" stroke="#1769aa" stroke-width="2"/>
+   <path d="M175 65 L220 105 M175 105 L220 105 M175 145 L220 105" stroke="#16834b" stroke-width="2" fill="none"/>
+   <text x="125" y="200" text-anchor="middle" font-size="13" fill="#102b4e">Convex lens</text>
+   <line x1="275" y1="105" x2="500" y2="105" stroke="#63758a" stroke-width="1.5"/>
+   <path d="M385 35 Q415 105 385 175 Q355 105 385 35" fill="#dceefa" stroke="#1769aa" stroke-width="2"/>
+   <line x1="275" y1="65" x2="355" y2="65" stroke="#1769aa" stroke-width="2"/>
+   <line x1="275" y1="105" x2="355" y2="105" stroke="#1769aa" stroke-width="2"/>
+   <line x1="275" y1="145" x2="355" y2="145" stroke="#1769aa" stroke-width="2"/>
+   <path d="M415 65 L490 25 M415 105 L490 105 M415 145 L490 185" stroke="#16834b" stroke-width="2" fill="none"/>
+   <text x="385" y="200" text-anchor="middle" font-size="13" fill="#102b4e">Concave lens</text>
+  </svg>
+  <small>Conceptual ray diagrams – Sơ đồ tia sáng minh họa</small>
+ </div>
+
+ <h3>8.3 Principal terms – Các thuật ngữ chính</h3>
+ <ul>
+  <li><strong>Optical centre:</strong> The central point of a thin lens.
+   <br><em>Quang tâm: điểm trung tâm của thấu kính mỏng.</em></li>
+  <li><strong>Principal axis:</strong> The reference line through the optical centre.
+   <br><em>Trục chính: đường tham chiếu đi qua quang tâm.</em></li>
+  <li><strong>Principal focus:</strong> The point where parallel rays converge,
+   or appear to diverge from.
+   <br><em>Tiêu điểm chính: điểm hội tụ hoặc điểm mà các tia sáng có vẻ phân kỳ từ đó.</em></li>
+  <li><strong>Focal length (f):</strong> Distance between the optical centre
+   and principal focus.
+   <br><em>Tiêu cự: khoảng cách từ quang tâm đến tiêu điểm chính.</em></li>
+ </ul>
 </section>
 
-<section class="card">
-  <h2>9. Knowledge Check / Kiểm tra kiến thức</h2>
-  <p>Choose the best answer. / Chọn đáp án đúng nhất.</p>
+<section>
+ <h2>9. Image Formation and Lens Formula</h2>
+ <p><em>Sự tạo ảnh và công thức thấu kính</em></p>
 
-  <form id="quizForm">
+ <h3>9.1 Thin lens formula – Công thức thấu kính mỏng</h3>
+ <div class="formula">1/f = 1/u + 1/v</div>
+ <ul>
+  <li>f = Focal length – Tiêu cự.</li>
+  <li>u = Object distance – Khoảng cách từ vật đến thấu kính.</li>
+  <li>v = Image distance – Khoảng cách từ ảnh đến thấu kính.</li>
+ </ul>
+ <p>
+  This formula uses the standard real-is-positive convention
+  for a thin converging lens. Other optical sign conventions
+  may be used in different textbooks.
+ </p>
+ <p>
+  Công thức trên sử dụng quy ước tiêu cự, khoảng cách vật và ảnh
+  dương đối với trường hợp thấu kính hội tụ tạo ảnh thật.
+  Các tài liệu khác có thể sử dụng quy ước dấu khác.
+ </p>
 
-    <div class="quiz-question">
-      <p>Question 1. According to the law of reflection, the angle of incidence is:<br>Câu 1. Theo định luật phản xạ, góc tới:</p>
+ <h3>9.2 Magnification – Độ phóng đại</h3>
+ <div class="formula">m = image height / object height</div>
+ <p>For a real image formed by a thin converging lens:</p>
+ <div class="formula">m = −v / u</div>
+ <p>
+  The negative sign indicates an inverted image under this convention.
+  <br>
+  Dấu âm biểu thị ảnh ngược chiều theo quy ước này.
+ </p>
 
-      <label><input type="radio" name="q1" value="a"> A. Greater than the angle of reflection / Lớn hơn góc phản xạ</label>
-      <label><input type="radio" name="q1" value="b"> B. Equal to the angle of reflection / Bằng góc phản xạ</label>
-      <label><input type="radio" name="q1" value="c"> C. Smaller than the angle of reflection / Nhỏ hơn góc phản xạ</label>
-      <label><input type="radio" name="q1" value="d"> D. Always zero / Luôn bằng không</label>
+ <p><strong>Example – Ví dụ:</strong></p>
+ <p>
+  A converging lens has a focal length of 10 cm.
+  An object is placed 30 cm from the lens.
+  Calculate the image distance.
+ </p>
+ <div class="formula">
+  1/v = 1/10 − 1/30 = 2/30
+ </div>
+ <div class="formula">v = 15 cm</div>
+ <p>
+  The image is real and inverted. The magnification is:
+  <br>
+  Ảnh là ảnh thật và ngược chiều. Độ phóng đại:
+ </p>
+ <div class="formula">m = −15 / 30 = −0.5</div>
 
-      <div id="feedback1"></div>
-    </div>
-
-    <div class="quiz-question">
-      <p>Question 2. Which equation relates wave speed, frequency and wavelength?<br>Câu 2. Công thức nào thể hiện mối quan hệ giữa tốc độ sóng, tần số và bước sóng?</p>
-
-      <label><input type="radio" name="q2" value="a"> A. v = f × λ</label>
-      <label><input type="radio" name="q2" value="b"> B. v = f / λ</label>
-      <label><input type="radio" name="q2" value="c"> C. v = λ / f</label>
-      <label><input type="radio" name="q2" value="d"> D. v = f + λ</label>
-
-      <div id="feedback2"></div>
-    </div>
-
-    <div class="quiz-question">
-      <p>Question 3. Which type of wave requires a material medium to travel?<br>Câu 3. Loại sóng nào cần môi trường vật chất để truyền?</p>
-
-      <label><input type="radio" name="q3" value="a"> A. Radio waves / Sóng vô tuyến</label>
-      <label><input type="radio" name="q3" value="b"> B. Visible light / Ánh sáng nhìn thấy</label>
-      <label><input type="radio" name="q3" value="c"> C. Sound waves / Sóng âm</label>
-      <label><input type="radio" name="q3" value="d"> D. X-rays / Tia X</label>
-
-      <div id="feedback3"></div>
-    </div>
-
-    <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
-    <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
-
-  </form>
-
-  <div id="result"></div>
+ <h3>9.3 Optical power – Công suất quang học</h3>
+ <div class="formula">P = 1/f</div>
+ <p>
+  Focal length must be expressed in metres.
+  Optical power is measured in dioptres (D).
+ </p>
+ <p>
+  Tiêu cự phải được tính bằng mét. Công suất quang học
+  được đo bằng dioptre (D).
+ </p>
+ <p>Example: A lens has a focal length of 0.5 m.</p>
+ <div class="formula">P = 1 / 0.5 = +2 D</div>
+ <p>
+  A converging lens has positive optical power under the usual
+  convention; a diverging lens has negative optical power.
+ </p>
 </section>
 
-<section class="card">
-  <h2>10. Lesson Summary / Tổng kết bài học</h2>
+<section>
+ <h2>10. Prisms and Dispersion – Lăng kính và sự tán sắc</h2>
+ <p>
+  A prism is a transparent optical component with flat refracting
+  surfaces. It can change the direction of light and separate
+  white light into different colours.
+ </p>
+ <p>
+  Lăng kính là bộ phận quang học trong suốt có các mặt khúc xạ phẳng.
+  Lăng kính có thể làm đổi hướng ánh sáng và tách ánh sáng trắng
+  thành các màu khác nhau.
+ </p>
 
-  <ul>
-    <li>Light is electromagnetic radiation. / Ánh sáng là bức xạ điện từ.</li>
-    <li>Reflection changes the direction of light at a surface. / Phản xạ làm thay đổi hướng truyền ánh sáng tại bề mặt.</li>
-    <li>Refraction occurs when light changes speed between different media. / Khúc xạ xảy ra khi ánh sáng thay đổi tốc độ giữa các môi trường.</li>
-    <li>Lenses can converge or diverge light rays. / Thấu kính có thể hội tụ hoặc phân kỳ các tia sáng.</li>
-    <li>Waves transfer energy from one location to another. / Sóng truyền năng lượng từ vị trí này đến vị trí khác.</li>
-    <li>Sound is a mechanical wave and requires a medium. / Âm thanh là sóng cơ và cần môi trường truyền.</li>
-    <li>Optics and waves have many applications in aircraft systems and inspection. / Quang học và sóng có nhiều ứng dụng trong hệ thống và kiểm tra máy bay.</li>
-  </ul>
+ <h3>Dispersion – Sự tán sắc</h3>
+ <p>
+  Dispersion occurs because the refractive index of a material
+  depends on the wavelength of light.
+ </p>
+ <p>
+  Tán sắc xảy ra vì chiết suất của vật liệu phụ thuộc vào
+  bước sóng ánh sáng.
+ </p>
 
-  <div class="highlight">
-    <strong>Key Formulas / Công thức cần nhớ:</strong>
-    <div class="formula">c ≈ 3 × 10⁸ m/s</div>
-    <div class="formula">n = c / v</div>
-    <div class="formula">n₁ sin θ₁ = n₂ sin θ₂</div>
-    <div class="formula">v = f × λ</div>
-    <div class="formula">f = 1 / T</div>
+ <div class="diagram">
+  <svg viewBox="0 0 520 205" role="img" aria-label="Light dispersion through a prism">
+   <path d="M205 35 L300 165 L110 165 Z" fill="#dceefa" stroke="#1769aa" stroke-width="2"/>
+   <line x1="25" y1="100" x2="165" y2="100" stroke="#d18b31" stroke-width="4"/>
+   <path d="M165 100 L205 100" stroke="#d18b31" stroke-width="4"/>
+   <line x1="265" y1="100" x2="485" y2="45" stroke="#c0392b" stroke-width="3"/>
+   <line x1="265" y1="100" x2="485" y2="75" stroke="#d18b31" stroke-width="3"/>
+   <line x1="265" y1="100" x2="485" y2="105" stroke="#16834b" stroke-width="3"/>
+   <line x1="265" y1="100" x2="485" y2="135" stroke="#1769aa" stroke-width="3"/>
+   <line x1="265" y1="100" x2="485" y2="165" stroke="#6b4ca5" stroke-width="3"/>
+   <text x="30" y="85" font-size="13" fill="#102b4e">White light</text>
+   <text x="380" y="30" font-size="12" fill="#c0392b">Red</text>
+   <text x="380" y="185" font-size="12" fill="#6b4ca5">Violet</text>
+  </svg>
+  <small>Simplified dispersion diagram – Sơ đồ tán sắc đơn giản</small>
+ </div>
+
+ <div class="note">
+  Different wavelengths are refracted by different amounts.
+  In ordinary glass, violet light is generally refracted more
+  strongly than red light.
+  <br>
+  Các bước sóng khác nhau bị khúc xạ với mức độ khác nhau.
+  Trong thủy tinh thông thường, ánh sáng tím thường bị khúc xạ
+  mạnh hơn ánh sáng đỏ.
+ </div>
+</section>
+
+<section>
+ <h2>11. Fibre Optics – Sợi quang</h2>
+ <p>
+  An optical fibre is a thin, flexible transparent medium that
+  transmits light signals along its length. It normally consists
+  of a core, cladding and protective coating.
+ </p>
+ <p>
+  Sợi quang là môi trường truyền dẫn trong suốt, mảnh và linh hoạt,
+  có khả năng truyền tín hiệu ánh sáng dọc theo chiều dài sợi.
+  Cấu tạo thông thường gồm lõi, lớp vỏ bọc quang và lớp bảo vệ.
+ </p>
+
+ <h3>Main components – Các bộ phận chính</h3>
+ <div class="grid">
+  <div class="card">
+   <h3>Core – Lõi</h3>
+   <p>The central region through which light travels.</p>
+   <p><em>Vùng trung tâm nơi ánh sáng truyền qua.</em></p>
   </div>
+  <div class="card">
+   <h3>Cladding – Lớp vỏ quang</h3>
+   <p>Surrounds the core and has a lower refractive index.</p>
+   <p><em>Bao quanh lõi và có chiết suất thấp hơn lõi.</em></p>
+  </div>
+  <div class="card">
+   <h3>Protective coating – Lớp bảo vệ</h3>
+   <p>Protects the fibre from mechanical damage and environmental effects.</p>
+   <p><em>Bảo vệ sợi khỏi hư hỏng cơ học và tác động môi trường.</em></p>
+  </div>
+ </div>
+
+ <div class="diagram">
+  <svg viewBox="0 0 520 190" role="img" aria-label="Optical fibre structure and light path">
+   <rect x="45" y="45" width="430" height="95" rx="22" fill="#d8e3ee" stroke="#63758a" stroke-width="2"/>
+   <rect x="45" y="70" width="430" height="45" rx="12" fill="#9cc9eb" stroke="#1769aa" stroke-width="2"/>
+   <path d="M65 92 L115 75 L165 105 L215 75 L265 105 L315 75 L365 105 L415 75 L455 92" fill="none" stroke="#d18b31" stroke-width="3"/>
+   <text x="260" y="27" text-anchor="middle" font-size="13" fill="#102b4e">Protective coating</text>
+   <text x="260" y="91" text-anchor="middle" font-size="13" fill="#102b4e">Core</text>
+   <text x="260" y="165" text-anchor="middle" font-size="13" fill="#102b4e">Cladding surrounds the core</text>
+  </svg>
+  <small>Conceptual fibre structure – Cấu trúc sợi quang minh họa</small>
+ </div>
+
+ <h3>Advantages of fibre optics – Ưu điểm của sợi quang</h3>
+ <ul>
+  <li>High data capacity – Khả năng truyền dữ liệu lớn.</li>
+  <li>Low signal loss over suitable distances – Suy hao tín hiệu thấp trên khoảng cách phù hợp.</li>
+  <li>Immunity to electromagnetic interference in the optical path – Không bị ảnh hưởng bởi nhiễu điện từ trên đường truyền quang.</li>
+  <li>Small size and low weight – Kích thước nhỏ và trọng lượng nhẹ.</li>
+ </ul>
+
+ <h3>Limitations and handling – Hạn chế và thao tác</h3>
+ <ul>
+  <li>Fibre can be damaged by excessive bending – Sợi có thể hư hỏng nếu uốn cong quá mức.</li>
+  <li>Connector end faces must be kept clean – Bề mặt đầu nối phải được giữ sạch.</li>
+  <li>Contamination can cause signal loss – Nhiễm bẩn có thể gây suy hao tín hiệu.</li>
+  <li>Use approved inspection and cleaning procedures – Sử dụng quy trình kiểm tra và vệ sinh được phê chuẩn.</li>
+ </ul>
+
+ <div class="warning">
+  Never look directly into the end of an optical fibre or connector.
+  Optical sources may be invisible and can cause eye injury.
+  Follow the applicable safety instructions and approved procedures.
+  <br><br>
+  Không nhìn trực tiếp vào đầu sợi quang hoặc đầu nối.
+  Nguồn sáng có thể không nhìn thấy bằng mắt thường nhưng vẫn
+  có thể gây tổn thương mắt. Phải tuân thủ hướng dẫn an toàn
+  và quy trình được phê chuẩn.
+ </div>
 </section>
 
-<section class="card">
-  <h2>Module 2 Completed / Hoàn thành Module 2</h2>
+<section>
+ <h2>12. Optical Applications in Aviation</h2>
+ <p><em>Ứng dụng quang học trong hàng không</em></p>
 
-  <p>You have reached the end of the five lessons in Module 2 – Physics.</p>
-  <p>Bạn đã hoàn thành nội dung của năm bài học trong Module 2 – Vật lý.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Aircraft Lighting</h3>
+   <p>
+    Optical principles determine how light is produced, directed
+    and distributed by lighting equipment.
+   </p>
+   <p><em>Nguyên lý quang học quyết định cách ánh sáng được tạo ra,
+   định hướng và phân bố bởi thiết bị chiếu sáng.</em></p>
+  </div>
+  <div class="card">
+   <h3>Displays and Indicators</h3>
+   <p>
+    Light-emitting displays and indicators provide visual information
+    to flight crew and maintenance personnel.
+   </p>
+   <p><em>Màn hình và đèn chỉ thị cung cấp thông tin trực quan
+   cho tổ lái và nhân viên bảo dưỡng.</em></p>
+  </div>
+  <div class="card">
+   <h3>Optical Sensors</h3>
+   <p>
+    Optical sensing principles can be used in selected detection
+    and monitoring applications.
+   </p>
+   <p><em>Nguyên lý cảm biến quang có thể được sử dụng
+   trong một số ứng dụng phát hiện và giám sát.</em></p>
+  </div>
+  <div class="card">
+   <h3>Fibre Optic Communication</h3>
+   <p>
+    Optical fibres can transmit data using light signals
+    in systems designed for fibre optic communication.
+   </p>
+   <p><em>Sợi quang có thể truyền dữ liệu bằng tín hiệu ánh sáng
+   trong các hệ thống được thiết kế cho truyền thông sợi quang.</em></p>
+  </div>
+  <div class="card">
+   <h3>Inspection Equipment</h3>
+   <p>
+    Optical instruments such as magnifiers, borescopes and cameras
+    support visual inspection tasks.
+   </p>
+   <p><em>Các dụng cụ quang học như kính lúp, borescope và camera
+   hỗ trợ công việc kiểm tra trực quan.</em></p>
+  </div>
+  <div class="card">
+   <h3>Infrared Imaging</h3>
+   <p>
+    Infrared imaging can help identify temperature patterns
+    in suitable inspection applications.
+   </p>
+   <p><em>Ảnh hồng ngoại có thể hỗ trợ nhận biết phân bố nhiệt độ
+   trong các ứng dụng kiểm tra phù hợp.</em></p>
+  </div>
+ </div>
 
-  <ol>
-    <li>2.1 Matter – Vật chất</li>
-    <li>2.2 Mechanics – Cơ học</li>
-    <li>2.3 Fluid Dynamics – Động lực học chất lưu</li>
-    <li>2.4 Thermodynamics – Nhiệt động lực học</li>
-    <li>2.5 Optics and Waves – Quang học và sóng</li>
-  </ol>
+ <div class="warning">
+  These are general examples of optical principles and technologies.
+  The actual equipment fitted to an aircraft depends on its design
+  and configuration. Maintenance tasks must follow applicable
+  approved maintenance data.
+  <br><br>
+  Đây là các ví dụ tổng quát về nguyên lý và công nghệ quang học.
+  Thiết bị thực tế trên tàu bay phụ thuộc vào thiết kế và cấu hình.
+  Công việc bảo dưỡng phải tuân theo tài liệu bảo dưỡng được phê chuẩn.
+ </div>
+</section>
 
-  <p><strong>Next step / Bước tiếp theo:</strong> We can prepare the Module 2 Formula Summary, Practice Exercises and Final Assessment.</p>
+<section>
+ <h2>13. Formula Summary – Tổng hợp công thức</h2>
+ <table>
+  <tr><th>Topic – Chủ đề</th><th>Formula – Công thức</th></tr>
+  <tr><td>Wave equation</td><td>c = fλ</td></tr>
+  <tr><td>Refractive index</td><td>n = c/v</td></tr>
+  <tr><td>Snell's law</td><td>n₁ sin θ₁ = n₂ sin θ₂</td></tr>
+  <tr><td>Critical angle</td><td>sin θc = n₂/n₁, where n₁ &gt; n₂</td></tr>
+  <tr><td>Thin lens formula</td><td>1/f = 1/u + 1/v</td></tr>
+  <tr><td>Magnification</td><td>m = image height/object height</td></tr>
+  <tr><td>Real image magnification (convention used)</td><td>m = −v/u</td></tr>
+  <tr><td>Optical power</td><td>P = 1/f (f in metres)</td></tr>
+ </table>
+ <div class="note">
+  Remember: angles in Snell's law are measured from the normal.
+  Use consistent units, and check the sign convention when applying
+  lens equations.
+  <br>
+  Lưu ý: góc trong định luật Snell được đo từ pháp tuyến.
+  Sử dụng đơn vị nhất quán và kiểm tra quy ước dấu khi áp dụng
+  công thức thấu kính.
+ </div>
+</section>
 
-  <p>Chúng ta có thể tiếp tục xây dựng Bảng tổng hợp công thức, Bài tập thực hành và Bài kiểm tra cuối Module 2.</p>
+<section>
+ <h2>14. Knowledge Check – Kiểm tra kiến thức</h2>
+ <p>
+  Answer all 10 questions. Select one correct answer for each question.
+  <br><em>Trả lời 10 câu hỏi. Chọn một đáp án đúng cho mỗi câu.</em>
+ </p>
 
-  <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
-    Back to Module 2 / Quay lại Module 2 →
-  </a>
+ <strong>Progress – Tiến độ:</strong>
+ <div class="progress-container"><div id="progress"></div></div>
+ <p id="progressText">0 / 10 questions answered</p>
+
+ <form id="quizForm">
+
+  <div class="quiz-question" data-answer="b" data-explanation="Visible light is only a small part of the electromagnetic spectrum.">
+   <p>1. Visible light is which part of the electromagnetic spectrum?</p>
+   <label><input type="radio" name="q1" value="a"> A. The entire spectrum</label>
+   <label><input type="radio" name="q1" value="b"> B. A small part of the spectrum</label>
+   <label><input type="radio" name="q1" value="c"> C. Only radio waves</label>
+   <label><input type="radio" name="q1" value="d"> D. Only X-rays</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="c" data-explanation="The law of reflection states that the angle of incidence equals the angle of reflection.">
+   <p>2. According to the law of reflection, which statement is correct?</p>
+   <label><input type="radio" name="q2" value="a"> A. The angle of incidence is always twice the reflected angle</label>
+   <label><input type="radio" name="q2" value="b"> B. The reflected ray is always parallel to the incident ray</label>
+   <label><input type="radio" name="q2" value="c"> C. The angle of incidence equals the angle of reflection</label>
+   <label><input type="radio" name="q2" value="d"> D. Reflection only occurs in mirrors</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="a" data-explanation="A plane mirror produces a virtual, upright image of the same size as the object.">
+   <p>3. What type of image is normally produced by a plane mirror?</p>
+   <label><input type="radio" name="q3" value="a"> A. Virtual, upright and same size</label>
+   <label><input type="radio" name="q3" value="b"> B. Real, inverted and enlarged</label>
+   <label><input type="radio" name="q3" value="c"> C. Real, upright and reduced</label>
+   <label><input type="radio" name="q3" value="d"> D. Virtual, inverted and enlarged</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="d" data-explanation="Refraction occurs because the speed of light changes when it enters a different medium.">
+   <p>4. Why does refraction occur when light enters another medium?</p>
+   <label><input type="radio" name="q4" value="a"> A. Its mass changes</label>
+   <label><input type="radio" name="q4" value="b"> B. Its frequency always changes</label>
+   <label><input type="radio" name="q4" value="c"> C. The light is destroyed</label>
+   <label><input type="radio" name="q4" value="d"> D. Its speed changes</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="b" data-explanation="Snell's law is n₁ sin θ₁ = n₂ sin θ₂.">
+   <p>5. Which equation represents Snell's law?</p>
+   <label><input type="radio" name="q5" value="a"> A. n₁ + θ₁ = n₂ + θ₂</label>
+   <label><input type="radio" name="q5" value="b"> B. n₁ sin θ₁ = n₂ sin θ₂</label>
+   <label><input type="radio" name="q5" value="c"> C. n₁ / θ₁ = n₂ / θ₂</label>
+   <label><input type="radio" name="q5" value="d"> D. n₁ cos θ₁ = n₂ cos θ₂</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="c" data-explanation="Total internal reflection occurs when light travels from higher refractive index to lower refractive index and the incidence angle exceeds the critical angle.">
+   <p>6. When does total internal reflection occur?</p>
+   <label><input type="radio" name="q6" value="a"> A. When light travels from low n to high n at any angle</label>
+   <label><input type="radio" name="q6" value="b"> B. When light is absorbed by a surface</label>
+   <label><input type="radio" name="q6" value="c"> C. When light travels from higher n to lower n and exceeds the critical angle</label>
+   <label><input type="radio" name="q6" value="d"> D. Whenever light passes through a lens</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="a" data-explanation="A convex lens converges parallel rays towards a principal focus.">
+   <p>7. What does a convex lens do to parallel incoming rays?</p>
+   <label><input type="radio" name="q7" value="a"> A. Converges them towards a focal point</label>
+   <label><input type="radio" name="q7" value="b"> B. Absorbs all the rays</label>
+   <label><input type="radio" name="q7" value="c"> C. Reflects them without refraction</label>
+   <label><input type="radio" name="q7" value="d"> D. Makes them diverge</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="d" data-explanation="Optical power P = 1/f. With f = 0.5 m, P = 2 dioptres.">
+   <p>8. A lens has a focal length of 0.5 m. What is its optical power?</p>
+   <label><input type="radio" name="q8" value="a"> A. 0.5 D</label>
+   <label><input type="radio" name="q8" value="b"> B. 1 D</label>
+   <label><input type="radio" name="q8" value="c"> C. 1.5 D</label>
+   <label><input type="radio" name="q8" value="d"> D. 2 D</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="b" data-explanation="Dispersion occurs because refractive index depends on wavelength. Different wavelengths are refracted by different amounts.">
+   <p>9. What causes dispersion of white light in a prism?</p>
+   <label><input type="radio" name="q9" value="a"> A. All wavelengths have exactly the same refractive index</label>
+   <label><input type="radio" name="q9" value="b"> B. Refractive index varies with wavelength</label>
+   <label><input type="radio" name="q9" value="c"> C. Light changes into sound</label>
+   <label><input type="radio" name="q9" value="d"> D. The prism produces new light energy</label>
+   <div class="feedback"></div>
+  </div>
+
+  <div class="quiz-question" data-answer="c" data-explanation="Optical fibres guide light mainly through total internal reflection at the core-cladding boundary.">
+   <p>10. What principle allows an optical fibre to guide light?</p>
+   <label><input type="radio" name="q10" value="a"> A. Diffuse reflection</label>
+   <label><input type="radio" name="q10" value="b"> B. Absorption</label>
+   <label><input type="radio" name="q10" value="c"> C. Total internal reflection</label>
+   <label><input type="radio" name="q10" value="d"> D. Thermal expansion</label>
+   <div class="feedback"></div>
+  </div>
+
+  <button type="button" onclick="submitQuiz()">Submit Answers</button>
+  <button type="button" onclick="resetQuiz()">Try Again</button>
+ </form>
+
+ <div id="result" aria-live="polite"></div>
+</section>
+
+<section>
+ <h2>15. References and Further Study</h2>
+ <ol>
+  <li>
+   EASA Part-66, Appendix I – Basic Knowledge Requirements,
+   Module 2: Physics.
+   <br>
+   <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules"
+      target="_blank" rel="noopener">EASA Easy Access Rules</a>
+  </li>
+  <li>
+   FAA Aviation Mechanic General, Airframe and Powerplant
+   Airman Certification Standards.
+   <br>
+   <a href="https://www.faa.gov/training_testing/testing/acs"
+      target="_blank" rel="noopener">FAA Aviation Mechanic ACS</a>
+  </li>
+  <li>
+   FAA Aviation Maintenance Technician Handbook – General.
+   <br>
+   <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      target="_blank" rel="noopener">FAA Aviation Handbooks</a>
+  </li>
+ </ol>
+ <div class="warning">
+  This is an independent educational resource. It is not an
+  EASA-approved or FAA-approved training course and does not
+  replace official regulatory material.
+  <br><br>
+  Đây là tài liệu học tập độc lập, không phải khóa đào tạo
+  được EASA hoặc FAA phê chuẩn và không thay thế tài liệu
+  chính thức của các cơ quan quản lý.
+ </div>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
-  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
-  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
-  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
-  <p><a href="../index.html">Home / Trang chủ</a></p>
+ AVIATION TRAINING BY BA VUONG
+ <br>
+ Aircraft Maintenance Knowledge and Training
 </footer>
 
 <script>
-const answers = {
-  q1: "b",
-  q2: "a",
-  q3: "c"
-};
+const questions = document.querySelectorAll(".quiz-question");
+const totalQuestions = questions.length;
 
-const explanations = {
-  q1: "Correct. The angle of incidence equals the angle of reflection. / Chính xác. Góc tới bằng góc phản xạ.",
-  q2: "Correct. Wave speed equals frequency multiplied by wavelength. / Chính xác. Tốc độ sóng bằng tần số nhân với bước sóng.",
-  q3: "Correct. Sound is a mechanical wave and requires a material medium. / Chính xác. Âm thanh là sóng cơ và cần môi trường vật chất để truyền."
-};
-
-function checkAnswers() {
-  let score = 0;
-  let unanswered = 0;
-
-  for (let i = 1; i <= 3; i++) {
-    const question = "q" + i;
-    const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
-    );
-    const feedback = document.getElementById("feedback" + i);
-
-    if (!selected) {
-      unanswered++;
-      feedback.innerHTML =
-        '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
-    } else if (selected.value === answers[question]) {
-      score++;
-      feedback.innerHTML =
-        '<p class="correct">Correct! ' + explanations[question] + '</p>';
-    } else {
-      feedback.innerHTML =
-        '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
-    }
-  }
-
-  const result = document.getElementById("result");
-  result.style.display = "block";
-
-  if (unanswered > 0) {
-    result.innerHTML =
-      "<strong>Please answer all questions.</strong><br>" +
-      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
-  } else {
-    result.innerHTML =
-      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
-      "<p>" + (score === 3
-        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
-        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
-      "</p>";
-  }
+function updateProgress(){
+ let answered = 0;
+ questions.forEach((question,index)=>{
+  const selected = document.querySelector(
+   'input[name="q'+(index+1)+'"]:checked'
+  );
+  if(selected) answered++;
+ });
+ document.getElementById("progress").style.width =
+  (answered/totalQuestions*100)+"%";
+ document.getElementById("progressText").textContent =
+  answered+" / "+totalQuestions+" questions answered";
 }
 
-function resetQuiz() {
-  document.getElementById("quizForm").reset();
+document.querySelectorAll("#quizForm input").forEach(input=>{
+ input.addEventListener("change",updateProgress);
+});
 
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("feedback" + i).innerHTML = "";
+function submitQuiz(){
+ let score = 0;
+ let answered = 0;
+
+ questions.forEach((question,index)=>{
+  const number = index+1;
+  const selected = document.querySelector(
+   'input[name="q'+number+'"]:checked'
+  );
+  const correct = question.dataset.answer;
+  const feedback = question.querySelector(".feedback");
+
+  if(!selected){
+   feedback.textContent =
+    "Not answered. "+question.dataset.explanation;
+   feedback.className = "feedback incorrect";
+   return;
   }
 
-  document.getElementById("result").style.display = "none";
+  answered++;
+
+  if(selected.value===correct){
+   score++;
+   feedback.textContent =
+    "Correct! "+question.dataset.explanation;
+   feedback.className = "feedback correct";
+  }else{
+   feedback.textContent =
+    "Incorrect. Correct answer: "+correct.toUpperCase()+". "+
+    question.dataset.explanation;
+   feedback.className = "feedback incorrect";
+  }
+ });
+
+ const percentage = Math.round(score/totalQuestions*100);
+ const result = document.getElementById("result");
+ result.style.display = "block";
+
+ const message = percentage>=75
+  ? "Good result! You have achieved the practice benchmark."
+  : "Please review the lesson and try again.";
+
+ result.innerHTML =
+  "<h3>Assessment Result</h3>"+
+  "<p><strong>Score: "+score+" / "+totalQuestions+"</strong></p>"+
+  "<p><strong>Percentage: "+percentage+"%</strong></p>"+
+  "<p>"+message+"</p>"+
+  "<p>Questions answered: "+answered+" / "+totalQuestions+"</p>"+
+  "<small>The 75% benchmark is for practice only. It is not an official EASA or FAA pass mark.</small>";
+
+ result.scrollIntoView({behavior:"smooth",block:"center"});
 }
+
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+
+ questions.forEach(question=>{
+  const feedback = question.querySelector(".feedback");
+  feedback.textContent = "";
+  feedback.className = "feedback";
+ });
+
+ document.getElementById("result").style.display = "none";
+ updateProgress();
+
+ document.getElementById("quizForm").scrollIntoView({
+  behavior:"smooth",block:"start"
+ });
+}
+
+updateProgress();
 </script>
-
 </body>
 </html>
