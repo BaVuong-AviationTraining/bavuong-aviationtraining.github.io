@@ -4,460 +4,526 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 - Formula Summary | Aviation Training by Ba Vuong</title>
-
+<title>Module 2 Formula Summary | Aviation Training by Ba Vuong</title>
 <style>
-:root {
-  --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --border: #d6e3ef;
+:root{
+ --navy:#102b4e;--blue:#2878c8;--light:#eaf4fc;
+ --white:#fff;--text:#243447;--muted:#607286;
+ --border:#d7e3ef;--green:#198754;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f7fb;
-  color: var(--text);
-  line-height: 1.65;
-}
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 20px;
-  text-align: center;
-}
-header h1 { margin: 0 0 8px; }
-header p { margin: 0; color: #dcecff; }
-.container {
-  max-width: 1050px;
-  margin: 28px auto;
-  padding: 0 18px;
-}
-.navigation { margin-bottom: 20px; }
-.navigation a {
-  color: var(--blue);
-  text-decoration: none;
-  font-weight: bold;
-}
-.intro, .formula-card, .notice {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-h2 {
-  color: var(--navy);
-  border-bottom: 2px solid var(--blue);
-  padding-bottom: 8px;
-  margin-top: 0;
-}
-h3 { color: var(--blue); margin-top: 0; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 12px;
-  font-size: 14px;
-}
-th, td {
-  border: 1px solid var(--border);
-  padding: 11px;
-  text-align: left;
-  vertical-align: top;
-}
-th {
-  background: var(--navy);
-  color: white;
-}
-tr:nth-child(even) { background: #f4f8fc; }
-.formula {
-  font-family: "Courier New", monospace;
-  font-size: 16px;
-  font-weight: bold;
-  color: var(--navy);
-  white-space: nowrap;
-}
-.note {
-  background: var(--light);
-  border-left: 4px solid var(--blue);
-  padding: 12px 15px;
-  margin-top: 14px;
-  border-radius: 5px;
-}
-.back-link {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  margin: 10px 0;
-}
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 18px;
-  margin-top: 35px;
-  font-size: 13px;
-}
-@media (max-width: 650px) {
-  table { font-size: 12px; }
-  th, td { padding: 7px; }
-  .formula { font-size: 13px; }
-  .container { padding: 0 12px; }
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--text);font-family:Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,var(--navy),#1d568b);color:white;text-align:center;padding:32px 16px}
+header h1{margin:0 0 8px;font-size:28px}
+.container{max-width:1050px;margin:25px auto;padding:0 16px}
+nav,section{background:white;border:1px solid var(--border);border-radius:11px;margin-bottom:19px;padding:20px}
+nav a{color:var(--blue);font-weight:bold;text-decoration:none;margin-right:15px}
+h2{color:var(--navy);border-bottom:2px solid var(--light);padding-bottom:8px}
+h3{color:#1d568b;margin-top:24px}
+h4{color:var(--navy);margin-bottom:5px}
+.vi{color:var(--muted)}
+.formula{background:#f0f6fc;border:1px solid #cfe1f2;border-left:4px solid var(--blue);border-radius:7px;padding:12px 15px;margin:12px 0;color:var(--navy)}
+.eq{font-size:19px;font-weight:bold;overflow-wrap:anywhere}
+.meaning{font-size:14px;color:var(--muted);margin-top:5px}
+.example{background:#fffaf0;border-left:4px solid #e4a63b;padding:12px 15px;margin:13px 0}
+.note{background:#fff8e8;border:1px solid #f0d99f;border-radius:8px;padding:13px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top}
+th{background:var(--light);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid>div{background:#f8fbfe;border:1px solid var(--border);border-radius:8px;padding:13px}
+.tag{display:inline-block;background:var(--light);color:var(--navy);padding:4px 10px;border-radius:20px;font-size:13px;margin:3px}
+button{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{background:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){
+ header h1{font-size:23px}
+ section,nav{padding:15px}
+ table{font-size:13px}
+ th,td{padding:6px}
+ .eq{font-size:17px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>MODULE 2 – PHYSICS</h1>
-  <p>Formula Summary | Bảng tổng hợp công thức</p>
-  <p>Aviation Training by Ba Vuong</p>
+<h1>MODULE 2 – PHYSICS</h1>
+<p><strong>FORMULA SUMMARY – BẢNG TỔNG HỢP CÔNG THỨC</strong></p>
+<p>Basic Aircraft Maintenance B1 / B2</p>
+<p>AVIATION TRAINING BY BA VUONG</p>
 </header>
 
 <div class="container">
 
-  <div class="navigation">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-  </div>
+<nav>
+<a href="../module-2.html">← Back to Module 2</a>
+<a href="lesson-2-1.html">Lesson 2.1</a>
+<a href="lesson-2-2.html">Lesson 2.2</a>
+<a href="lesson-2-3.html">Lesson 2.3</a>
+<a href="lesson-2-4.html">Lesson 2.4</a>
+<a href="lesson-2-5.html">Lesson 2.5</a>
+<a href="lesson-2-6.html">Lesson 2.6</a>
+</nav>
 
-  <section class="intro">
-    <h2>How to Use This Summary / Hướng dẫn sử dụng</h2>
-    <p>
-      This page summarizes the main physics formulas introduced in Module 2.
-      It is designed as a quick revision reference for Basic Aircraft Maintenance students.
-    </p>
-    <p>
-      Trang này tổng hợp các công thức vật lý chính trong Module 2,
-      hỗ trợ học viên ôn tập nhanh kiến thức cơ bản về bảo dưỡng tàu bay.
-    </p>
-    <div class="note">
-      <strong>Study tip / Mẹo học tập:</strong>
-      Understand the meaning of each symbol, its unit and the conditions
-      under which a formula can be used. Do not memorize formulas without understanding them.
-    </div>
-  </section>
+<section>
+<h2>How to Use This Formula Summary – Hướng dẫn sử dụng</h2>
+<p>This reference summarizes important basic physics equations covered in Module 2. It is intended for learning, revision and basic calculations.</p>
+<p class="vi">Tài liệu này tổng hợp các công thức Vật lý cơ bản quan trọng trong Module 2, phục vụ học tập, ôn tập và thực hiện các phép tính cơ bản.</p>
+<div class="note">
+<strong>Important:</strong> Always check units, assumptions and applicable conditions before using an equation. These formulas do not replace approved aircraft maintenance data or engineering instructions.
+<p class="vi"><strong>Lưu ý:</strong> Luôn kiểm tra đơn vị, giả thiết và điều kiện áp dụng trước khi sử dụng công thức. Các công thức này không thay thế dữ liệu bảo dưỡng tàu bay được phê chuẩn hoặc hướng dẫn kỹ thuật.</p>
+</div>
+<div class="grid">
+<div><h4>Module 2.1</h4><p>Matter – Vật chất</p></div>
+<div><h4>Module 2.2</h4><p>Mechanics – Cơ học</p></div>
+<div><h4>Module 2.3</h4><p>Fluid Dynamics – Động lực học chất lưu</p></div>
+<div><h4>Module 2.4</h4><p>Thermodynamics – Nhiệt động lực học</p></div>
+<div><h4>Module 2.5</h4><p>Optics – Quang học</p></div>
+<div><h4>Module 2.6</h4><p>Wave Motion and Sound – Sóng và âm thanh</p></div>
+</div>
+</section>
 
-  <!-- 2.1 MATTER -->
-  <section class="formula-card">
-    <h2>2.1 Matter – Vật chất</h2>
-    <table>
-      <tr>
-        <th>Quantity / Đại lượng</th>
-        <th>Formula / Công thức</th>
-        <th>Symbols and Units / Ký hiệu và đơn vị</th>
-      </tr>
-      <tr>
-        <td>Density / Khối lượng riêng</td>
-        <td class="formula">ρ = m / V</td>
-        <td>
-          ρ: density (kg/m³)<br>
-          m: mass (kg)<br>
-          V: volume (m³)
-        </td>
-      </tr>
-      <tr>
-        <td>Mass / Khối lượng</td>
-        <td class="formula">m = ρ × V</td>
-        <td>kg</td>
-      </tr>
-      <tr>
-        <td>Volume / Thể tích</td>
-        <td class="formula">V = m / ρ</td>
-        <td>m³</td>
-      </tr>
-    </table>
-    <div class="note">
-      <strong>Aircraft application / Ứng dụng hàng không:</strong>
-      Density is important when considering fuel, oil, hydraulic fluid and material properties.
-      <br>
-      Khối lượng riêng có ý nghĩa khi xem xét nhiên liệu, dầu, chất lỏng thủy lực và đặc tính vật liệu.
-    </div>
-  </section>
+<section>
+<h2>1. Matter – Vật chất</h2>
+<h3>1.1 Density – Khối lượng riêng</h3>
+<div class="formula">
+<div class="eq">ρ = m / V</div>
+<div class="meaning">ρ = density (kg/m³); m = mass (kg); V = volume (m³).</div>
+<p class="vi">ρ = khối lượng riêng; m = khối lượng; V = thể tích.</p>
+</div>
+<div class="example">
+<strong>Example:</strong> A component has a mass of 12 kg and a volume of 0.004 m³.<br>
+ρ = 12 / 0.004 = <strong>3,000 kg/m³</strong>.
+<p class="vi">Một chi tiết có khối lượng 12 kg và thể tích 0,004 m³. Khối lượng riêng là 3.000 kg/m³.</p>
+</div>
 
-  <!-- 2.2 MECHANICS -->
-  <section class="formula-card">
-    <h2>2.2 Mechanics – Cơ học</h2>
-    <table>
-      <tr>
-        <th>Quantity / Đại lượng</th>
-        <th>Formula / Công thức</th>
-        <th>Symbols and Units / Ký hiệu và đơn vị</th>
-      </tr>
-      <tr>
-        <td>Speed / Tốc độ</td>
-        <td class="formula">v = s / t</td>
-        <td>v: m/s; s: m; t: s</td>
-      </tr>
-      <tr>
-        <td>Acceleration / Gia tốc</td>
-        <td class="formula">a = (v - u) / t</td>
-        <td>
-          a: m/s²; v: final velocity (m/s);
-          u: initial velocity (m/s); t: s
-        </td>
-      </tr>
-      <tr>
-        <td>Newton's Second Law / Định luật II Newton</td>
-        <td class="formula">F = m × a</td>
-        <td>F: force (N); m: kg; a: m/s²</td>
-      </tr>
-      <tr>
-        <td>Weight / Trọng lượng</td>
-        <td class="formula">W = m × g</td>
-        <td>
-          W: weight (N); m: kg;
-          g: gravitational acceleration (m/s²)
-        </td>
-      </tr>
-      <tr>
-        <td>Work / Công cơ học</td>
-        <td class="formula">Work = F × d</td>
-        <td>F: force (N); d: displacement (m). Force acts along displacement.</td>
-      </tr>
-      <tr>
-        <td>Kinetic Energy / Động năng</td>
-        <td class="formula">KE = ½ × m × v²</td>
-        <td>KE: joule (J); m: kg; v: m/s</td>
-      </tr>
-      <tr>
-        <td>Potential Energy / Thế năng</td>
-        <td class="formula">PE = m × g × h</td>
-        <td>PE: J; m: kg; g: m/s²; h: m</td>
-      </tr>
-      <tr>
-        <td>Power / Công suất</td>
-        <td class="formula">P = Work / t</td>
-        <td>P: watt (W); Work: joule (J); t: second (s)</td>
-      </tr>
-      <tr>
-        <td>Moment / Mô men lực</td>
-        <td class="formula">M = F × d</td>
-        <td>
-          M: N·m; F: force (N);
-          d: perpendicular distance from pivot (m)
-        </td>
-      </tr>
-    </table>
-    <div class="note">
-      <strong>Important / Lưu ý:</strong>
-      Moment depends on the perpendicular distance from the pivot to the force's line of action.
-      <br>
-      Mô men lực phụ thuộc vào khoảng cách vuông góc từ điểm tựa đến đường tác dụng của lực.
-    </div>
-  </section>
+<h3>1.2 Specific Gravity – Tỷ trọng</h3>
+<div class="formula">
+<div class="eq">SG = ρ substance / ρ reference</div>
+<p class="vi">Tỷ trọng bằng khối lượng riêng của chất chia cho khối lượng riêng của chất tham chiếu.</p>
+</div>
+<p>For liquids, water is commonly used as the reference substance. Specific gravity is dimensionless.</p>
+<p class="vi">Đối với chất lỏng, nước thường được sử dụng làm chất tham chiếu. Tỷ trọng không có đơn vị.</p>
 
-  <!-- 2.3 FLUID DYNAMICS -->
-  <section class="formula-card">
-    <h2>2.3 Fluid Dynamics – Động lực học chất lưu</h2>
-    <table>
-      <tr>
-        <th>Quantity / Đại lượng</th>
-        <th>Formula / Công thức</th>
-        <th>Symbols and Units / Ký hiệu và đơn vị</th>
-      </tr>
-      <tr>
-        <td>Pressure / Áp suất</td>
-        <td class="formula">P = F / A</td>
-        <td>P: pascal (Pa); F: N; A: m²</td>
-      </tr>
-      <tr>
-        <td>Hydrostatic Pressure Difference / Độ chênh áp suất thủy tĩnh</td>
-        <td class="formula">ΔP = ρ × g × h</td>
-        <td>ρ: kg/m³; g: m/s²; h: m; ΔP: Pa</td>
-      </tr>
-      <tr>
-        <td>Pascal's Principle / Nguyên lý Pascal</td>
-        <td class="formula">F₁ / A₁ = F₂ / A₂</td>
-        <td>F: N; A: m²</td>
-      </tr>
-      <tr>
-        <td>Volume Flow Rate / Lưu lượng thể tích</td>
-        <td class="formula">Q = A × v</td>
-        <td>Q: m³/s; A: m²; v: m/s</td>
-      </tr>
-      <tr>
-        <td>Continuity Equation / Phương trình liên tục</td>
-        <td class="formula">A₁v₁ = A₂v₂</td>
-        <td>For steady, incompressible flow in a stream tube.</td>
-      </tr>
-      <tr>
-        <td>Bernoulli's Equation / Phương trình Bernoulli</td>
-        <td class="formula">P + ½ρv² + ρgh = constant</td>
-        <td>
-          P: Pa; ρ: kg/m³; v: m/s;
-          g: m/s²; h: m
-        </td>
-      </tr>
-    </table>
-    <div class="note">
-      <strong>Important / Lưu ý:</strong>
-      Bernoulli's equation is applied under idealized flow assumptions,
-      such as steady, incompressible and negligible-viscosity flow along a streamline.
-      <br>
-      Phương trình Bernoulli được áp dụng với các giả thiết dòng chảy lý tưởng,
-      ví dụ dòng ổn định, không nén được và ảnh hưởng độ nhớt không đáng kể dọc theo đường dòng.
-    </div>
-  </section>
+<h3>1.3 Weight – Trọng lượng</h3>
+<div class="formula">
+<div class="eq">W = m × g</div>
+<div class="meaning">W = weight (N); m = mass (kg); g = gravitational acceleration (m/s²).</div>
+<p class="vi">W = trọng lượng; m = khối lượng; g = gia tốc trọng trường.</p>
+</div>
+<div class="note">Near the Earth's surface, g is approximately 9.81 m/s². Mass and weight are different physical quantities.</div>
+</section>
 
-  <!-- 2.4 THERMODYNAMICS -->
-  <section class="formula-card">
-    <h2>2.4 Thermodynamics – Nhiệt động lực học</h2>
-    <table>
-      <tr>
-        <th>Quantity / Đại lượng</th>
-        <th>Formula / Công thức</th>
-        <th>Symbols and Units / Ký hiệu và đơn vị</th>
-      </tr>
-      <tr>
-        <td>Temperature Conversion / Chuyển đổi nhiệt độ</td>
-        <td class="formula">T(K) = θ(°C) + 273.15</td>
-        <td>T: Kelvin; θ: degrees Celsius</td>
-      </tr>
-      <tr>
-        <td>Heat Energy / Nhiệt lượng</td>
-        <td class="formula">Q = m × c × ΔT</td>
-        <td>
-          Q: J; m: kg; c: J/(kg·K);
-          ΔT: K or °C temperature difference
-        </td>
-      </tr>
-      <tr>
-        <td>Thermal Expansion / Sự giãn nở nhiệt</td>
-        <td class="formula">ΔL = α × L₀ × ΔT</td>
-        <td>
-          ΔL: m; α: 1/K; L₀: original length (m);
-          ΔT: temperature change
-        </td>
-      </tr>
-      <tr>
-        <td>Boyle's Law / Định luật Boyle</td>
-        <td class="formula">P₁V₁ = P₂V₂</td>
-        <td>Constant temperature / Nhiệt độ không đổi</td>
-      </tr>
-      <tr>
-        <td>Charles's Law / Định luật Charles</td>
-        <td class="formula">V₁/T₁ = V₂/T₂</td>
-        <td>Constant pressure / Áp suất không đổi</td>
-      </tr>
-      <tr>
-        <td>Pressure Law / Định luật áp suất</td>
-        <td class="formula">P₁/T₁ = P₂/T₂</td>
-        <td>Constant volume / Thể tích không đổi</td>
-      </tr>
-      <tr>
-        <td>Ideal Gas Equation / Phương trình khí lý tưởng</td>
-        <td class="formula">PV = nRT</td>
-        <td>
-          P: Pa; V: m³; n: mol; R: 8.314 J/(mol·K);
-          T: K
-        </td>
-      </tr>
-    </table>
-    <div class="note">
-      <strong>Critical reminder / Lưu ý quan trọng:</strong>
-      Gas-law calculations require absolute temperature (Kelvin).
-      Pressure must be absolute pressure, not gauge pressure.
-      <br>
-      Khi tính toán theo định luật chất khí, phải sử dụng nhiệt độ tuyệt đối (Kelvin)
-      và áp suất tuyệt đối, không sử dụng trực tiếp áp suất dư (gauge pressure).
-    </div>
-  </section>
+<section>
+<h2>2. Mechanics – Cơ học</h2>
+<h3>2.1 Speed and Velocity – Tốc độ và vận tốc</h3>
+<div class="formula">
+<div class="eq">Speed = Distance / Time</div>
+<div class="eq">v = s / t</div>
+<p class="vi">Tốc độ bằng quãng đường chia cho thời gian.</p>
+</div>
 
-  <!-- 2.5 OPTICS AND WAVES -->
-  <section class="formula-card">
-    <h2>2.5 Optics and Waves – Quang học và sóng</h2>
-    <table>
-      <tr>
-        <th>Quantity / Đại lượng</th>
-        <th>Formula / Công thức</th>
-        <th>Symbols and Units / Ký hiệu và đơn vị</th>
-      </tr>
-      <tr>
-        <td>Speed of Light / Tốc độ ánh sáng trong chân không</td>
-        <td class="formula">c ≈ 3 × 10⁸ m/s</td>
-        <td>c: speed of light (m/s)</td>
-      </tr>
-      <tr>
-        <td>Refractive Index / Chiết suất</td>
-        <td class="formula">n = c / v</td>
-        <td>n: refractive index; c and v: m/s</td>
-      </tr>
-      <tr>
-        <td>Law of Reflection / Định luật phản xạ</td>
-        <td class="formula">i = r</td>
-        <td>
-          i: angle of incidence;
-          r: angle of reflection
-        </td>
-      </tr>
-      <tr>
-        <td>Snell's Law / Định luật Snell</td>
-        <td class="formula">n₁ sin θ₁ = n₂ sin θ₂</td>
-        <td>
-          n₁, n₂: refractive indices;
-          θ₁, θ₂: angles measured from the normal
-        </td>
-      </tr>
-      <tr>
-        <td>Wave Equation / Phương trình sóng</td>
-        <td class="formula">v = f × λ</td>
-        <td>v: m/s; f: Hz; λ: wavelength (m)</td>
-      </tr>
-      <tr>
-        <td>Frequency and Period / Tần số và chu kỳ</td>
-        <td class="formula">f = 1 / T</td>
-        <td>f: Hz; T: period (s)</td>
-      </tr>
-    </table>
-    <div class="note">
-      <strong>Aircraft application / Ứng dụng hàng không:</strong>
-      These principles help explain optical instruments, displays, communication,
-      sensors and ultrasonic inspection.
-      <br>
-      Các nguyên lý này giúp giải thích hoạt động của thiết bị quang học,
-      màn hình hiển thị, hệ thống thông tin, cảm biến và kiểm tra siêu âm.
-    </div>
-  </section>
+<h3>2.2 Acceleration – Gia tốc</h3>
+<div class="formula">
+<div class="eq">a = (v - u) / t</div>
+<div class="meaning">u = initial velocity; v = final velocity; t = time.</div>
+<p class="vi">a = gia tốc; u = vận tốc ban đầu; v = vận tốc cuối; t = thời gian.</p>
+</div>
 
-  <section class="notice">
-    <h2>Final Revision Checklist / Danh sách ôn tập</h2>
-    <ul>
-      <li>Understand each formula and its physical meaning.</li>
-      <li>Identify all symbols and their SI units.</li>
-      <li>Convert units correctly before calculations.</li>
-      <li>Check the assumptions and limitations of each formula.</li>
-      <li>Practice applying formulas to simple aircraft-related examples.</li>
-    </ul>
-    <ul>
-      <li>Hiểu ý nghĩa vật lý của từng công thức.</li>
-      <li>Xác định đúng các ký hiệu và đơn vị SI.</li>
-      <li>Chuyển đổi đơn vị chính xác trước khi tính toán.</li>
-      <li>Kiểm tra các giả thiết và giới hạn áp dụng.</li>
-      <li>Luyện tập áp dụng công thức qua các ví dụ liên quan đến tàu bay.</li>
-    </ul>
-    <p><strong>Remember:</strong> Understanding is more important than memorization.</p>
-    <p><strong>Hãy nhớ:</strong> Hiểu bản chất quan trọng hơn học thuộc lòng.</p>
-  </section>
+<h3>2.3 Newton's Second Law – Định luật II Newton</h3>
+<div class="formula">
+<div class="eq">F = m × a</div>
+<div class="meaning">F = force (N); m = mass (kg); a = acceleration (m/s²).</div>
+<p class="vi">Lực bằng khối lượng nhân gia tốc.</p>
+</div>
 
-  <a class="back-link" href="../module-2.html">← Back to Module 2</a>
+<h3>2.4 Moment of a Force – Mô men lực</h3>
+<div class="formula">
+<div class="eq">M = F × d</div>
+<div class="meaning">d = perpendicular distance from pivot to line of action of force (m).</div>
+<p class="vi">Mô men bằng lực nhân cánh tay đòn vuông góc.</p>
+</div>
+<div class="example">
+<strong>Example:</strong> A force of 40 N acts perpendicular to a lever at a distance of 0.25 m from the pivot.<br>
+M = 40 × 0.25 = <strong>10 N·m</strong>.
+<p class="vi">Lực 40 N tác dụng vuông góc với đòn bẩy, cách điểm tựa 0,25 m. Mô men bằng 10 N·m.</p>
+</div>
+
+<h3>2.5 Work – Công cơ học</h3>
+<div class="formula">
+<div class="eq">Work = F × s × cos θ</div>
+<div class="meaning">F = force (N); s = displacement (m); θ = angle between force and displacement.</div>
+<p class="vi">Công bằng lực nhân độ dịch chuyển nhân cos góc giữa lực và hướng dịch chuyển.</p>
+</div>
+<p>For a constant force acting in the direction of displacement: Work = F × s.</p>
+
+<h3>2.6 Power – Công suất</h3>
+<div class="formula">
+<div class="eq">P = Work / Time</div>
+<div class="eq">P = E / t</div>
+<p class="vi">Công suất là công hoặc năng lượng truyền trong một đơn vị thời gian.</p>
+</div>
+
+<h3>2.7 Kinetic Energy – Động năng</h3>
+<div class="formula">
+<div class="eq">KE = ½ m v²</div>
+<p class="vi">Động năng của vật chuyển động.</p>
+</div>
+
+<h3>2.8 Gravitational Potential Energy – Thế năng trọng trường</h3>
+<div class="formula">
+<div class="eq">PE = m g h</div>
+<p class="vi">Thế năng trọng trường so với mốc độ cao đã chọn.</p>
+</div>
+
+<h3>2.9 Momentum – Động lượng</h3>
+<div class="formula">
+<div class="eq">p = m × v</div>
+<p class="vi">Động lượng bằng khối lượng nhân vận tốc.</p>
+</div>
+
+<h3>2.10 Friction – Lực ma sát</h3>
+<div class="formula">
+<div class="eq">F = μ × N</div>
+<div class="meaning">μ = coefficient of friction; N = normal reaction force (N).</div>
+<p class="vi">Trong mô hình ma sát khô cơ bản, lực ma sát giới hạn hoặc trượt được tính theo hệ số ma sát và phản lực pháp tuyến tương ứng.</p>
+</div>
+<div class="note">The friction equation is a simplified model. The coefficient depends on the contacting materials and conditions.</div>
+</section>
+
+<section>
+<h2>3. Fluid Dynamics – Động lực học chất lưu</h2>
+<h3>3.1 Pressure – Áp suất</h3>
+<div class="formula">
+<div class="eq">p = F / A</div>
+<div class="meaning">p = pressure (Pa); F = force (N); A = area (m²).</div>
+<p class="vi">Áp suất bằng lực tác dụng vuông góc chia cho diện tích.</p>
+</div>
+
+<h3>3.2 Hydrostatic Pressure – Áp suất thủy tĩnh</h3>
+<div class="formula">
+<div class="eq">p = ρ g h</div>
+<p class="vi">Áp suất do cột chất lỏng gây ra tại độ sâu h, tính theo áp suất tương đối so với mặt thoáng.</p>
+</div>
+
+<h3>3.3 Pascal's Principle – Định luật Pascal</h3>
+<div class="formula">
+<div class="eq">F₁ / A₁ = F₂ / A₂</div>
+<p class="vi">Trong hệ thủy lực lý tưởng, áp suất tác dụng lên chất lỏng kín được truyền đồng đều.</p>
+</div>
+<div class="example">
+<strong>Example:</strong> A hydraulic system has a small piston area of 0.01 m² and a large piston area of 0.1 m². An input force of 100 N is applied to the small piston.<br>
+F₂ = 100 × (0.1 / 0.01) = <strong>1,000 N</strong>.
+<p class="vi">Hệ thống có diện tích piston nhỏ 0,01 m² và piston lớn 0,1 m². Lực đầu vào 100 N tạo lực lý tưởng 1.000 N tại piston lớn.</p>
+</div>
+
+<h3>3.4 Buoyancy – Lực đẩy nổi</h3>
+<div class="formula">
+<div class="eq">Fᵦ = ρ fluid × g × V displaced</div>
+<p class="vi">Lực đẩy nổi bằng trọng lượng phần chất lỏng bị vật chiếm chỗ.</p>
+</div>
+
+<h3>3.5 Volume Flow Rate – Lưu lượng thể tích</h3>
+<div class="formula">
+<div class="eq">Q = V / t</div>
+<div class="eq">Q = A × v</div>
+<div class="meaning">Q = volume flow rate (m³/s); A = cross-sectional area (m²); v = average flow velocity (m/s).</div>
+</div>
+
+<h3>3.6 Continuity Equation – Phương trình liên tục</h3>
+<div class="formula">
+<div class="eq">A₁v₁ = A₂v₂</div>
+<p class="vi">Áp dụng cho dòng chảy ổn định, chất lỏng không nén được qua ống dẫn.</p>
+</div>
+<p>For a compressible fluid in steady one-dimensional flow:</p>
+<div class="formula">
+<div class="eq">ρ₁ A₁ v₁ = ρ₂ A₂ v₂</div>
+</div>
+
+<h3>3.7 Bernoulli's Equation – Phương trình Bernoulli</h3>
+<div class="formula">
+<div class="eq">p + ½ρv² + ρgh = constant</div>
+<div class="meaning">Static pressure + dynamic pressure + gravitational pressure term.</div>
+<p class="vi">Tổng các thành phần áp suất tĩnh, động và do độ cao không đổi dọc theo một đường dòng trong điều kiện áp dụng.</p>
+</div>
+<div class="note">
+<strong>Conditions:</strong> The basic Bernoulli equation assumes steady, incompressible, inviscid flow along a streamline, with no energy added or removed between the points considered.
+<p class="vi"><strong>Điều kiện:</strong> Phương trình Bernoulli cơ bản giả thiết dòng chảy ổn định, không nén được, không nhớt dọc theo đường dòng và không có năng lượng được bổ sung hoặc lấy đi giữa các điểm xét.</p>
+</div>
+
+<h3>3.8 Dynamic Pressure – Áp suất động</h3>
+<div class="formula">
+<div class="eq">q = ½ρv²</div>
+<p class="vi">Áp suất động trong mô hình dòng chảy cơ bản.</p>
+</div>
+</section>
+
+<section>
+<h2>4. Thermodynamics – Nhiệt động lực học</h2>
+<h3>4.1 Temperature Conversion – Chuyển đổi nhiệt độ</h3>
+<div class="formula">
+<div class="eq">K = °C + 273.15</div>
+<div class="eq">°F = (°C × 9/5) + 32</div>
+<div class="eq">°C = (°F - 32) × 5/9</div>
+</div>
+<div class="note">Gas law calculations require absolute temperature in Kelvin, not Celsius.</div>
+
+<h3>4.2 Thermal Expansion – Sự giãn nở nhiệt</h3>
+<div class="formula">
+<div class="eq">ΔL = α L₀ ΔT</div>
+<div class="meaning">α = coefficient of linear expansion (1/K).</div>
+<p class="vi">Độ tăng chiều dài bằng hệ số giãn nở dài nhân chiều dài ban đầu và độ thay đổi nhiệt độ.</p>
+</div>
+
+<h3>4.3 Heat Energy – Nhiệt lượng</h3>
+<div class="formula">
+<div class="eq">Q = m c ΔT</div>
+<div class="meaning">Q = heat energy (J); m = mass (kg); c = specific heat capacity (J/kg·K).</div>
+<p class="vi">Nhiệt lượng làm thay đổi nhiệt độ bằng khối lượng nhân nhiệt dung riêng và độ thay đổi nhiệt độ.</p>
+</div>
+
+<h3>4.4 Latent Heat – Nhiệt ẩn</h3>
+<div class="formula">
+<div class="eq">Q = m L</div>
+<div class="meaning">L = specific latent heat (J/kg).</div>
+<p class="vi">Nhiệt lượng cần thiết cho sự chuyển thể ở điều kiện áp dụng, không làm thay đổi nhiệt độ trong quá trình chuyển thể lý tưởng.</p>
+</div>
+
+<h3>4.5 Heat Transfer – Truyền nhiệt</h3>
+<div class="grid">
+<div>
+<h4>Conduction – Dẫn nhiệt</h4>
+<div class="eq">Q/t = k A ΔT / L</div>
+<p class="vi">Dẫn nhiệt qua lớp vật liệu phẳng đồng nhất trong mô hình cơ bản.</p>
+</div>
+<div>
+<h4>Convection – Đối lưu</h4>
+<div class="eq">Q/t = h A ΔT</div>
+<p class="vi">Truyền nhiệt đối lưu theo mô hình hệ số truyền nhiệt h.</p>
+</div>
+<div>
+<h4>Radiation – Bức xạ</h4>
+<div class="eq">P = ε σ A T⁴</div>
+<p class="vi">Công suất bức xạ nhiệt của bề mặt lý tưởng hóa; T tính bằng Kelvin.</p>
+</div>
+</div>
+
+<h3>4.6 Boyle's Law – Định luật Boyle</h3>
+<div class="formula">
+<div class="eq">P₁V₁ = P₂V₂</div>
+<p class="vi">Áp dụng cho một lượng khí xác định ở nhiệt độ không đổi.</p>
+</div>
+
+<h3>4.7 Charles's Law – Định luật Charles</h3>
+<div class="formula">
+<div class="eq">V₁/T₁ = V₂/T₂</div>
+<p class="vi">Áp dụng ở áp suất không đổi; nhiệt độ phải tính bằng Kelvin.</p>
+</div>
+
+<h3>4.8 Pressure Law – Định luật áp suất</h3>
+<div class="formula">
+<div class="eq">P₁/T₁ = P₂/T₂</div>
+<p class="vi">Áp dụng ở thể tích không đổi; nhiệt độ phải tính bằng Kelvin.</p>
+</div>
+
+<h3>4.9 Combined Gas Law – Phương trình khí kết hợp</h3>
+<div class="formula">
+<div class="eq">P₁V₁/T₁ = P₂V₂/T₂</div>
+<p class="vi">Áp dụng cho cùng một lượng khí với các trạng thái cân bằng phù hợp.</p>
+</div>
+
+<h3>4.10 Ideal Gas Equation – Phương trình khí lý tưởng</h3>
+<div class="formula">
+<div class="eq">PV = nRT</div>
+<div class="meaning">P = absolute pressure (Pa); V = volume (m³); n = amount of substance (mol); R = gas constant; T = absolute temperature (K).</div>
+</div>
+
+<h3>4.11 First Law of Thermodynamics – Định luật I nhiệt động lực học</h3>
+<div class="formula">
+<div class="eq">ΔU = Q - W</div>
+<p class="vi">Độ thay đổi nội năng bằng nhiệt truyền vào hệ trừ công do hệ thực hiện.</p>
+</div>
+<div class="note">In this convention, Q is positive when heat enters the system and W is positive when work is done by the system.</div>
+</section>
+
+<section>
+<h2>5. Optics – Quang học</h2>
+<h3>5.1 Speed of Light – Vận tốc ánh sáng</h3>
+<div class="formula">
+<div class="eq">c = f λ</div>
+<div class="meaning">c = speed of light in vacuum (approximately 3 × 10⁸ m/s).</div>
+</div>
+
+<h3>5.2 Refractive Index – Chiết suất</h3>
+<div class="formula">
+<div class="eq">n = c / v</div>
+<p class="vi">Chiết suất bằng vận tốc ánh sáng trong chân không chia cho vận tốc ánh sáng trong môi trường.</p>
+</div>
+
+<h3>5.3 Snell's Law – Định luật Snell</h3>
+<div class="formula">
+<div class="eq">n₁ sin θ₁ = n₂ sin θ₂</div>
+<p class="vi">Liên hệ góc tới và góc khúc xạ; các góc đo so với pháp tuyến.</p>
+</div>
+
+<h3>5.4 Critical Angle – Góc giới hạn</h3>
+<div class="formula">
+<div class="eq">sin θc = n₂ / n₁</div>
+<p>For n₁ greater than n₂, with light travelling from the optically denser medium towards the less optically dense medium.</p>
+<p class="vi">Áp dụng khi ánh sáng truyền từ môi trường có chiết suất lớn sang môi trường có chiết suất nhỏ hơn.</p>
+</div>
+
+<h3>5.5 Law of Reflection – Định luật phản xạ</h3>
+<div class="formula">
+<div class="eq">Angle of incidence = Angle of reflection</div>
+<div class="eq">θᵢ = θᵣ</div>
+</div>
+
+<h3>5.6 Thin Lens Equation – Công thức thấu kính mỏng</h3>
+<div class="formula">
+<div class="eq">1/f = 1/u + 1/v</div>
+<div class="meaning">f = focal length; u = object distance; v = image distance.</div>
+<p class="vi">f = tiêu cự; u = khoảng cách vật; v = khoảng cách ảnh.</p>
+</div>
+
+<h3>5.7 Magnification – Độ phóng đại</h3>
+<div class="formula">
+<div class="eq">|m| = |v/u| = |image height / object height|</div>
+<p class="vi">Độ lớn độ phóng đại bằng tỷ số khoảng cách ảnh/vật hoặc chiều cao ảnh/vật. Dấu của độ phóng đại phụ thuộc quy ước dấu được sử dụng.</p>
+</div>
+</section>
+
+<section>
+<h2>6. Wave Motion and Sound – Sóng và âm thanh</h2>
+<h3>6.1 Frequency and Period – Tần số và chu kỳ</h3>
+<div class="formula">
+<div class="eq">f = 1 / T</div>
+<div class="eq">T = 1 / f</div>
+<p class="vi">Tần số là nghịch đảo của chu kỳ.</p>
+</div>
+
+<h3>6.2 Wave Velocity – Vận tốc sóng</h3>
+<div class="formula">
+<div class="eq">v = f λ</div>
+<div class="eq">λ = v / f</div>
+<p class="vi">Vận tốc truyền sóng bằng tần số nhân bước sóng.</p>
+</div>
+
+<h3>6.3 Sound Intensity – Cường độ âm</h3>
+<div class="formula">
+<div class="eq">I = P / A</div>
+<div class="meaning">I = intensity (W/m²); P = sound power (W); A = area (m²).</div>
+</div>
+
+<h3>6.4 Inverse-Square Relationship – Quan hệ nghịch đảo bình phương</h3>
+<div class="formula">
+<div class="eq">I ∝ 1 / r²</div>
+<div class="eq">I₂ / I₁ = (r₁ / r₂)²</div>
+<p class="vi">Trong trường âm tự do từ nguồn điểm, cường độ âm giảm theo bình phương khoảng cách.</p>
+</div>
+<div class="note">This relationship assumes an ideal point source in a free field, without significant reflections or absorption.</div>
+
+<h3>6.5 Sound Intensity Level – Mức cường độ âm</h3>
+<div class="formula">
+<div class="eq">β = 10 log₁₀ (I / I₀) dB</div>
+<div class="meaning">I₀ = 10⁻¹² W/m² (reference sound intensity in air).</div>
+</div>
+
+<h3>6.6 Sound Pressure Level – Mức áp suất âm</h3>
+<div class="formula">
+<div class="eq">Lp = 20 log₁₀ (p / p₀) dB</div>
+<div class="meaning">p₀ = 20 μPa (reference sound pressure in air).</div>
+</div>
+<div class="note">A 10 dB increase in intensity level means intensity increases by a factor of 10. A 20 dB increase means intensity increases by a factor of 100.</div>
+</section>
+
+<section>
+<h2>7. SI Units – Các đơn vị SI quan trọng</h2>
+<table>
+<tr><th>Quantity</th><th>Symbol</th><th>SI Unit</th></tr>
+<tr><td>Mass – Khối lượng</td><td>m</td><td>kilogram (kg)</td></tr>
+<tr><td>Length – Chiều dài</td><td>l, s</td><td>metre (m)</td></tr>
+<tr><td>Time – Thời gian</td><td>t</td><td>second (s)</td></tr>
+<tr><td>Temperature – Nhiệt độ</td><td>T</td><td>kelvin (K)</td></tr>
+<tr><td>Force – Lực</td><td>F</td><td>newton (N)</td></tr>
+<tr><td>Pressure – Áp suất</td><td>p, P</td><td>pascal (Pa)</td></tr>
+<tr><td>Energy / Work – Năng lượng / Công</td><td>E, W</td><td>joule (J)</td></tr>
+<tr><td>Power – Công suất</td><td>P</td><td>watt (W)</td></tr>
+<tr><td>Density – Khối lượng riêng</td><td>ρ</td><td>kg/m³</td></tr>
+<tr><td>Frequency – Tần số</td><td>f</td><td>hertz (Hz)</td></tr>
+<tr><td>Wavelength – Bước sóng</td><td>λ</td><td>metre (m)</td></tr>
+<tr><td>Velocity – Vận tốc</td><td>v</td><td>m/s</td></tr>
+<tr><td>Intensity – Cường độ</td><td>I</td><td>W/m²</td></tr>
+</table>
+</section>
+
+<section>
+<h2>8. Important Calculation Reminders – Những lưu ý khi tính toán</h2>
+<ol>
+<li>Convert all quantities to consistent units before calculation.</li>
+<li>Use absolute pressure in gas-law calculations.</li>
+<li>Use Kelvin for gas-law temperature calculations.</li>
+<li>Check whether pressure is absolute, gauge or differential.</li>
+<li>Use the correct perpendicular distance when calculating moments.</li>
+<li>Check the assumptions of Bernoulli's equation before applying it.</li>
+<li>Use the appropriate sign convention for optics and thermodynamics.</li>
+<li>Round final answers sensibly and include the correct unit.</li>
+</ol>
+<p class="vi">Luôn đổi về hệ đơn vị thống nhất; dùng áp suất tuyệt đối và Kelvin trong các định luật chất khí; phân biệt áp suất tuyệt đối, áp suất dư và chênh áp; chọn đúng cánh tay đòn vuông góc; kiểm tra điều kiện áp dụng Bernoulli; thống nhất quy ước dấu; ghi đơn vị và làm tròn kết quả hợp lý.</p>
+</section>
+
+<section>
+<h2>9. Learning Resources – Tài liệu học tập</h2>
+<div class="grid">
+<div>
+<h4>Lesson 2.1</h4>
+<p>Matter – Vật chất</p>
+<a href="lesson-2-1.html">Open Lesson 2.1</a>
+</div>
+<div>
+<h4>Lesson 2.2</h4>
+<p>Mechanics – Cơ học</p>
+<a href="lesson-2-2.html">Open Lesson 2.2</a>
+</div>
+<div>
+<h4>Lesson 2.3</h4>
+<p>Fluid Dynamics – Động lực học chất lưu</p>
+<a href="lesson-2-3.html">Open Lesson 2.3</a>
+</div>
+<div>
+<h4>Lesson 2.4</h4>
+<p>Thermodynamics – Nhiệt động lực học</p>
+<a href="lesson-2-4.html">Open Lesson 2.4</a>
+</div>
+<div>
+<h4>Lesson 2.5</h4>
+<p>Optics – Quang học</p>
+<a href="lesson-2-5.html">Open Lesson 2.5</a>
+</div>
+<div>
+<h4>Lesson 2.6</h4>
+<p>Wave Motion and Sound – Sóng và âm thanh</p>
+<a href="lesson-2-6.html">Open Lesson 2.6</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2>10. Final Reminder – Lưu ý cuối cùng</h2>
+<p>This formula summary is designed to support basic physics learning for aircraft maintenance students. The equations are simplified educational references and may not represent every real engineering condition.</p>
+<p class="vi">Bảng công thức được xây dựng nhằm hỗ trợ học Vật lý cơ bản cho học viên bảo dưỡng tàu bay. Các công thức là tài liệu giáo dục đã giản lược và không nhất thiết đại diện cho mọi điều kiện kỹ thuật thực tế.</p>
+<div class="note">
+<strong>Always follow current approved maintenance data, aircraft manuals, task instructions and applicable safety requirements.</strong>
+<p class="vi"><strong>Luôn tuân thủ dữ liệu bảo dưỡng được phê chuẩn hiện hành, tài liệu tàu bay, hướng dẫn công việc và các yêu cầu an toàn áp dụng.</strong></p>
+</div>
+</section>
 
 </div>
 
 <footer>
-  AVIATION TRAINING BY BA VUONG<br>
-  Module 2 – Physics | Educational Reference
-  <br><br>
-  This material is for educational purposes only. It is not approved aircraft maintenance data.
-  <br>
-  Tài liệu chỉ phục vụ mục đích đào tạo, không phải dữ liệu bảo dưỡng tàu bay được phê chuẩn.
+AVIATION TRAINING BY BA VUONG<br>
+Module 2 – Physics Formula Summary
 </footer>
-
 </body>
 </html>
