@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2.6 - Wave Motion and Sound | Aviation Training by Ba Vuong</title>
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --text:#26384a;
+  --green:#16834b;
+  --red:#c0392b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f7fb;
+  line-height:1.65;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+}
+header a {color:white;text-decoration:none;font-weight:bold}
+.hero {
+  background:linear-gradient(120deg,#102b4e,#23649c);
+  color:white;
+  padding:42px 6%;
+}
+.hero h1 {margin:0 0 10px;font-size:30px}
+.container {max-width:1000px;margin:30px auto;padding:0 18px}
+.card {
+  background:white;
+  padding:23px;
+  margin-bottom:22px;
+  border-radius:10px;
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+h2 {color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
+h3 {color:var(--navy)}
+.formula {
+  background:var(--light);
+  border-left:4px solid var(--blue);
+  padding:13px 17px;
+  margin:14px 0;
+  border-radius:5px;
+  font-size:17px;
+}
+.example {
+  background:#f1f8f3;
+  padding:14px;
+  border-radius:7px;
+  margin:12px 0;
+}
+.diagram {
+  background:#f7faff;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+  margin:15px 0;
+  overflow-x:auto;
+}
+.diagram svg {max-width:100%;height:auto}
+table {width:100%;border-collapse:collapse;margin:15px 0}
+th,td {border:1px solid #d5dfeb;padding:10px;text-align:left}
+th {background:var(--light);color:var(--navy)}
+.question {
+  border:1px solid #dce5ef;
+  padding:15px;
+  margin:15px 0;
+  border-radius:8px;
+}
+.question label {display:block;padding:5px;cursor:pointer}
+button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 19px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:7px 5px 7px 0;
+}
+button:hover {background:var(--navy)}
+.result {font-weight:bold;margin-top:15px}
+.correct {color:var(--green)}
+.incorrect {color:var(--red)}
+.explanation {font-size:14px;margin-top:7px}
+.progress {
+  height:9px;
+  background:#e2eaf2;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--blue);
+  transition:width .2s;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+}
+@media(max-width:600px) {
+  .hero h1 {font-size:24px}
+  .card {padding:17px}
+  table {font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../module-2.html">← MODULE 2 – PHYSICS</a>
+</header>
+
+<section class="hero">
+<h1>LESSON 2.6 – WAVE MOTION AND SOUND</h1>
+<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+<p>Bài 2.6 – Dao động sóng và âm thanh</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>1. Learning Objectives / Mục tiêu học tập</h2>
+<p>After completing this lesson, learners should be able to:</p>
+<ul>
+<li>Explain the basic principles of wave motion.</li>
+<li>Identify transverse and longitudinal waves.</li>
+<li>Describe frequency, wavelength, amplitude and wave velocity.</li>
+<li>Explain the basic properties of sound.</li>
+<li>Understand reflection, refraction, diffraction and resonance.</li>
+<li>Describe the Doppler effect and basic aviation applications.</li>
+</ul>
+<p><strong>Sau bài học, học viên có thể:</strong></p>
+<ul>
+<li>Giải thích nguyên lý cơ bản của sự truyền sóng.</li>
+<li>Phân biệt sóng ngang và sóng dọc.</li>
+<li>Mô tả tần số, bước sóng, biên độ và vận tốc truyền sóng.</li>
+<li>Giải thích các đặc tính cơ bản của âm thanh.</li>
+<li>Hiểu phản xạ, khúc xạ, nhiễu xạ và cộng hưởng.</li>
+<li>Mô tả hiệu ứng Doppler và một số ứng dụng trong hàng không.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>2. Introduction to Wave Motion / Giới thiệu về chuyển động sóng</h2>
+
+<p><strong>A wave</strong> is a disturbance that transfers energy from one location to another. In a mechanical wave, particles of the medium oscillate around their equilibrium positions.</p>
+
+<p><strong>Sóng</strong> là sự nhiễu động truyền năng lượng từ vị trí này đến vị trí khác. Trong sóng cơ, các phần tử của môi trường dao động quanh vị trí cân bằng.</p>
+
+<p>A wave transfers energy, but there is no overall transfer of matter with the wave in an ideal medium.</p>
+<p>Sóng truyền năng lượng nhưng không làm dịch chuyển toàn bộ vật chất theo sóng trong môi trường lý tưởng.</p>
+
+<h3>2.1 Mechanical and Electromagnetic Waves / Sóng cơ và sóng điện từ</h3>
+<table>
+<tr><th>Mechanical waves / Sóng cơ</th><th>Electromagnetic waves / Sóng điện từ</th></tr>
+<tr><td>Require a material medium.</td><td>Do not require a material medium.</td></tr>
+<tr><td>Require a medium such as air, water or a solid.</td><td>Can travel through a vacuum.</td></tr>
+<tr><td>Examples: sound and water waves.</td><td>Examples: radio waves, visible light and X-rays.</td></tr>
+<tr><td>Cần môi trường vật chất để truyền.</td><td>Không cần môi trường vật chất.</td></tr>
+</table>
+
+<h3>2.2 Transverse Waves / Sóng ngang</h3>
+<p>In a transverse wave, particle vibration is perpendicular to the direction of wave propagation.</p>
+<p>Trong sóng ngang, phương dao động của phần tử môi trường vuông góc với phương truyền sóng.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 600 170" role="img" aria-label="Transverse wave diagram">
+<defs>
+<marker id="arrowWave" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+<path d="M0,0 L6,3 L0,6" fill="#2878c8"/>
+</marker>
+</defs>
+<line x1="35" y1="85" x2="565" y2="85" stroke="#8395a8" stroke-dasharray="5 5"/>
+<path d="M35 85 Q68 15 101 85 T167 85 T233 85 T299 85 T365 85 T431 85 T497 85 T563 85" fill="none" stroke="#2878c8" stroke-width="3"/>
+<line x1="101" y1="80" x2="101" y2="25" stroke="#16834b" stroke-width="2" marker-end="url(#arrowWave)"/>
+<line x1="180" y1="130" x2="280" y2="130" stroke="#2878c8" stroke-width="2" marker-end="url(#arrowWave)"/>
+<text x="110" y="25" font-size="13" fill="#16834b">Particle vibration</text>
+<text x="185" y="151" font-size="13" fill="#2878c8">Wave direction</text>
+<text x="310" y="18" font-size="14" fill="#102b4e">Transverse wave</text>
+</svg>
+<small>Conceptual diagram / Hình minh họa khái niệm</small>
+</div>
+
+<p>Examples include waves on a stretched string and electromagnetic waves.</p>
+<p>Ví dụ: sóng trên dây căng và sóng điện từ.</p>
+
+<h3>2.3 Longitudinal Waves / Sóng dọc</h3>
+<p>In a longitudinal wave, particle vibration is parallel to the direction of wave propagation. It contains compressions and rarefactions.</p>
+<p>Trong sóng dọc, phương dao động của phần tử môi trường song song với phương truyền sóng. Sóng gồm các vùng nén và vùng giãn.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 600 145" role="img" aria-label="Longitudinal wave diagram">
+<line x1="30" y1="60" x2="570" y2="60" stroke="#8395a8" stroke-dasharray="5 5"/>
+<g stroke="#2878c8" stroke-width="3">
+<path d="M45 35V85 M58 35V85 M71 35V85 M84 35V85 M97 35V85"/>
+<path d="M170 35V85 M210 35V85 M250 35V85"/>
+<path d="M300 35V85 M313 35V85 M326 35V85 M339 35V85 M352 35V85"/>
+<path d="M425 35V85 M465 35V85 M505 35V85"/>
+</g>
+<line x1="80" y1="112" x2="250" y2="112" stroke="#16834b" stroke-width="2"/>
+<path d="M250 112L242 107V117Z" fill="#16834b"/>
+<text x="95" y="132" font-size="13" fill="#16834b">Wave direction</text>
+<text x="35" y="20" font-size="13" fill="#102b4e">Compression</text>
+<text x="180" y="20" font-size="13" fill="#102b4e">Rarefaction</text>
+</svg>
+<small>Conceptual diagram / Hình minh họa khái niệm</small>
+</div>
+
+<p>Sound travelling through air is a longitudinal mechanical wave.</p>
+<p>Âm thanh truyền trong không khí là sóng cơ dọc.</p>
+</section>
+
+<section class="card">
+<h2>3. Wave Properties / Các đặc tính của sóng</h2>
+
+<h3>3.1 Amplitude / Biên độ</h3>
+<p>Amplitude is the maximum displacement of a particle from its equilibrium position.</p>
+<p>Biên độ là độ dịch chuyển lớn nhất của phần tử môi trường so với vị trí cân bằng.</p>
+
+<p>For sound waves, amplitude is related to sound intensity. Greater amplitude generally means a louder sound, under comparable conditions.</p>
+<p>Đối với sóng âm, biên độ liên quan đến cường độ âm. Trong các điều kiện tương đương, biên độ lớn hơn thường tạo ra âm thanh to hơn.</p>
+
+<h3>3.2 Wavelength / Bước sóng</h3>
+<p>Wavelength (λ) is the distance between two successive points in the same phase, such as two adjacent crests or compressions.</p>
+<p>Bước sóng (λ) là khoảng cách giữa hai điểm liên tiếp có cùng pha, ví dụ hai đỉnh sóng hoặc hai vùng nén liền kề.</p>
+
+<h3>3.3 Frequency / Tần số</h3>
+<p>Frequency (f) is the number of complete oscillations or cycles per second.</p>
+<p>Tần số (f) là số chu kỳ dao động hoàn chỉnh trong một giây.</p>
+<div class="formula">
+f = 1 / T
+<br>
+T = 1 / f
+<br>
+Unit of frequency: Hertz (Hz).
+<br>
+Đơn vị tần số: Hertz (Hz).
+</div>
+
+<h3>3.4 Period / Chu kỳ</h3>
+<p>The period (T) is the time taken to complete one cycle.</p>
+<p>Chu kỳ (T) là thời gian để thực hiện một dao động hoàn chỉnh.</p>
+
+<h3>3.5 Wave Velocity / Vận tốc truyền sóng</h3>
+<div class="formula">
+<strong>v = f × λ</strong>
+<br>
+v = wave velocity (m/s)
+<br>
+f = frequency (Hz)
+<br>
+λ = wavelength (m)
+</div>
+
+<div class="example">
+<strong>Example / Ví dụ:</strong>
+<p>A wave has a frequency of 100 Hz and a wavelength of 3 m. Calculate its velocity.</p>
+<p>Một sóng có tần số 100 Hz và bước sóng 3 m. Tính vận tốc truyền sóng.</p>
+<p>v = 100 × 3 = <strong>300 m/s</strong></p>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Sound Waves / Sóng âm</h2>
+
+<p>Sound is a mechanical wave produced by vibrating objects. It requires a medium such as air, liquid or solid to propagate.</p>
+<p>Âm thanh là sóng cơ được tạo ra bởi các vật dao động. Âm cần môi trường như không khí, chất lỏng hoặc chất rắn để truyền.</p>
+
+<h3>4.1 Frequency and Pitch / Tần số và độ cao của âm</h3>
+<ul>
+<li>Higher frequency generally produces a higher-pitched sound.</li>
+<li>Lower frequency generally produces a lower-pitched sound.</li>
+<li>Tần số cao thường tạo ra âm có độ cao lớn.</li>
+<li>Tần số thấp thường tạo ra âm có độ cao thấp.</li>
+</ul>
+
+<h3>4.2 Audible Frequency Range / Dải tần nghe được</h3>
+<p>For a typical healthy young human, the approximate audible range is 20 Hz to 20,000 Hz (20 kHz). Actual hearing range varies with age and individual.</p>
+<p>Đối với người trẻ có thính lực bình thường, dải tần nghe được thường xấp xỉ từ 20 Hz đến 20.000 Hz (20 kHz). Khả năng nghe thực tế thay đổi theo tuổi và từng cá nhân.</p>
+
+<table>
+<tr><th>Type / Loại</th><th>Frequency / Tần số</th></tr>
+<tr><td>Infrasound / Hạ âm</td><td>Below 20 Hz / Dưới 20 Hz</td></tr>
+<tr><td>Audible sound / Âm nghe được</td><td>Approximately 20 Hz – 20 kHz</td></tr>
+<tr><td>Ultrasound / Siêu âm</td><td>Above 20 kHz / Trên 20 kHz</td></tr>
+</table>
+
+<h3>4.3 Speed of Sound / Vận tốc âm thanh</h3>
+<p>The speed of sound depends on the properties of the medium and its conditions, especially temperature in gases.</p>
+<p>Vận tốc âm thanh phụ thuộc vào tính chất môi trường và điều kiện của môi trường, đặc biệt là nhiệt độ đối với chất khí.</p>
+<div class="example">
+<strong>Typical approximate value in air / Giá trị gần đúng trong không khí:</strong>
+<p>At 20°C, the speed of sound is approximately 343 m/s.</p>
+<p>Ở 20°C, vận tốc âm thanh xấp xỉ 343 m/s.</p>
+<p>This is an approximate value, not a universal constant.</p>
+</div>
+
+<h3>4.4 Sound Intensity and Decibels / Cường độ âm và decibel</h3>
+<p>Sound intensity describes sound power passing through a unit area. Sound level is commonly expressed in decibels (dB), a logarithmic unit.</p>
+<p>Cường độ âm mô tả công suất âm truyền qua một đơn vị diện tích. Mức âm thường được biểu thị bằng decibel (dB), là đơn vị theo thang logarit.</p>
+
+<div class="formula">
+Sound intensity level:
+<br>
+<strong>β = 10 log₁₀ (I / I₀) dB</strong>
+<br>
+I = sound intensity (W/m²)
+<br>
+I₀ = reference intensity, conventionally 10⁻¹² W/m² in air.
+</div>
+
+<p>Noise exposure can damage hearing. Appropriate hearing protection and exposure controls should be used where required.</p>
+<p>Tiếp xúc với tiếng ồn có thể gây tổn thương thính giác. Cần sử dụng phương tiện bảo vệ thính giác và kiểm soát thời gian tiếp xúc khi cần thiết.</p>
+</section>
+
+<section class="card">
+<h2>5. Wave Behaviour / Các hiện tượng của sóng</h2>
+
+<h3>5.1 Reflection / Phản xạ</h3>
+<p>Reflection occurs when a wave encounters a boundary and returns into the original medium.</p>
+<p>Phản xạ xảy ra khi sóng gặp ranh giới môi trường và quay trở lại môi trường ban đầu.</p>
+<p>Example: an echo is caused by reflection of sound.</p>
+<p>Ví dụ: tiếng vang được tạo ra do sự phản xạ của âm thanh.</p>
+
+<h3>5.2 Refraction / Khúc xạ</h3>
+<p>Refraction is the change in direction of a wave when its speed changes as it enters another medium, or when it travels through regions with different wave speeds.</p>
+<p>Khúc xạ là sự thay đổi hướng truyền của sóng khi vận tốc thay đổi do đi vào môi trường khác hoặc đi qua vùng có vận tốc truyền sóng khác nhau.</p>
+
+<h3>5.3 Diffraction / Nhiễu xạ</h3>
+<p>Diffraction is the spreading or bending of waves around obstacles or through openings. It is more noticeable when the obstacle or opening size is comparable to the wavelength.</p>
+<p>Nhiễu xạ là hiện tượng sóng lan rộng hoặc uốn cong quanh vật cản hay qua khe hở. Hiện tượng rõ hơn khi kích thước vật cản hoặc khe hở tương đương với bước sóng.</p>
+
+<h3>5.4 Interference / Giao thoa</h3>
+<p>Interference occurs when two or more waves overlap. Their displacements combine to produce constructive or destructive interference.</p>
+<p>Giao thoa xảy ra khi hai hoặc nhiều sóng chồng lấn. Các độ dịch chuyển kết hợp tạo ra giao thoa tăng cường hoặc triệt tiêu.</p>
+
+<h3>5.5 Resonance / Cộng hưởng</h3>
+<p>Resonance occurs when a system is driven near one of its natural frequencies, producing a relatively large response.</p>
+<p>Cộng hưởng xảy ra khi một hệ thống chịu kích thích gần tần số riêng của nó, tạo ra đáp ứng có biên độ tương đối lớn.</p>
+
+<div class="example">
+<strong>Aviation relevance / Liên hệ hàng không:</strong>
+<p>Aircraft structures and components have natural frequencies. Engineering design and maintenance consider vibration behaviour to avoid harmful resonance conditions.</p>
+<p>Kết cấu và các bộ phận tàu bay có tần số riêng. Thiết kế kỹ thuật và bảo dưỡng cần xem xét đặc tính rung động để tránh điều kiện cộng hưởng có hại.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Doppler Effect / Hiệu ứng Doppler</h2>
+
+<p>The Doppler effect is the apparent change in observed frequency when there is relative motion between a wave source and an observer.</p>
+<p>Hiệu ứng Doppler là sự thay đổi tần số quan sát được khi có chuyển động tương đối giữa nguồn phát sóng và người quan sát.</p>
+
+<ul>
+<li>When the source and observer move towards each other, the observed frequency increases.</li>
+<li>When they move away from each other, the observed frequency decreases.</li>
+<li>Khi nguồn phát và người quan sát tiến lại gần nhau, tần số quan sát tăng.</li>
+<li>Khi chúng chuyển động ra xa nhau, tần số quan sát giảm.</li>
+</ul>
+
+<div class="example">
+<strong>Example / Ví dụ:</strong>
+<p>The sound of a passing aircraft or emergency vehicle may appear to change in pitch as it approaches and then moves away.</p>
+<p>Âm thanh của tàu bay hoặc xe cứu hộ đi ngang qua có thể thay đổi độ cao khi tiến đến gần rồi di chuyển ra xa.</p>
+</div>
+
+<p>The Doppler principle is also used in certain radar and speed-measurement systems. The exact operating principle depends on the equipment.</p>
+<p>Nguyên lý Doppler cũng được sử dụng trong một số hệ thống radar và thiết bị đo tốc độ. Nguyên lý hoạt động cụ thể phụ thuộc vào từng thiết bị.</p>
+</section>
+
+<section class="card">
+<h2>7. Aviation Applications / Ứng dụng trong hàng không</h2>
+
+<h3>7.1 Aircraft Noise / Tiếng ồn tàu bay</h3>
+<p>Aircraft noise is associated with engines, propellers, airflow and other vibrating components. Noise assessment and hearing protection are important in maintenance environments.</p>
+<p>Tiếng ồn tàu bay liên quan đến động cơ, cánh quạt, dòng khí và các bộ phận dao động khác. Đánh giá tiếng ồn và bảo vệ thính giác rất quan trọng trong môi trường bảo dưỡng.</p>
+
+<h3>7.2 Ultrasonic Inspection / Kiểm tra siêu âm</h3>
+<p>Ultrasonic testing uses high-frequency sound waves to examine material properties or detect certain internal discontinuities. It requires suitable equipment, procedures and trained personnel.</p>
+<p>Kiểm tra siêu âm sử dụng sóng âm tần số cao để kiểm tra đặc tính vật liệu hoặc phát hiện một số khuyết tật bên trong. Công việc này yêu cầu thiết bị, quy trình phù hợp và nhân sự được đào tạo.</p>
+
+<h3>7.3 Vibration Monitoring / Giám sát rung động</h3>
+<p>Vibration measurements can help assess the condition of rotating machinery and identify abnormal vibration patterns.</p>
+<p>Đo rung động có thể hỗ trợ đánh giá tình trạng máy móc quay và nhận biết các dạng rung động bất thường.</p>
+
+<h3>7.4 Radio and Navigation Systems / Hệ thống vô tuyến và dẫn đường</h3>
+<p>Radio communication and navigation systems use electromagnetic waves, not mechanical sound waves. Their operation is based on electromagnetic wave propagation and signal processing.</p>
+<p>Hệ thống thông tin vô tuyến và dẫn đường sử dụng sóng điện từ, không phải sóng âm cơ học. Hoạt động của chúng dựa trên sự truyền sóng điện từ và xử lý tín hiệu.</p>
+
+<h3>7.5 Aircraft Structural Vibration / Rung động kết cấu tàu bay</h3>
+<p>Understanding frequency, resonance and vibration is useful when studying structural behaviour and maintenance reports involving abnormal vibration.</p>
+<p>Hiểu về tần số, cộng hưởng và rung động có ích khi nghiên cứu đặc tính kết cấu và các báo cáo bảo dưỡng liên quan đến rung động bất thường.</p>
+</section>
+
+<section class="card">
+<h2>8. Formula Summary / Bảng công thức</h2>
+<table>
+<tr><th>Quantity / Đại lượng</th><th>Formula / Công thức</th><th>Unit / Đơn vị</th></tr>
+<tr><td>Frequency / Tần số</td><td>f = 1/T</td><td>Hz</td></tr>
+<tr><td>Period / Chu kỳ</td><td>T = 1/f</td><td>s</td></tr>
+<tr><td>Wave velocity / Vận tốc sóng</td><td>v = fλ</td><td>m/s</td></tr>
+<tr><td>Wavelength / Bước sóng</td><td>λ = v/f</td><td>m</td></tr>
+<tr><td>Sound intensity level / Mức cường độ âm</td><td>β = 10 log₁₀(I/I₀)</td><td>dB</td></tr>
+</table>
+<p><strong>Symbols / Ký hiệu:</strong></p>
+<ul>
+<li>f: frequency / tần số</li>
+<li>T: period / chu kỳ</li>
+<li>v: wave velocity / vận tốc truyền sóng</li>
+<li>λ: wavelength / bước sóng</li>
+<li>I: sound intensity / cường độ âm</li>
+<li>I₀: reference intensity / cường độ âm chuẩn</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>9. Knowledge Check / Kiểm tra kiến thức</h2>
+<p>Choose the best answer for each question. Select Submit Answers to see your result and explanations.</p>
+<p>Chọn đáp án đúng nhất cho mỗi câu. Nhấn Submit Answers để xem kết quả và giải thích.</p>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText">0 / 10 answered</p>
+
+<form id="quizForm">
+
+<div class="question" data-answer="b" data-explanation="A wave transfers energy from one location to another.">
+<p><strong>Q1. What does a wave transfer?</strong><br>Sóng truyền đại lượng nào?</p>
+<label><input type="radio" name="q1" value="a"> A. Matter only / Chỉ vật chất</label>
+<label><input type="radio" name="q1" value="b"> B. Energy / Năng lượng</label>
+<label><input type="radio" name="q1" value="c"> C. Mass only / Chỉ khối lượng</label>
+<label><input type="radio" name="q1" value="d"> D. Temperature only / Chỉ nhiệt độ</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="c" data-explanation="In a transverse wave, vibration is perpendicular to propagation.">
+<p><strong>Q2. In a transverse wave, particle vibration is:</strong><br>Trong sóng ngang, phương dao động của phần tử là:</p>
+<label><input type="radio" name="q2" value="a"> A. Parallel to wave direction</label>
+<label><input type="radio" name="q2" value="b"> B. Circular in all cases</label>
+<label><input type="radio" name="q2" value="c"> C. Perpendicular to wave direction</label>
+<label><input type="radio" name="q2" value="d"> D. Always stationary</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="a" data-explanation="Sound travelling through air is a longitudinal mechanical wave.">
+<p><strong>Q3. Sound travelling through air is generally:</strong><br>Âm thanh truyền trong không khí thường là:</p>
+<label><input type="radio" name="q3" value="a"> A. A longitudinal mechanical wave</label>
+<label><input type="radio" name="q3" value="b"> B. A transverse electromagnetic wave</label>
+<label><input type="radio" name="q3" value="c"> C. A stationary electric field</label>
+<label><input type="radio" name="q3" value="d"> D. A vacuum wave</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="d" data-explanation="Frequency is the number of cycles per second, measured in hertz.">
+<p><strong>Q4. The unit of frequency is:</strong><br>Đơn vị của tần số là:</p>
+<label><input type="radio" name="q4" value="a"> A. Metre</label>
+<label><input type="radio" name="q4" value="b"> B. Second</label>
+<label><input type="radio" name="q4" value="c"> C. Newton</label>
+<label><input type="radio" name="q4" value="d"> D. Hertz</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="b" data-explanation="Wave velocity is the product of frequency and wavelength: v = fλ.">
+<p><strong>Q5. Which equation relates wave velocity, frequency and wavelength?</strong><br>Công thức liên hệ vận tốc, tần số và bước sóng là:</p>
+<label><input type="radio" name="q5" value="a"> A. v = f/λ</label>
+<label><input type="radio" name="q5" value="b"> B. v = fλ</label>
+<label><input type="radio" name="q5" value="c"> C. v = λ/f</label>
+<label><input type="radio" name="q5" value="d"> D. v = f + λ</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="c" data-explanation="The approximate audible range for a typical healthy young person is 20 Hz to 20 kHz.">
+<p><strong>Q6. What is the approximate human audible frequency range?</strong><br>Dải tần nghe được gần đúng của con người là:</p>
+<label><input type="radio" name="q6" value="a"> A. 0–20 Hz</label>
+<label><input type="radio" name="q6" value="b"> B. 2–200 Hz</label>
+<label><input type="radio" name="q6" value="c"> C. 20 Hz–20 kHz</label>
+<label><input type="radio" name="q6" value="d"> D. 20 kHz–200 kHz</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="a" data-explanation="Resonance occurs when excitation is near a natural frequency of a system.">
+<p><strong>Q7. Resonance occurs when:</strong><br>Cộng hưởng xảy ra khi:</p>
+<label><input type="radio" name="q7" value="a"> A. Excitation is near a natural frequency</label>
+<label><input type="radio" name="q7" value="b"> B. Frequency is always zero</label>
+<label><input type="radio" name="q7" value="c"> C. No vibration is possible</label>
+<label><input type="radio" name="q7" value="d"> D. Sound cannot travel</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="d" data-explanation="The Doppler effect is an apparent frequency change due to relative motion.">
+<p><strong>Q8. The Doppler effect is associated with:</strong><br>Hiệu ứng Doppler liên quan đến:</p>
+<label><input type="radio" name="q8" value="a"> A. Change in mass</label>
+<label><input type="radio" name="q8" value="b"> B. Change in temperature only</label>
+<label><input type="radio" name="q8" value="c"> C. Change in material density only</label>
+<label><input type="radio" name="q8" value="d"> D. Apparent frequency change due to relative motion</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="b" data-explanation="Ultrasonic testing uses high-frequency sound waves to examine materials.">
+<p><strong>Q9. Ultrasonic testing uses:</strong><br>Kiểm tra siêu âm sử dụng:</p>
+<label><input type="radio" name="q9" value="a"> A. Visible light</label>
+<label><input type="radio" name="q9" value="b"> B. High-frequency sound waves</label>
+<label><input type="radio" name="q9" value="c"> C. Static magnetic fields only</label>
+<label><input type="radio" name="q9" value="d"> D. Low-frequency radio waves only</label>
+<div class="explanation"></div>
+</div>
+
+<div class="question" data-answer="c" data-explanation="Radio communication uses electromagnetic waves, not mechanical sound waves.">
+<p><strong>Q10. Aircraft radio communication uses:</strong><br>Thông tin vô tuyến tàu bay sử dụng:</p>
+<label><input type="radio" name="q10" value="a"> A. Mechanical sound waves</label>
+<label><input type="radio" name="q10" value="b"> B. Water waves</label>
+<label><input type="radio" name="q10" value="c"> C. Electromagnetic waves</label>
+<label><input type="radio" name="q10" value="d"> D. Seismic waves</label>
+<div class="explanation"></div>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit Answers</button>
+<button type="button" onclick="resetQuiz()">Try Again</button>
+</form>
+
+<div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>10. Lesson Summary / Tổng kết bài học</h2>
+<ul>
+<li>Waves transfer energy.</li>
+<li>Transverse and longitudinal waves have different vibration directions.</li>
+<li>Frequency, wavelength and velocity are related by v = fλ.</li>
+<li>Sound is a mechanical wave and requires a medium.</li>
+<li>Reflection, refraction, diffraction, interference and resonance describe wave behaviour.</li>
+<li>The Doppler effect describes an apparent frequency change due to relative motion.</li>
+<li>Wave and sound principles have applications in inspection, vibration monitoring and aviation systems.</li>
+</ul>
+<ul>
+<li>Sóng truyền năng lượng.</li>
+<li>Sóng ngang và sóng dọc có phương dao động khác nhau.</li>
+<li>Tần số, bước sóng và vận tốc liên hệ qua công thức v = fλ.</li>
+<li>Âm thanh là sóng cơ và cần môi trường truyền.</li>
+<li>Phản xạ, khúc xạ, nhiễu xạ, giao thoa và cộng hưởng mô tả các hiện tượng sóng.</li>
+<li>Hiệu ứng Doppler mô tả sự thay đổi tần số quan sát do chuyển động tương đối.</li>
+<li>Kiến thức về sóng và âm có ứng dụng trong kiểm tra, giám sát rung động và hệ thống hàng không.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>11. References and Important Note / Tài liệu tham khảo và lưu ý</h2>
+<ul>
+<li>EASA Part-66 – applicable Module 2 knowledge syllabus.</li>
+<li>FAA Aviation Mechanic General knowledge references, as applicable.</li>
+<li>Basic physics principles and SI units.</li>
+</ul>
+<p>This lesson is educational material. It does not replace approved maintenance data, approved maintenance procedures, equipment instructions or an approved training programme.</p>
+<p>Bài học phục vụ mục đích giáo dục. Nội dung không thay thế dữ liệu bảo dưỡng được phê chuẩn, quy trình bảo dưỡng, hướng dẫn thiết bị hoặc chương trình đào tạo được phê chuẩn.</p>
+</section>
+
+</main>
+
+<footer>
+<p>AVIATION TRAINING BY BA VUONG</p>
+<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+</footer>
+
+<script>
+const quizForm = document.getElementById("quizForm");
+const questions = [...document.querySelectorAll(".question")];
+
+function updateProgress() {
+  const answered = questions.filter(q =>
+    q.querySelector("input:checked")
+  ).length;
+  document.getElementById("progressBar").style.width =
+    (answered / questions.length * 100) + "%";
+  document.getElementById("progressText").textContent =
+    answered + " / " + questions.length + " answered";
+}
+
+quizForm.addEventListener("change", updateProgress);
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((q, index) => {
+    const selected = q.querySelector("input:checked");
+    const explanation = q.querySelector(".explanation");
+    const correct = q.dataset.answer;
+
+    if (!selected) {
+      unanswered++;
+      explanation.textContent = "Not answered. / Chưa trả lời. " +
+        q.dataset.explanation;
+      explanation.className = "explanation incorrect";
+      return;
+    }
+
+    if (selected.value === correct) {
+      score++;
+      explanation.textContent =
+        "Correct! / Chính xác. " + q.dataset.explanation;
+      explanation.className = "explanation correct";
+    } else {
+      explanation.textContent =
+        "Incorrect. Correct answer: " + correct.toUpperCase() +
+        ". " + q.dataset.explanation;
+      explanation.className = "explanation incorrect";
+    }
+  });
+
+  const percentage = Math.round(score / questions.length * 100);
+  let message = "";
+
+  if (percentage >= 80) {
+    message = "Good work! / Làm tốt lắm!";
+  } else if (percentage >= 60) {
+    message = "Keep practising. / Hãy tiếp tục luyện tập.";
+  } else {
+    message = "Review the lesson and try again. / Hãy ôn tập và thử lại.";
+  }
+
+  document.getElementById("quizResult").innerHTML =
+    "Score: " + score + " / " + questions.length +
+    " (" + percentage + "%)<br>" + message +
+    (unanswered ? "<br>Unanswered: " + unanswered : "");
+
+  document.getElementById("quizResult").scrollIntoView({
+    behavior:"smooth", block:"center"
+  });
+}
+
+function resetQuiz() {
+  quizForm.reset();
+  questions.forEach(q => {
+    const explanation = q.querySelector(".explanation");
+    explanation.textContent = "";
+    explanation.className = "explanation";
+  });
+
+  document.getElementById("quizResult").textContent = "";
+  updateProgress();
+
+  document.getElementById("quizForm").scrollIntoView({
+    behavior:"smooth", block:"start"
+  });
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
