@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.6 - Aircraft Maintenance Mathematics | Aviation Training by Ba Vuong</title>
+
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#2878c8;
+  --light:#eaf4fc;
+  --white:#fff;
+  --text:#243447;
+  --muted:#617386;
+  --border:#d8e3ee;
+  --green:#198754;
+  --red:#c0392b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f7fb;
+  color:var(--text);
+  line-height:1.7;
+}
+header{background:var(--navy);color:white;padding:28px 18px}
+.header-inner{max-width:1050px;margin:auto}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#d7e9fa}
+nav{background:white;border-bottom:1px solid var(--border);padding:12px 18px}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;margin-right:18px}
+main{max-width:1050px;margin:25px auto;padding:0 18px 45px}
+section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
+}
+h2{
+  color:var(--navy);
+  font-size:22px;
+  margin-top:0;
+  border-bottom:2px solid var(--light);
+  padding-bottom:9px;
+}
+h3{color:var(--blue)}
+.subtitle{color:var(--muted)}
+.note,.warning,.example{
+  padding:14px 16px;
+  border-radius:7px;
+  margin:14px 0;
+}
+.note{background:var(--light);border-left:4px solid var(--blue)}
+.warning{background:#fff5e8;border-left:4px solid #e09a32}
+.example{background:#f8fafc;border:1px solid var(--border)}
+.formula{
+  background:#f1f6fb;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  margin:12px 0;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.formula small{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:normal;
+}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--light);color:var(--navy)}
+ul li{margin-bottom:7px}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-question p{font-weight:bold;margin-top:0}
+.quiz-question label{display:block;padding:5px 8px;cursor:pointer}
+.quiz-question label:hover{background:var(--light);border-radius:5px}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+  margin:12px 8px 5px 0;
+}
+button:hover{background:var(--navy)}
+.secondary{background:#64748b}
+.progress{height:10px;background:#e5edf5;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+#quiz-result{display:none;padding:15px;border-radius:8px;margin-top:15px}
+footer{background:var(--navy);color:white;text-align:center;padding:22px}
+footer a{color:#cde5ff}
+@media(max-width:650px){
+  header h1{font-size:22px}
+  section{padding:16px}
+  table{font-size:13px}
+  th,td{padding:7px}
+  nav a{display:inline-block;margin:4px 10px 4px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>LESSON 1.6 – AIRCRAFT MAINTENANCE MATHEMATICS</h1>
+    <p>MODULE 1: MATHEMATICS | BASIC AIRCRAFT MAINTENANCE B1/B2</p>
+    <p>Lesson 1.6 – Toán ứng dụng trong bảo dưỡng tàu bay</p>
+  </div>
+</header>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../module-1.html">Module 1</a>
+  <a href="lesson-1-5.html">Previous Lesson</a>
+  <a href="module-1-formula-summary.html">Formula Summary</a>
+</nav>
+
+<main>
+
+<section>
+  <h2>1. Learning Objectives – Mục tiêu học tập</h2>
+  <p>After completing this lesson, learners should be able to:</p>
+  <ul>
+    <li>Apply mathematical principles to basic aircraft maintenance examples.</li>
+    <li>Convert common engineering units accurately.</li>
+    <li>Calculate ratios, percentages and dimensional differences.</li>
+    <li>Understand basic relationships between voltage, current and resistance.</li>
+    <li>Perform elementary pressure, temperature and mechanical calculations.</li>
+    <li>Read numerical values, tables and simple technical graphs.</li>
+    <li>Recognize calculation errors and understand the importance of approved technical data.</li>
+  </ul>
+  <p><strong>Tiếng Việt:</strong> Học viên có thể vận dụng kiến thức toán học để chuyển đổi đơn vị, tính tỷ lệ, phần trăm, các đại lượng điện, áp suất, nhiệt độ và cơ học trong các ví dụ kỹ thuật hàng không cơ bản.</p>
+
+  <div class="note">
+    <strong>Curriculum status:</strong> This is an applied supplementary lesson supporting EASA Part-66 Module 1 and basic FAA Aviation Mechanic mathematics knowledge. It is not a separate official EASA Part-66 submodule.
+  </div>
+</section>
+
+<section>
+  <h2>2. Engineering Units and Conversions – Đơn vị kỹ thuật và chuyển đổi</h2>
+
+  <p>Aircraft maintenance uses different measurement systems. A technician must understand the units shown in technical documents and convert them correctly when required.</p>
+  <p>Kỹ thuật bảo dưỡng tàu bay sử dụng nhiều hệ thống đơn vị đo lường. Kỹ thuật viên phải hiểu đơn vị trong tài liệu kỹ thuật và chuyển đổi chính xác khi cần thiết.</p>
+
+  <h3>2.1 Common length conversions – Chuyển đổi chiều dài</h3>
+  <table>
+    <tr><th>Unit</th><th>Equivalent</th></tr>
+    <tr><td>1 inch (in)</td><td>25.4 mm</td></tr>
+    <tr><td>1 foot (ft)</td><td>12 inches = 0.3048 m</td></tr>
+    <tr><td>1 yard (yd)</td><td>3 feet = 0.9144 m</td></tr>
+    <tr><td>1 metre (m)</td><td>1000 mm</td></tr>
+    <tr><td>1 kilometre (km)</td><td>1000 m</td></tr>
+  </table>
+
+  <h3>2.2 Mass conversions – Chuyển đổi khối lượng</h3>
+  <table>
+    <tr><th>Unit</th><th>Equivalent</th></tr>
+    <tr><td>1 kilogram (kg)</td><td>1000 grams</td></tr>
+    <tr><td>1 pound (lb)</td><td>0.45359237 kg</td></tr>
+    <tr><td>1 kg</td><td>Approximately 2.20462 lb</td></tr>
+  </table>
+
+  <h3>2.3 Pressure conversions – Chuyển đổi áp suất</h3>
+  <table>
+    <tr><th>Unit</th><th>Equivalent</th></tr>
+    <tr><td>1 bar</td><td>100 kPa</td></tr>
+    <tr><td>1 bar</td><td>100,000 Pa</td></tr>
+    <tr><td>1 psi</td><td>Approximately 6.89476 kPa</td></tr>
+    <tr><td>1 atm</td><td>101.325 kPa</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 1 – Length conversion</strong>
+    <p>A measurement is 5 inches. Convert it into millimetres.</p>
+    <p>5 × 25.4 = <strong>127 mm</strong></p>
+    <p><strong>Tiếng Việt:</strong> Chuyển đổi 5 inch sang mm: 5 × 25.4 = 127 mm.</p>
+  </div>
+
+  <div class="example">
+    <strong>Example 2 – Mass conversion</strong>
+    <p>A mass is 100 kg. Convert it into pounds.</p>
+    <p>100 × 2.20462 = <strong>220.462 lb</strong></p>
+  </div>
+
+  <div class="warning">
+    Always check whether a document uses metric or imperial units. Never assume that two values are directly interchangeable.
+    <br>Luôn kiểm tra tài liệu đang sử dụng hệ mét hay hệ Anh. Không được mặc định hai giá trị khác đơn vị có thể thay thế trực tiếp cho nhau.
+  </div>
+</section>
+
+<section>
+  <h2>3. Ratios, Percentages and Differences – Tỷ lệ, phần trăm và sai lệch</h2>
+
+  <h3>3.1 Ratios – Tỷ lệ</h3>
+  <p>A ratio compares two quantities.</p>
+  <div class="formula">Ratio = Quantity A : Quantity B</div>
+
+  <div class="example">
+    <strong>Example 3</strong>
+    <p>Two quantities are 20 and 10.</p>
+    <p>Ratio = 20 : 10 = <strong>2 : 1</strong></p>
+  </div>
+
+  <h3>3.2 Percentages – Phần trăm</h3>
+  <div class="formula">
+    Percentage = (Part / Total) × 100%
+  </div>
+
+  <div class="example">
+    <strong>Example 4</strong>
+    <p>A training exercise contains 40 questions. A learner answers 32 correctly.</p>
+    <p>Percentage = (32 / 40) × 100%</p>
+    <p><strong>Score = 80%</strong></p>
+  </div>
+
+  <h3>3.3 Percentage change – Phần trăm thay đổi</h3>
+  <div class="formula">
+    Percentage change = (New value − Original value) / Original value × 100%
+  </div>
+
+  <div class="example">
+    <strong>Example 5</strong>
+    <p>A numerical value changes from 80 to 100.</p>
+    <p>Change = 100 − 80 = 20</p>
+    <p>Percentage increase = (20 / 80) × 100%</p>
+    <p><strong>Increase = 25%</strong></p>
+  </div>
+
+  <h3>3.4 Dimensional difference – Sai lệch kích thước</h3>
+  <div class="formula">
+    Difference = Measured value − Reference value
+  </div>
+
+  <p>For mathematical comparison, the absolute difference can be calculated as:</p>
+  <div class="formula">
+    Absolute difference = |Measured value − Reference value|
+  </div>
+
+  <div class="warning">
+    A calculated difference or percentage does not automatically mean that a component is acceptable or serviceable. Acceptance criteria must come from applicable approved technical data.
+  </div>
+</section>
+
+<section>
+  <h2>4. Basic Electrical Mathematics – Toán học điện cơ bản</h2>
+
+  <p>Basic electrical calculations help learners understand the relationships between voltage, current, resistance and power.</p>
+
+  <h3>4.1 Ohm's Law – Định luật Ohm</h3>
+  <div class="formula">V = I × R</div>
+  <p>Where:</p>
+  <ul>
+    <li>V = Voltage (volts)</li>
+    <li>I = Current (amperes)</li>
+    <li>R = Resistance (ohms)</li>
+  </ul>
+
+  <div class="formula">I = V / R</div>
+  <div class="formula">R = V / I</div>
+
+  <div class="example">
+    <strong>Example 6 – Calculate current</strong>
+    <p>An illustrative electrical circuit has a voltage of 28 V and resistance of 14 Ω.</p>
+    <p>I = V / R = 28 / 14</p>
+    <p><strong>I = 2 A</strong></p>
+  </div>
+
+  <h3>4.2 Electrical power – Công suất điện</h3>
+  <div class="formula">P = V × I</div>
+  <p>Where P is electrical power in watts (W).</p>
+
+  <div class="example">
+    <strong>Example 7 – Calculate power</strong>
+    <p>An illustrative circuit operates at 28 V with a current of 2 A.</p>
+    <p>P = 28 × 2</p>
+    <p><strong>P = 56 W</strong></p>
+  </div>
+
+  <div class="note">
+    <strong>Learning point:</strong> Ohm's Law and basic power calculations are mathematical models. Actual aircraft electrical systems may involve AC, DC, transient effects, protection devices and more complex circuit conditions.
+  </div>
+</section>
+
+<section>
+  <h2>5. Pressure and Temperature – Áp suất và nhiệt độ</h2>
+
+  <h3>5.1 Pressure – Áp suất</h3>
+  <p>Pressure is the force acting per unit area.</p>
+  <div class="formula">P = F / A</div>
+  <p>Where:</p>
+  <ul>
+    <li>P = Pressure (Pa)</li>
+    <li>F = Force (N)</li>
+    <li>A = Area (m²)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example 8 – Basic pressure calculation</strong>
+    <p>A force of 100 N acts uniformly over an area of 0.02 m².</p>
+    <p>P = 100 / 0.02</p>
+    <p><strong>P = 5000 Pa = 5 kPa</strong></p>
+  </div>
+
+  <h3>5.2 Temperature conversion – Chuyển đổi nhiệt độ</h3>
+
+  <div class="formula">
+    °F = (°C × 9/5) + 32
+  </div>
+  <div class="formula">
+    °C = (°F − 32) × 5/9
+  </div>
+  <div class="formula">
+    K = °C + 273.15
+    <small>Kelvin temperature</small>
+  </div>
+
+  <table>
+    <tr><th>Celsius</th><th>Fahrenheit</th><th>Kelvin</th></tr>
+    <tr><td>0°C</td><td>32°F</td><td>273.15 K</td></tr>
+    <tr><td>20°C</td><td>68°F</td><td>293.15 K</td></tr>
+    <tr><td>100°C</td><td>212°F</td><td>373.15 K</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 9</strong>
+    <p>Convert 25°C into Fahrenheit.</p>
+    <p>°F = (25 × 9/5) + 32</p>
+    <p><strong>77°F</strong></p>
+  </div>
+
+  <div class="note">
+    Absolute temperature in Kelvin is used in many scientific equations. Do not confuse absolute temperature with temperature difference.
+  </div>
+</section>
+
+<section>
+  <h2>6. Basic Mechanical Mathematics – Toán học cơ học cơ bản</h2>
+
+  <h3>6.1 Speed, distance and time – Vận tốc, quãng đường và thời gian</h3>
+  <div class="formula">Speed = Distance / Time</div>
+  <div class="formula">Distance = Speed × Time</div>
+  <div class="formula">Time = Distance / Speed</div>
+
+  <div class="example">
+    <strong>Example 10</strong>
+    <p>A vehicle travels 120 km in 2 hours.</p>
+    <p>Speed = 120 / 2</p>
+    <p><strong>Speed = 60 km/h</strong></p>
+  </div>
+
+  <h3>6.2 Force and mass – Lực và khối lượng</h3>
+  <div class="formula">F = m × a</div>
+  <p>Where:</p>
+  <ul>
+    <li>F = Force (newtons)</li>
+    <li>m = Mass (kilograms)</li>
+    <li>a = Acceleration (m/s²)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example 11</strong>
+    <p>An object with a mass of 10 kg experiences an acceleration of 2 m/s².</p>
+    <p>F = 10 × 2</p>
+    <p><strong>F = 20 N</strong></p>
+  </div>
+
+  <h3>6.3 Work and power – Công và công suất cơ học</h3>
+  <div class="formula">Work = Force × Distance</div>
+  <div class="formula">W = F × d</div>
+  <div class="formula">Power = Work / Time</div>
+
+  <p>For constant force acting in the same direction as displacement.</p>
+</section>
+
+<section>
+  <h2>7. Reading Technical Data – Đọc và xử lý số liệu kỹ thuật</h2>
+
+  <p>Aircraft maintenance personnel frequently need to read numerical values, tables, scales and graphical information.</p>
+
+  <h3>7.1 Reading a table – Đọc bảng số liệu</h3>
+  <p>Example of an illustrative training table:</p>
+
+  <table>
+    <tr><th>Test</th><th>Measured value</th><th>Unit</th></tr>
+    <tr><td>Test A</td><td>12.5</td><td>V</td></tr>
+    <tr><td>Test B</td><td>13.0</td><td>V</td></tr>
+    <tr><td>Test C</td><td>12.8</td><td>V</td></tr>
+    <tr><td>Test D</td><td>12.7</td><td>V</td></tr>
+  </table>
+
+  <p>Average value:</p>
+  <div class="formula">
+    Average = (12.5 + 13.0 + 12.8 + 12.7) / 4
+  </div>
+  <div class="formula">Average = 12.75 V</div>
+
+  <h3>7.2 Understanding measurement resolution – Độ phân giải phép đo</h3>
+  <ul>
+    <li><strong>Resolution:</strong> The smallest change that an instrument can display or distinguish.</li>
+    <li><strong>Accuracy:</strong> How close a measured value is to the true value.</li>
+    <li><strong>Precision:</strong> How closely repeated measurements agree with each other.</li>
+  </ul>
+
+  <div class="warning">
+    A displayed value with many decimal places does not automatically mean that the measurement is accurate. Instrument condition, calibration, method and uncertainty must be considered.
+  </div>
+</section>
+
+<section>
+  <h2>8. Calculation Quality and Error Prevention – Kiểm soát sai số tính toán</h2>
+
+  <p>Correct mathematical results depend on more than selecting the right formula. Technicians should follow a systematic calculation process.</p>
+
+  <ol>
+    <li>Identify what needs to be calculated.</li>
+    <li>Write down the known values.</li>
+    <li>Check the units of all quantities.</li>
+    <li>Select the correct formula.</li>
+    <li>Substitute the values carefully.</li>
+    <li>Calculate and check the result.</li>
+    <li>Round the result appropriately.</li>
+    <li>Compare with applicable approved technical data where relevant.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Good practice:</strong> Keep the original values and units visible during calculations. Do not round intermediate values unnecessarily.
+  </div>
+
+  <h3>Common mistakes – Các lỗi thường gặp</h3>
+  <table>
+    <tr><th>Mistake</th><th>Prevention</th></tr>
+    <tr><td>Using the wrong conversion factor</td><td>Check the unit and conversion direction.</td></tr>
+    <tr><td>Mixing mm and m</td><td>Convert all values into consistent units.</td></tr>
+    <tr><td>Using an incorrect formula</td><td>Identify the required quantity first.</td></tr>
+    <tr><td>Rounding too early</td><td>Keep sufficient decimal places until the final step.</td></tr>
+    <tr><td>Ignoring measurement uncertainty</td><td>Consider instrument specifications and method.</td></tr>
+    <tr><td>Assuming a calculated value is acceptable</td><td>Check approved technical criteria.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9. Lesson Summary – Tổng kết bài học</h2>
+
+  <table>
+    <tr><th>Subject</th><th>Important formula</th></tr>
+    <tr><td>Length conversion</td><td>1 inch = 25.4 mm</td></tr>
+    <tr><td>Mass conversion</td><td>1 kg ≈ 2.20462 lb</td></tr>
+    <tr><td>Percentage</td><td>(Part / Total) × 100%</td></tr>
+    <tr><td>Percentage change</td><td>(New − Original) / Original × 100%</td></tr>
+    <tr><td>Ohm's Law</td><td>V = I × R</td></tr>
+    <tr><td>Electrical power</td><td>P = V × I</td></tr>
+    <tr><td>Pressure</td><td>P = F / A</td></tr>
+    <tr><td>Temperature</td><td>K = °C + 273.15</td></tr>
+    <tr><td>Speed</td><td>v = d / t</td></tr>
+    <tr><td>Force</td><td>F = m × a</td></tr>
+    <tr><td>Mechanical work</td><td>W = F × d</td></tr>
+    <tr><td>Average</td><td>Sum of values / Number of values</td></tr>
+  </table>
+</section>
+
+<section id="quiz">
+  <h2>10. Knowledge Check – Kiểm tra kiến thức</h2>
+  <p>Select one answer for each question. Submit your answers to receive your score and explanations.</p>
+  <p>Chọn một đáp án cho mỗi câu. Nhấn Submit Answers để xem điểm và lời giải.</p>
+
+  <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+  <p id="progress-text">0 of 10 questions answered</p>
+
+  <form id="quiz-form">
+
+    <div class="quiz-question">
+      <p>1. What is the equivalent of 1 inch?</p>
+      <label><input type="radio" name="q1" value="a"> A. 10 mm</label>
+      <label><input type="radio" name="q1" value="b"> B. 25.4 mm</label>
+      <label><input type="radio" name="q1" value="c"> C. 100 mm</label>
+      <label><input type="radio" name="q1" value="d"> D. 254 mm</label>
+      <div id="feedback1"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>2. Approximately how many pounds are equal to 10 kg?</p>
+      <label><input type="radio" name="q2" value="a"> A. 10 lb</label>
+      <label><input type="radio" name="q2" value="b"> B. 15 lb</label>
+      <label><input type="radio" name="q2" value="c"> C. 22.05 lb</label>
+      <label><input type="radio" name="q2" value="d"> D. 100 lb</label>
+      <div id="feedback2"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>3. What is the formula for calculating a percentage?</p>
+      <label><input type="radio" name="q3" value="a"> A. Part / Total × 100%</label>
+      <label><input type="radio" name="q3" value="b"> B. Total / Part</label>
+      <label><input type="radio" name="q3" value="c"> C. Part × Total</label>
+      <label><input type="radio" name="q3" value="d"> D. Part + Total</label>
+      <div id="feedback3"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>4. According to Ohm's Law, current is calculated by:</p>
+      <label><input type="radio" name="q4" value="a"> A. I = V × R</label>
+      <label><input type="radio" name="q4" value="b"> B. I = R / V</label>
+      <label><input type="radio" name="q4" value="c"> C. I = V / R</label>
+      <label><input type="radio" name="q4" value="d"> D. I = V + R</label>
+      <div id="feedback4"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>5. A circuit has 28 V and 2 A. What is its electrical power?</p>
+      <label><input type="radio" name="q5" value="a"> A. 14 W</label>
+      <label><input type="radio" name="q5" value="b"> B. 30 W</label>
+      <label><input type="radio" name="q5" value="c"> C. 56 W</label>
+      <label><input type="radio" name="q5" value="d"> D. 280 W</label>
+      <div id="feedback5"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>6. What is the formula for pressure?</p>
+      <label><input type="radio" name="q6" value="a"> A. P = F / A</label>
+      <label><input type="radio" name="q6" value="b"> B. P = F × A</label>
+      <label><input type="radio" name="q6" value="c"> C. P = A / F</label>
+      <label><input type="radio" name="q6" value="d"> D. P = F + A</label>
+      <div id="feedback6"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>7. What is 20°C in Kelvin?</p>
+      <label><input type="radio" name="q7" value="a"> A. 20 K</label>
+      <label><input type="radio" name="q7" value="b"> B. 253.15 K</label>
+      <label><input type="radio" name="q7" value="c"> C. 293.15 K</label>
+      <label><input type="radio" name="q7" value="d"> D. 373.15 K</label>
+      <div id="feedback7"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>8. A vehicle travels 100 km in 2 hours. What is its average speed?</p>
+      <label><input type="radio" name="q8" value="a"> A. 25 km/h</label>
+      <label><input type="radio" name="q8" value="b"> B. 50 km/h</label>
+      <label><input type="radio" name="q8" value="c"> C. 100 km/h</label>
+      <label><input type="radio" name="q8" value="d"> D. 200 km/h</label>
+      <div id="feedback8"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>9. What is the SI unit of force?</p>
+      <label><input type="radio" name="q9" value="a"> A. Watt</label>
+      <label><input type="radio" name="q9" value="b"> B. Pascal</label>
+      <label><input type="radio" name="q9" value="c"> C. Newton</label>
+      <label><input type="radio" name="q9" value="d"> D. Joule</label>
+      <div id="feedback9"></div>
+    </div>
+
+    <div class="quiz-question">
+      <p>10. Does a calculated value automatically prove that an aircraft component is serviceable?</p>
+      <label><input type="radio" name="q10" value="a"> A. Yes, always</label>
+      <label><input type="radio" name="q10" value="b"> B. Yes, if the calculation is correct</label>
+      <label><input type="radio" name="q10" value="c"> C. No, applicable approved technical data must be followed</label>
+      <label><input type="radio" name="q10" value="d"> D. Only if the value is rounded</label>
+      <div id="feedback10"></div>
+    </div>
+
+    <button type="submit">Submit Answers</button>
+    <button type="button" class="secondary" onclick="resetQuiz()">Try Again</button>
+  </form>
+
+  <div id="quiz-result"></div>
+</section>
+
+<section>
+  <h2>11. References and Further Study – Tài liệu tham khảo</h2>
+  <ul>
+    <li>EASA Part-66 Appendix I – Module 1: Mathematics.</li>
+    <li>FAA Aviation Mechanic General – Mathematics knowledge areas.</li>
+    <li>FAA Aviation Maintenance Technician Handbook – General.</li>
+    <li>Basic electrical, mechanical and engineering mathematics textbooks.</li>
+  </ul>
+  <div class="warning">
+    This is an independent educational resource. It is not an EASA or FAA approved training programme, examination or certification. All aircraft maintenance work must follow applicable approved maintenance data, procedures and organizational requirements.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
+  <p>Aircraft Maintenance Engineering | Basic B1/B2 Training</p>
+  <p><a href="../module-1.html">Back to Module 1</a></p>
+</footer>
+
+<script>
+const answers = {
+  q1:"b",
+  q2:"c",
+  q3:"a",
+  q4:"c",
+  q5:"c",
+  q6:"a",
+  q7:"c",
+  q8:"b",
+  q9:"c",
+  q10:"c"
+};
+
+const explanations = {
+  q1:"1 inch is exactly 25.4 mm.",
+  q2:"10 × 2.20462 = approximately 22.05 lb.",
+  q3:"Percentage = Part divided by Total, multiplied by 100%.",
+  q4:"Ohm's Law gives I = V / R.",
+  q5:"P = V × I = 28 × 2 = 56 W.",
+  q6:"Pressure is force divided by area: P = F / A.",
+  q7:"K = 20 + 273.15 = 293.15 K.",
+  q8:"Speed = 100 / 2 = 50 km/h.",
+  q9:"The SI unit of force is the newton (N).",
+  q10:"A calculation alone does not establish serviceability. Approved technical criteria must be followed."
+};
+
+const form=document.getElementById("quiz-form");
+const progressBar=document.getElementById("progress-bar");
+const progressText=document.getElementById("progress-text");
+
+form.addEventListener("change",function(){
+  const count=Object.keys(answers).filter(q=>
+    form.querySelector('input[name="'+q+'"]:checked')
+  ).length;
+
+  progressBar.style.width=(count*10)+"%";
+  progressText.textContent=count+" of 10 questions answered";
+});
+
+form.addEventListener("submit",function(event){
+  event.preventDefault();
+
+  let score=0;
+
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=form.querySelector('input[name="'+q+'"]:checked');
+    const feedback=document.getElementById("feedback"+(index+1));
+
+    if(selected && selected.value===answers[q]){
+      score++;
+      feedback.innerHTML='<p class="correct">Correct! '+explanations[q]+'</p>';
+    }else{
+      feedback.innerHTML='<p class="incorrect">Incorrect. Correct answer: '+answers[q].toUpperCase()+'. '+explanations[q]+'</p>';
+    }
+  });
+
+  const percentage=score*10;
+  const result=document.getElementById("quiz-result");
+
+  result.style.display="block";
+  result.style.background=percentage>=75?"#e8f5ed":"#fff0ed";
+
+  let message="";
+  if(percentage>=90){
+    message="Excellent! You have a very good understanding of this lesson.";
+  }else if(percentage>=75){
+    message="Good work! Review any incorrect answers.";
+  }else{
+    message="Please review the lesson and try again.";
+  }
+
+  result.innerHTML=
+    "<h3>Your Score: "+score+" / 10 ("+percentage+"%)</h3>"+
+    "<p>"+message+"</p>"+
+    "<p>75% is an internal practice benchmark only. It is not an official EASA or FAA pass mark.</p>";
+
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+function resetQuiz(){
+  form.reset();
+
+  Object.keys(answers).forEach((q,index)=>{
+    document.getElementById("feedback"+(index+1)).innerHTML="";
+  });
+
+  progressBar.style.width="0%";
+  progressText.textContent="0 of 10 questions answered";
+
+  const result=document.getElementById("quiz-result");
+  result.style.display="none";
+  result.innerHTML="";
+
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
