@@ -4,231 +4,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Module 1 - Mathematics | Aviation Training by Ba Vuong</title>
+
 <style>
 :root {
   --navy: #102b4e;
   --blue: #2878c8;
   --light: #eaf4fc;
   --white: #ffffff;
-  --text: #26384a;
+  --text: #263445;
+  --muted: #64748b;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, sans-serif;
+  background: #f5f8fc;
   color: var(--text);
-  background: #f4f7fb;
   line-height: 1.6;
 }
+
 header {
   background: var(--navy);
   color: white;
-  padding: 18px 6%;
+  padding: 28px 20px;
+  text-align: center;
 }
-header a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
 }
-.hero {
-  background: linear-gradient(120deg, #102b4e, #23649c);
-  color: white;
-  padding: 55px 6%;
+
+header p {
+  margin: 8px 0 0;
+  color: #d9eaff;
 }
-.hero h1 { margin: 0 0 10px; font-size: 34px; }
-.hero p { max-width: 760px; margin: 0; }
+
 .container {
   max-width: 1100px;
-  margin: 35px auto;
-  padding: 0 20px;
+  margin: auto;
+  padding: 30px 20px;
 }
-.section-title {
-  color: var(--navy);
-  border-left: 5px solid var(--blue);
-  padding-left: 12px;
-  margin-bottom: 20px;
-}
+
 .intro {
   background: white;
-  padding: 22px;
-  border-radius: 10px;
+  padding: 25px;
+  border-radius: 12px;
   margin-bottom: 30px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+  border-left: 5px solid var(--blue);
 }
-.lessons {
+
+h2 {
+  color: var(--navy);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
-.lesson {
+
+.card {
   background: white;
-  border-radius: 10px;
   padding: 22px;
+  border-radius: 12px;
   border-top: 4px solid var(--blue);
-  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+  box-shadow: 0 3px 12px rgba(16,43,78,0.07);
+  display: flex;
+  flex-direction: column;
 }
-.lesson h3 { color: var(--navy); margin-top: 0; }
-.lesson p { min-height: 48px; }
-.lesson a {
+
+.card h3 {
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  flex-grow: 1;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--navy);
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.card a {
   display: inline-block;
   background: var(--blue);
   color: white;
   text-decoration: none;
-  padding: 9px 15px;
-  border-radius: 5px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-align: center;
   font-weight: bold;
+  margin-top: 10px;
 }
-.lesson a:hover { background: var(--navy); }
-.info {
+
+.card a:hover {
+  background: var(--navy);
+}
+
+.resources {
+  margin-top: 45px;
   background: var(--light);
-  border-radius: 10px;
-  padding: 22px;
-  margin-top: 30px;
+  padding: 25px;
+  border-radius: 12px;
 }
+
+.resources .card {
+  border-top-color: var(--navy);
+}
+
+.note {
+  background: #fff8e7;
+  border-left: 4px solid #d69e2e;
+  padding: 16px;
+  border-radius: 7px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
 footer {
   background: var(--navy);
   color: white;
   text-align: center;
-  padding: 22px;
-  margin-top: 50px;
+  padding: 20px;
+  margin-top: 40px;
 }
-@media (max-width: 600px) {
-  .hero h1 { font-size: 27px; }
+
+.back {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <a href="index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
-</header>
-
-<section class="hero">
   <h1>MODULE 1 – MATHEMATICS</h1>
-  <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
-  <p>Học phần 1 – Toán học dành cho học viên kỹ thuật bảo dưỡng tàu bay.</p>
-</section>
+  <p>EASA Part-66 B1/B2 and FAA Aviation Mechanic – Learning Programme</p>
+</header>
 
 <main class="container">
 
-  <section class="intro">
-    <h2 class="section-title">Learning Objectives / Mục tiêu học tập</h2>
-    <p>After completing this module, learners should be able to:</p>
-    <ul>
-      <li>Apply basic arithmetic operations in technical calculations.</li>
-      <li>Understand and rearrange simple algebraic equations.</li>
-      <li>Calculate basic geometric dimensions, areas and volumes.</li>
-      <li>Apply basic trigonometric principles.</li>
-      <li>Read simple graphs and understand basic statistical data.</li>
-    </ul>
-    <p><strong>Sau khi hoàn thành học phần, học viên có thể:</strong></p>
-    <ul>
-      <li>Thực hiện các phép tính số học cơ bản trong tính toán kỹ thuật.</li>
-      <li>Hiểu và biến đổi các phương trình đại số đơn giản.</li>
-      <li>Tính toán các kích thước, diện tích và thể tích hình học cơ bản.</li>
-      <li>Áp dụng các nguyên lý lượng giác cơ bản.</li>
-      <li>Đọc biểu đồ và hiểu dữ liệu thống kê cơ bản.</li>
-    </ul>
-  </section>
+<a class="back" href="index.html">← Back to Home</a>
 
-  <h2 class="section-title">Lessons / Nội dung bài học</h2>
+<section class="intro">
+  <h2>Module Overview – Tổng quan</h2>
 
-  <section class="lessons">
-    <article class="lesson">
-      <h3>1.1 Arithmetic / Số học</h3>
-      <p>Basic operations, fractions, decimals, percentages and ratios.<br>
-      Các phép tính cơ bản, phân số, số thập phân, phần trăm và tỷ lệ.</p>
-      <a href="lessons/lesson-1-1.html">Study Lesson / Học bài</a>
-    </article>
+  <p>
+    Mathematics provides the fundamental knowledge required to understand
+    aircraft maintenance measurements, calculations, engineering principles
+    and technical data.
+  </p>
 
-    <article class="lesson">
-      <h3>1.2 Algebra / Đại số</h3>
-      <p>Variables, expressions, equations and formula rearrangement.<br>
-      Biến số, biểu thức, phương trình và biến đổi công thức.</p>
-      <a href="lessons/lesson-1-2.html">Study Lesson / Học bài</a>
-    </article>
+  <p>
+    Toán học cung cấp kiến thức nền tảng cần thiết để hiểu các phép đo,
+    tính toán bảo dưỡng máy bay, nguyên lý kỹ thuật và dữ liệu kỹ thuật.
+  </p>
 
-    <article class="lesson">
-      <h3>1.3 Geometry and Mensuration / Hình học và đo lường</h3>
-      <p>Shapes, dimensions, perimeter, area and volume.<br>
-      Hình dạng, kích thước, chu vi, diện tích và thể tích.</p>
-      <a href="lessons/lesson-1-3.html">Study Lesson / Học bài</a>
-    </article>
+  <p><strong>Target learners:</strong> Basic Aircraft Maintenance B1.1 and B2 students.</p>
+  <p><strong>Learning approach:</strong> English–Vietnamese lessons, worked examples, aircraft maintenance applications and assessments.</p>
+</section>
 
-    <article class="lesson">
-      <h3>1.4 Trigonometry / Lượng giác</h3>
-      <p>Right-angle triangles, sine, cosine and tangent.<br>
-      Tam giác vuông, sin, cos và tan.</p>
-      <a href="lessons/lesson-1-4.html">Study Lesson / Học bài</a>
-    </article>
+<section>
+  <h2 class="section-title">MODULE CONTENT</h2>
+  <p class="subtitle">Six learning units – Sáu bài học</p>
 
-    <article class="lesson">
-      <h3>1.5 Graphs and Basic Statistics / Đồ thị và thống kê</h3>
-      <p>Graphs, mean, median, mode and range.<br>
-      Biểu đồ, giá trị trung bình, trung vị, yếu vị và khoảng biến thiên.</p>
-      <a href="lessons/lesson-1-5.html">Study Lesson / Học bài</a>
-    </article>
-  </section>
+  <div class="grid">
 
-  
-  <section class="info">
-    <h2 class="section-title">Module Learning Resources / Tài liệu học tập</h2>
-
-    <div class="lessons">
-
-      <article class="lesson">
-        <h3>Formula Summary / Tổng hợp công thức</h3>
-        <p>
-          Quick reference of important mathematical formulas,
-          equations and unit conversions.
-          <br>
-          Tổng hợp các công thức toán học, phương trình và chuyển đổi đơn vị quan trọng.
-        </p>
-        <a href="lessons/module-1-formula-summary.html">
-          View Formulas / Xem công thức
-        </a>
-      </article>
-
-      <article class="lesson">
-        <h3>Practice Exercises / Bài tập luyện tập</h3>
-        <p>
-          15 multiple-choice questions covering all five topics.
-          <br>
-          15 câu hỏi trắc nghiệm bao quát cả năm chủ đề.
-        </p>
-        <a href="lessons/module-1-practice-exercises.html">
-          Start Practice / Bắt đầu luyện tập
-        </a>
-      </article>
-
-      <article class="lesson">
-        <h3>Final Assessment / Kiểm tra cuối Module</h3>
-        <p>
-          30 multiple-choice questions with automatic marking and explanations.
-          <br>
-          30 câu hỏi trắc nghiệm có chức năng tự chấm điểm và giải thích đáp án.
-        </p>
-        <a href="lessons/module-1-final-assessment.html">
-          Start Assessment / Bắt đầu kiểm tra
-        </a>
-      </article>
-
+    <div class="card">
+      <span class="tag">EASA 1.1 | FAA General</span>
+      <h3>1.1 Arithmetic – Số học</h3>
+      <p>
+        Number systems, basic operations, fractions, decimals, percentages,
+        ratios, proportions, powers, roots and unit conversions.
+      </p>
+      <a href="lessons/lesson-1-1.html">Explore Lesson 1.1 →</a>
     </div>
-  </section>
 
+    <div class="card">
+      <span class="tag">EASA 1.2 | FAA General</span>
+      <h3>1.2 Algebra – Đại số</h3>
+      <p>
+        Algebraic expressions, equations, indices, rearranging formulae
+        and mathematical problem solving.
+      </p>
+      <a href="lessons/lesson-1-2.html">Explore Lesson 1.2 →</a>
+    </div>
 
-  <section class="info">
-    <h3>Important Note / Lưu ý</h3>
-    <p>This website provides educational learning materials. It does not replace approved aircraft maintenance data, current regulatory requirements or an approved training programme.</p>
-    <p>Tài liệu trên website phục vụ mục đích học tập, không thay thế tài liệu bảo dưỡng tàu bay được phê chuẩn, quy định hiện hành hoặc chương trình đào tạo được phê chuẩn.</p>
-  </section>
+    <div class="card">
+      <span class="tag">EASA 1.3 | FAA General</span>
+      <h3>1.3 Geometry and Mensuration – Hình học và đo lường</h3>
+      <p>
+        Geometrical constructions, shapes, perimeter, area, volume,
+        circles and practical measurements.
+      </p>
+      <a href="lessons/lesson-1-3.html">Explore Lesson 1.3 →</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">EASA 1.3 | FAA General</span>
+      <h3>1.4 Graphical Representation – Biểu diễn đồ thị</h3>
+      <p>
+        Cartesian coordinates, graphical representation, interpreting
+        mathematical relationships and technical graphs.
+      </p>
+      <a href="lessons/lesson-1-4.html">Explore Lesson 1.4 →</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">EASA 1.3 | FAA General</span>
+      <h3>1.5 Trigonometry – Lượng giác</h3>
+      <p>
+        Angles, right-angled triangles, sine, cosine, tangent
+        and practical trigonometric calculations.
+      </p>
+      <a href="lessons/lesson-1-5.html">Explore Lesson 1.5 →</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">Additional Learning – Mở rộng</span>
+      <h3>1.6 Aircraft Maintenance Mathematics</h3>
+      <p>
+        Applied calculations including torque conversions,
+        compression ratio, dimensional calculations and maintenance examples.
+      </p>
+      <a href="lessons/lesson-1-6.html">Explore Lesson 1.6 →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="resources">
+  <h2 class="section-title">LEARNING RESOURCES</h2>
+  <p class="subtitle">Tài liệu học tập và đánh giá</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Formula Summary</h3>
+      <p>Important mathematical formulas, definitions and units.</p>
+      <a href="lessons/module-1-formula-summary.html">View Formulas →</a>
+    </div>
+
+    <div class="card">
+      <h3>Practice Exercises</h3>
+      <p>Practice questions with answers and explanations.</p>
+      <a href="lessons/module-1-practice-exercises.html">Start Practice →</a>
+    </div>
+
+    <div class="card">
+      <h3>Final Assessment</h3>
+      <p>Comprehensive knowledge assessment for Module 1.</p>
+      <a href="lessons/module-1-final-assessment.html">Take Assessment →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="note">
+  <strong>Important learning note:</strong>
+  This website is an independent educational resource. Its content is
+  being developed with reference to EASA Part-66 and FAA Aviation Mechanic
+  knowledge requirements. It is not an approved EASA or FAA training
+  programme, and does not replace official regulatory documents or
+  approved maintenance data.
+</section>
 
 </main>
 
 <footer>
-  <p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
-  <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
+  <p>Aircraft Maintenance Engineering Knowledge and Training</p>
 </footer>
 
 </body>
