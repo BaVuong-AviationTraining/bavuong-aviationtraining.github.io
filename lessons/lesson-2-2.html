@@ -8,113 +8,85 @@
 
 <style>
 :root {
-  --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --muted: #64748b;
-  --green: #16834a;
-  --red: #c0392b;
+  --navy:#102b4e;
+  --blue:#1769aa;
+  --light:#eaf4fc;
+  --bg:#f4f8fc;
+  --text:#263445;
+  --muted:#63758a;
+  --border:#d8e3ee;
+  --green:#16834b;
+  --red:#c0392b;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8fc;
-  color: var(--text);
-  line-height: 1.7;
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 20px;
+header{background:linear-gradient(120deg,#102b4e,#1769aa);color:white;padding:35px 20px}
+.header-inner,main{max-width:1050px;margin:auto}
+header h1{margin:0 0 8px;font-size:29px}
+header p{margin:5px 0}
+nav{background:white;padding:12px 20px;border-bottom:1px solid var(--border)}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold}
+main{padding:25px 18px 55px}
+section{
+  background:white;padding:24px;margin-bottom:20px;
+  border-radius:12px;border:1px solid var(--border)
 }
-.header-content, .container {
-  max-width: 1000px;
-  margin: auto;
+h2{color:var(--navy);margin-top:0;border-bottom:2px solid var(--light);padding-bottom:9px}
+h3{color:var(--blue)}
+.tag{
+  display:inline-block;background:var(--light);color:var(--navy);
+  padding:5px 10px;border-radius:5px;font-size:13px;margin:3px
 }
-header a { color: #b9dcff; text-decoration: none; }
-header h1 { margin: 12px 0 5px; font-size: 30px; }
-header p { margin: 5px 0; color: #dcecff; }
-.container { margin: 28px auto; padding: 0 18px; }
-.card {
-  background: white;
-  padding: 24px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(16,43,78,.07);
+.note,.warning{
+  padding:14px 17px;margin:15px 0;border-radius:5px
 }
-h2 {
-  color: var(--navy);
-  border-bottom: 2px solid #d8eafa;
-  padding-bottom: 9px;
-  margin-top: 0;
+.note{background:var(--light);border-left:4px solid var(--blue)}
+.warning{background:#fff5e8;border-left:4px solid #e39a32}
+.formula{
+  background:#f2f7fc;border:1px solid var(--border);
+  border-radius:8px;padding:13px;margin:12px 0;
+  text-align:center;font-weight:bold;color:var(--navy);font-size:19px
 }
-h3 { color: var(--blue); margin-top: 22px; }
-.highlight {
-  background: var(--light);
-  border-left: 4px solid var(--blue);
-  padding: 14px 18px;
-  margin: 16px 0;
-  border-radius: 5px;
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--light);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:15px 0}
+.card{background:#f6faff;border:1px solid var(--border);border-radius:9px;padding:15px}
+.card h3{margin-top:0}
+.diagram{
+  background:#f8fbfe;border:1px solid var(--border);
+  padding:18px;border-radius:9px;margin:15px 0;text-align:center
 }
-.formula {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 17px;
-  border-radius: 8px;
-  font-size: 22px;
-  font-weight: bold;
-  margin: 16px 0;
+.diagram svg{max-width:100%;height:auto}
+.quiz-question{border:1px solid var(--border);border-radius:9px;padding:17px;margin:17px 0}
+.quiz-question p{font-weight:bold}
+.quiz-question label{
+  display:block;padding:8px 10px;margin:5px 0;
+  background:#f6f9fc;border-radius:5px;cursor:pointer
 }
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-th, td { border: 1px solid #d6e0eb; padding: 11px; text-align: left; }
-th { background: var(--light); color: var(--navy); }
-.quiz-question { padding: 16px 0; border-bottom: 1px solid #e1e8f0; }
-.quiz-question p { font-weight: bold; }
-.quiz-question label {
-  display: block;
-  padding: 7px 10px;
-  margin: 5px 0;
-  background: #f5f8fc;
-  border-radius: 5px;
-  cursor: pointer;
+.quiz-question label:hover{background:var(--light)}
+.quiz-question input{margin-right:8px}
+.feedback{margin-top:8px;font-size:14px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+button{
+  background:var(--navy);color:white;border:0;border-radius:7px;
+  padding:12px 22px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 7px 0
 }
-.quiz-question label:hover { background: var(--light); }
-button {
-  background: var(--blue);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  margin: 15px 8px 0 0;
-}
-button:hover { background: var(--navy); }
-#result {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 8px;
-  display: none;
-  background: var(--light);
-}
-.correct { color: var(--green); font-weight: bold; }
-.incorrect { color: var(--red); font-weight: bold; }
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 40px;
-}
-footer a { color: #b9dcff; text-decoration: none; }
-@media(max-width:600px) {
-  header h1 { font-size: 24px; }
-  .card { padding: 17px; }
-  table { font-size: 14px; }
+button:hover{background:var(--blue)}
+.progress-container{height:10px;background:#e4ebf2;border-radius:10px;overflow:hidden;margin:15px 0}
+#progress{width:0;height:100%;background:var(--blue);transition:width .3s}
+#result{display:none;padding:20px;margin-top:20px;border-radius:9px;background:var(--light)}
+footer{text-align:center;padding:22px;background:var(--navy);color:white;font-size:13px}
+@media(max-width:600px){
+  header h1{font-size:23px}
+  section{padding:17px}
+  main{padding:15px 10px 35px}
+  table{font-size:13px}
+  th,td{padding:7px}
 }
 </style>
 </head>
@@ -122,368 +94,926 @@ footer a { color: #b9dcff; text-decoration: none; }
 <body>
 
 <header>
-  <div class="header-content">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-    <h1>Lesson 2.2 – Mechanics</h1>
-    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
-    <p><strong>Bài 2.2 – Cơ học | Kiến thức Vật lý cơ bản</strong></p>
+  <div class="header-inner">
+    <p>AVIATION TRAINING BY BA VUONG</p>
+    <h1>MODULE 2 – PHYSICS</h1>
+    <h2 style="color:white;border:none;padding:0;margin:5px 0">LESSON 2.2 – MECHANICS</h2>
+    <p>CƠ HỌC</p>
+    <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
   </div>
 </header>
 
-<main class="container">
+<nav>
+  <div class="header-inner">
+    <a href="../module-2.html">← Back to Module 2</a>
+  </div>
+</nav>
 
-<section class="card">
-  <h2>1. Learning Objectives / Mục tiêu bài học</h2>
-  <p>After completing this lesson, learners should be able to:</p>
-  <p>Sau khi hoàn thành bài học, học viên có thể:</p>
-  <ul>
-    <li>Define force, motion and acceleration. / Định nghĩa lực, chuyển động và gia tốc.</li>
-    <li>Explain Newton's three laws of motion. / Giải thích ba định luật chuyển động Newton.</li>
-    <li>Understand work, energy and power. / Hiểu công, năng lượng và công suất.</li>
-    <li>Calculate basic moments and torque. / Tính mô-men lực và mô-men xoắn cơ bản.</li>
-    <li>Relate mechanics to aircraft maintenance. / Liên hệ cơ học với công việc bảo dưỡng máy bay.</li>
-  </ul>
+<main>
+
+<section>
+  <h2>1. Lesson Information – Thông tin bài học</h2>
+  <span class="tag">EASA Part-66 Module 2 – Physics</span>
+  <span class="tag">B1.1 / B2</span>
+  <span class="tag">Level 2 – selected topics</span>
+  <span class="tag">FAA Physics for Aviation</span>
+
+  <p><strong>Subject:</strong> Mechanics – Cơ học</p>
+  <p><strong>Training level:</strong> Basic Aircraft Maintenance</p>
+
+  <div class="note">
+    This lesson provides a structured introduction to mechanics and
+    related engineering principles. It supports the relevant physics
+    knowledge in EASA Part-66 Module 2 and FAA Aviation Mechanic General
+    knowledge. The lesson headings are educational divisions, not a
+    claim that the two regulatory syllabi are identical.
+  </div>
 </section>
 
-<section class="card">
-  <h2>2. Force and Motion / Lực và chuyển động</h2>
+<section>
+  <h2>2. Learning Objectives – Mục tiêu học tập</h2>
+  <p>After completing this lesson, students should be able to:</p>
+  <ol>
+    <li>Explain motion, distance, displacement, speed and velocity.
+      <br><em>Giải thích chuyển động, quãng đường, độ dịch chuyển, tốc độ và vận tốc.</em>
+    </li>
+    <li>Define acceleration and calculate basic motion quantities.
+      <br><em>Định nghĩa gia tốc và tính các đại lượng chuyển động cơ bản.</em>
+    </li>
+    <li>Explain force, mass, weight and Newton's Laws of Motion.
+      <br><em>Giải thích lực, khối lượng, trọng lượng và các định luật Newton.</em>
+    </li>
+    <li>Describe gravity, friction and moments.
+      <br><em>Mô tả trọng lực, ma sát và mômen lực.</em>
+    </li>
+    <li>Calculate basic work, energy and power.
+      <br><em>Tính công, năng lượng và công suất cơ bản.</em>
+    </li>
+    <li>Relate mechanical principles to aircraft maintenance.
+      <br><em>Liên hệ các nguyên lý cơ học với công việc bảo dưỡng tàu bay.</em>
+    </li>
+  </ol>
+</section>
 
-  <h3>2.1 Force / Lực</h3>
-  <p><strong>English:</strong> Force is a push or pull that can change the motion, direction or shape of an object.</p>
-  <p><strong>Tiếng Việt:</strong> Lực là tác dụng đẩy hoặc kéo có thể làm thay đổi chuyển động, hướng chuyển động hoặc hình dạng của một vật.</p>
+<section>
+  <h2>3. Motion – Chuyển động</h2>
 
-  <div class="highlight">
-    <strong>SI unit / Đơn vị SI:</strong> Newton (N)
-    <p>One Newton is the force required to accelerate a mass of 1 kg at 1 m/s².</p>
-    <p>Một Newton là lực cần thiết để tạo gia tốc 1 m/s² cho vật có khối lượng 1 kg.</p>
+  <h3>3.1 Distance and Displacement – Quãng đường và độ dịch chuyển</h3>
+  <p>
+    <strong>Distance</strong> is the total length of the path travelled.
+    It is a scalar quantity.
+  </p>
+  <p>
+    <strong>Displacement</strong> is the change in position from the
+    starting point to the ending point. It has both magnitude and direction.
+  </p>
+  <p>
+    <strong>Quãng đường</strong> là tổng chiều dài đường đi của vật.
+    Đây là đại lượng vô hướng.
+  </p>
+  <p>
+    <strong>Độ dịch chuyển</strong> là sự thay đổi vị trí từ điểm đầu
+    đến điểm cuối, có cả độ lớn và hướng.
+  </p>
+
+  <div class="note">
+    Example: An aircraft travels 3 km east and then 4 km west.
+    The total distance is 7 km, but the displacement is 1 km west.
+    <br><br>
+    Ví dụ: Một tàu bay di chuyển 3 km về phía đông rồi 4 km về phía tây.
+    Quãng đường là 7 km, nhưng độ dịch chuyển là 1 km về phía tây.
   </div>
 
-  <h3>2.2 Motion / Chuyển động</h3>
-  <p>Motion is a change in the position of an object over time.</p>
-  <p>Chuyển động là sự thay đổi vị trí của một vật theo thời gian.</p>
+  <h3>3.2 Speed and Velocity – Tốc độ và vận tốc</h3>
+  <p>
+    Speed is the rate at which distance is travelled.
+    Velocity is the rate of change of displacement and includes direction.
+  </p>
+  <p>
+    Tốc độ là quãng đường đi được trong một đơn vị thời gian.
+    Vận tốc là tốc độ thay đổi độ dịch chuyển và có hướng.
+  </p>
 
-  <h3>2.3 Speed and Velocity / Tốc độ và vận tốc</h3>
-  <p><strong>Speed:</strong> Distance travelled per unit of time. It has magnitude only.</p>
-  <p><strong>Tốc độ:</strong> Quãng đường đi được trong một đơn vị thời gian. Chỉ có độ lớn.</p>
-  <div class="formula">Speed = Distance / Time</div>
+  <div class="formula">Average speed = Total distance / Total time</div>
+  <div class="formula">Average velocity = Displacement / Time</div>
 
-  <p><strong>Velocity:</strong> Rate of change of displacement, including direction.</p>
-  <p><strong>Vận tốc:</strong> Tốc độ thay đổi độ dịch chuyển, có xét đến hướng.</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A vehicle travels 120 km in 2 hours.
+  </p>
+  <div class="formula">Average speed = 120 / 2 = 60 km/h</div>
+  <p>
+    Một phương tiện đi được 120 km trong 2 giờ.
+    Tốc độ trung bình là 60 km/h.
+  </p>
 
-  <h3>2.4 Acceleration / Gia tốc</h3>
-  <p>Acceleration is the rate of change of velocity with time.</p>
-  <p>Gia tốc là tốc độ thay đổi vận tốc theo thời gian.</p>
+  <h3>3.3 Acceleration – Gia tốc</h3>
+  <p>
+    Acceleration is the rate of change of velocity with time.
+    It occurs when speed or direction changes.
+  </p>
+  <p>
+    Gia tốc là tốc độ thay đổi vận tốc theo thời gian.
+    Gia tốc xuất hiện khi tốc độ hoặc hướng chuyển động thay đổi.
+  </p>
+
   <div class="formula">a = (v - u) / t</div>
+
+  <p>Where – Trong đó:</p>
   <ul>
-    <li>a = acceleration / gia tốc (m/s²)</li>
-    <li>v = final velocity / vận tốc cuối (m/s)</li>
-    <li>u = initial velocity / vận tốc ban đầu (m/s)</li>
-    <li>t = time / thời gian (s)</li>
+    <li><strong>a:</strong> Acceleration (m/s²) – Gia tốc.</li>
+    <li><strong>v:</strong> Final velocity (m/s) – Vận tốc cuối.</li>
+    <li><strong>u:</strong> Initial velocity (m/s) – Vận tốc ban đầu.</li>
+    <li><strong>t:</strong> Time (s) – Thời gian.</li>
   </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A vehicle increases its velocity from 10 m/s to 30 m/s in 5 seconds.
+  </p>
+  <div class="formula">a = (30 - 10) / 5 = 4 m/s²</div>
+
+  <div class="note">
+    Acceleration can also be negative when velocity decreases in the
+    chosen positive direction. This is often described as deceleration
+    when it opposes the direction of motion.
+    <br>
+    Gia tốc có thể mang giá trị âm khi vận tốc giảm theo chiều dương
+    đã chọn. Trong trường hợp ngược chiều chuyển động, hiện tượng này
+    thường được gọi là giảm tốc.
+  </div>
 </section>
 
-<section class="card">
-  <h2>3. Newton's Laws of Motion / Các định luật chuyển động Newton</h2>
+<section>
+  <h2>4. Force and Newton's Laws – Lực và các định luật Newton</h2>
 
-  <h3>3.1 First Law – Law of Inertia / Định luật I – Quán tính</h3>
-  <p><strong>English:</strong> An object remains at rest or continues moving at constant velocity in a straight line unless acted upon by a resultant external force.</p>
-  <p><strong>Tiếng Việt:</strong> Một vật đứng yên sẽ tiếp tục đứng yên, hoặc một vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều nếu không có hợp lực bên ngoài tác dụng lên nó.</p>
-  <div class="highlight">
-    <strong>Aircraft example / Ví dụ hàng không:</strong>
-    <p>An aircraft on the ground remains stationary until a resultant force causes it to move.</p>
-    <p>Máy bay trên mặt đất vẫn đứng yên cho đến khi có hợp lực làm nó chuyển động.</p>
-  </div>
+  <h3>4.1 Force – Lực</h3>
+  <p>
+    A force is a push or pull that can change the motion, direction
+    or shape of an object.
+  </p>
+  <p>
+    Lực là tác dụng đẩy hoặc kéo có thể làm thay đổi chuyển động,
+    hướng hoặc hình dạng của một vật.
+  </p>
 
-  <h3>3.2 Second Law – Law of Acceleration / Định luật II – Gia tốc</h3>
-  <p><strong>English:</strong> The resultant force acting on an object equals its mass multiplied by its acceleration.</p>
-  <p><strong>Tiếng Việt:</strong> Hợp lực tác dụng lên một vật bằng khối lượng nhân với gia tốc của vật đó.</p>
   <div class="formula">F = m × a</div>
+
   <ul>
-    <li>F = force / lực (N)</li>
-    <li>m = mass / khối lượng (kg)</li>
-    <li>a = acceleration / gia tốc (m/s²)</li>
+    <li>F = Force (N) – Lực, đơn vị Newton.</li>
+    <li>m = Mass (kg) – Khối lượng, đơn vị kilogram.</li>
+    <li>a = Acceleration (m/s²) – Gia tốc.</li>
   </ul>
 
-  <div class="highlight">
-    <strong>Example / Ví dụ:</strong>
-    <p>A 10 kg object accelerates at 2 m/s². Calculate the resultant force.</p>
-    <p>Một vật có khối lượng 10 kg chuyển động với gia tốc 2 m/s². Tính hợp lực.</p>
-    <p>F = 10 × 2 = <strong>20 N</strong></p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A mass of 10 kg accelerates at 2 m/s².
+  </p>
+  <div class="formula">F = 10 × 2 = 20 N</div>
+
+  <h3>4.2 Newton's First Law – Định luật I Newton</h3>
+  <p>
+    An object remains at rest or continues moving at constant velocity
+    in a straight line unless acted upon by a resultant external force.
+  </p>
+  <p>
+    Một vật đứng yên tiếp tục đứng yên, hoặc đang chuyển động tiếp tục
+    chuyển động thẳng đều, nếu không có hợp lực bên ngoài tác dụng lên nó.
+  </p>
+
+  <div class="note">
+    <strong>Inertia – Quán tính:</strong>
+    The tendency of an object to resist changes in its state of motion.
+    <br>
+    Quán tính là xu hướng của vật chống lại sự thay đổi trạng thái chuyển động.
   </div>
 
-  <h3>3.3 Third Law – Action and Reaction / Định luật III – Lực và phản lực</h3>
-  <p><strong>English:</strong> For every action, there is an equal and opposite reaction.</p>
-  <p><strong>Tiếng Việt:</strong> Với mỗi lực tác dụng, luôn có một lực phản lực có độ lớn bằng nhau và ngược chiều.</p>
-  <div class="highlight">
-    <strong>Aircraft example / Ví dụ hàng không:</strong>
-    <p>A jet engine produces thrust by accelerating exhaust gases backwards. The corresponding reaction force acts forwards on the aircraft.</p>
-    <p>Động cơ phản lực tạo lực đẩy bằng cách gia tốc dòng khí thải về phía sau. Lực phản lực tương ứng tác dụng lên máy bay theo hướng về phía trước.</p>
+  <h3>4.3 Newton's Second Law – Định luật II Newton</h3>
+  <p>
+    The resultant force acting on an object is equal to its mass
+    multiplied by its acceleration.
+  </p>
+  <div class="formula">F = m × a</div>
+
+  <h3>4.4 Newton's Third Law – Định luật III Newton</h3>
+  <p>
+    For every action, there is an equal and opposite reaction.
+  </p>
+  <p>
+    Với mỗi lực tác dụng, luôn có một lực phản lực có độ lớn bằng
+    và ngược chiều.
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 520 175" role="img" aria-label="Action and reaction forces">
+      <rect x="190" y="50" width="140" height="65" rx="8"
+            fill="#eaf4fc" stroke="#1769aa" stroke-width="2"/>
+      <text x="260" y="87" text-anchor="middle"
+            font-size="16" fill="#102b4e">OBJECT</text>
+      <path d="M190 82 L65 82" stroke="#1769aa" stroke-width="4"/>
+      <path d="M65 82 L82 72 L82 92 Z" fill="#1769aa"/>
+      <path d="M330 82 L455 82" stroke="#c0392b" stroke-width="4"/>
+      <path d="M455 82 L438 72 L438 92 Z" fill="#c0392b"/>
+      <text x="125" y="55" text-anchor="middle" font-size="13" fill="#1769aa">Action</text>
+      <text x="395" y="55" text-anchor="middle" font-size="13" fill="#c0392b">Reaction</text>
+      <text x="260" y="145" text-anchor="middle" font-size="12" fill="#63758a">
+        Equal magnitude, opposite direction
+      </text>
+    </svg>
+    <small>Illustrative action–reaction diagram.</small>
+  </div>
+
+  <div class="note">
+    Example: A jet engine accelerates air rearwards. The air exerts an
+    opposite force on the engine, contributing to forward thrust.
+    <br>
+    Ví dụ: Động cơ phản lực gia tốc dòng khí về phía sau. Dòng khí
+    tác dụng lực ngược chiều lên động cơ, góp phần tạo lực đẩy về phía trước.
   </div>
 </section>
 
-<section class="card">
-  <h2>4. Work, Energy and Power / Công, năng lượng và công suất</h2>
+<section>
+  <h2>5. Mass, Weight and Gravity – Khối lượng, trọng lượng và trọng lực</h2>
 
-  <h3>4.1 Work / Công</h3>
-  <p><strong>English:</strong> Work is done when a force causes displacement in the direction of the force.</p>
-  <p><strong>Tiếng Việt:</strong> Công được thực hiện khi lực làm vật dịch chuyển theo hướng của lực.</p>
-  <div class="formula">W = F × d</div>
+  <h3>5.1 Mass – Khối lượng</h3>
+  <p>
+    Mass is the quantity of matter in an object. Its SI unit is kilogram (kg).
+    Mass does not depend on the local gravitational field.
+  </p>
+  <p>
+    Khối lượng là lượng vật chất chứa trong một vật, có đơn vị SI là kg.
+    Khối lượng không phụ thuộc vào cường độ trường hấp dẫn tại nơi đo.
+  </p>
+
+  <h3>5.2 Weight – Trọng lượng</h3>
+  <p>
+    Weight is the gravitational force acting on a mass.
+  </p>
+  <p>Trọng lượng là lực hấp dẫn tác dụng lên một vật.</p>
+
+  <div class="formula">W = m × g</div>
+
   <ul>
-    <li>W = work / công (J)</li>
-    <li>F = force / lực (N)</li>
-    <li>d = displacement in the force direction / độ dịch chuyển theo hướng lực (m)</li>
+    <li>W = Weight (N) – Trọng lượng.</li>
+    <li>m = Mass (kg) – Khối lượng.</li>
+    <li>g = Gravitational acceleration (m/s²) – Gia tốc trọng trường.</li>
   </ul>
 
-  <p>For a force acting at an angle θ to the displacement:</p>
-  <p>Khi lực hợp với hướng dịch chuyển một góc θ:</p>
+  <p>
+    Near the Earth's surface, g is approximately 9.81 m/s².
+  </p>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>Calculate the weight of a 100 kg object on Earth.</p>
+  <div class="formula">W = 100 × 9.81 = 981 N</div>
+
+  <div class="note">
+    A 100 kg mass remains 100 kg in different gravitational fields,
+    but its weight changes with gravitational acceleration.
+    <br>
+    Vật có khối lượng 100 kg vẫn có khối lượng 100 kg trong các trường
+    hấp dẫn khác nhau, nhưng trọng lượng thay đổi theo gia tốc trọng trường.
+  </div>
+
+  <h3>5.3 Gravity – Trọng lực</h3>
+  <p>
+    Gravity is the attractive force between masses. On Earth it causes
+    objects to have weight and gives them a downward acceleration
+    when falling freely, neglecting air resistance.
+  </p>
+  <p>
+    Trọng lực là lực hút giữa các vật có khối lượng. Trên Trái Đất,
+    trọng lực tạo ra trọng lượng và làm vật rơi tự do có gia tốc
+    hướng xuống nếu bỏ qua lực cản không khí.
+  </p>
+</section>
+
+<section>
+  <h2>6. Friction – Ma sát</h2>
+
+  <p>
+    Friction is a force that opposes relative motion, or the tendency
+    of relative motion, between surfaces in contact.
+  </p>
+  <p>
+    Ma sát là lực chống lại chuyển động tương đối hoặc xu hướng
+    chuyển động tương đối giữa các bề mặt tiếp xúc.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Static friction</h3>
+      <p>Prevents surfaces from starting to slide.</p>
+      <p><em>Ngăn các bề mặt bắt đầu trượt.</em></p>
+    </div>
+    <div class="card">
+      <h3>Kinetic friction</h3>
+      <p>Acts when surfaces slide relative to one another.</p>
+      <p><em>Xuất hiện khi các bề mặt trượt tương đối với nhau.</em></p>
+    </div>
+    <div class="card">
+      <h3>Rolling resistance</h3>
+      <p>Resists the rolling motion of a wheel.</p>
+      <p><em>Chống lại chuyển động lăn của bánh xe.</em></p>
+    </div>
+  </div>
+
+  <p><strong>Factors affecting friction – Các yếu tố ảnh hưởng:</strong></p>
+  <ul>
+    <li>Nature and condition of the surfaces – Bản chất và tình trạng bề mặt.</li>
+    <li>Normal force between surfaces – Lực pháp tuyến giữa các bề mặt.</li>
+    <li>Lubrication – Điều kiện bôi trơn.</li>
+  </ul>
+
+  <div class="note">
+    Aircraft maintenance examples include friction in bearings,
+    mechanical linkages, wheel assemblies and braking systems.
+    <br>
+    Ví dụ trong bảo dưỡng tàu bay gồm ma sát tại ổ bi, cơ cấu liên kết,
+    cụm bánh xe và hệ thống phanh.
+  </div>
+</section>
+
+<section>
+  <h2>7. Work, Energy and Power – Công, năng lượng và công suất</h2>
+
+  <h3>7.1 Work – Công</h3>
+  <p>
+    Work is done when a force causes displacement in the direction
+    of the force or has a component in that direction.
+  </p>
+  <p>
+    Công được thực hiện khi lực gây ra độ dịch chuyển theo hướng của lực
+    hoặc có thành phần lực theo hướng dịch chuyển.
+  </p>
+
   <div class="formula">W = F × d × cos θ</div>
 
-  <h3>4.2 Energy / Năng lượng</h3>
-  <p>Energy is the capacity to do work.</p>
-  <p>Năng lượng là khả năng thực hiện công.</p>
+  <p>Where – Trong đó:</p>
+  <ul>
+    <li>W = Work (joule, J) – Công.</li>
+    <li>F = Force (newton, N) – Lực.</li>
+    <li>d = Displacement (metre, m) – Độ dịch chuyển.</li>
+    <li>θ = Angle between force and displacement – Góc giữa lực và độ dịch chuyển.</li>
+  </ul>
 
-  <table>
-    <tr>
-      <th>Energy type / Loại năng lượng</th>
-      <th>Description / Mô tả</th>
-      <th>Formula / Công thức</th>
-    </tr>
-    <tr>
-      <td>Kinetic energy / Động năng</td>
-      <td>Energy due to motion / Năng lượng do chuyển động</td>
-      <td>KE = ½mv²</td>
-    </tr>
-    <tr>
-      <td>Potential energy / Thế năng</td>
-      <td>Energy due to position or height in a gravitational field / Năng lượng do vị trí hoặc độ cao trong trường hấp dẫn</td>
-      <td>PE = mgh</td>
-    </tr>
-  </table>
+  <p>
+    When the force acts in the same direction as displacement,
+    θ = 0° and:
+  </p>
+  <div class="formula">W = F × d</div>
 
-  <p>Energy is measured in Joules (J). / Năng lượng được đo bằng Joule (J).</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A force of 50 N moves an object 4 m in the same direction.
+  </p>
+  <div class="formula">W = 50 × 4 = 200 J</div>
 
-  <h3>4.3 Power / Công suất</h3>
-  <p>Power is the rate at which work is done or energy is transferred.</p>
-  <p>Công suất là tốc độ thực hiện công hoặc truyền năng lượng.</p>
+  <h3>7.2 Energy – Năng lượng</h3>
+  <p>
+    Energy is the capacity to do work. It can exist in different forms.
+  </p>
+  <p>
+    Năng lượng là khả năng thực hiện công. Năng lượng tồn tại dưới
+    nhiều dạng khác nhau.
+  </p>
+
+  <h4>Kinetic Energy – Động năng</h4>
+  <p>Energy possessed by an object due to its motion.</p>
+  <p><em>Năng lượng mà vật có được do chuyển động.</em></p>
+  <div class="formula">KE = ½ × m × v²</div>
+
+  <h4>Potential Energy – Thế năng</h4>
+  <p>Gravitational potential energy due to height above a reference level.</p>
+  <p><em>Thế năng trọng trường do độ cao so với mốc tham chiếu.</em></p>
+  <div class="formula">PE = m × g × h</div>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A 2 kg object moves at 3 m/s. Calculate its kinetic energy.
+  </p>
+  <div class="formula">KE = ½ × 2 × 3² = 9 J</div>
+
+  <h3>7.3 Power – Công suất</h3>
+  <p>
+    Power is the rate at which work is done or energy is transferred.
+  </p>
+  <p>
+    Công suất là tốc độ thực hiện công hoặc truyền năng lượng.
+  </p>
+
   <div class="formula">P = W / t</div>
-  <p>SI unit: Watt (W). / Đơn vị SI: Watt (W).</p>
+  <div class="formula">P = E / t</div>
+
+  <p>
+    For a constant force acting in the direction of velocity:
+  </p>
+  <div class="formula">P = F × v</div>
+
+  <ul>
+    <li>P = Power (watt, W) – Công suất.</li>
+    <li>W = Work (joule, J) – Công.</li>
+    <li>E = Energy (joule, J) – Năng lượng.</li>
+    <li>t = Time (second, s) – Thời gian.</li>
+    <li>F = Force (newton, N) – Lực.</li>
+    <li>v = Velocity (m/s) – Vận tốc.</li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A machine performs 600 J of work in 10 seconds.
+  </p>
+  <div class="formula">P = 600 / 10 = 60 W</div>
+
+  <div class="note">
+    Remember the SI units:
+    <ul>
+      <li>Work and energy: joule (J).</li>
+      <li>Power: watt (W).</li>
+      <li>Force: newton (N).</li>
+    </ul>
+    Cần nhớ các đơn vị SI: công và năng lượng là joule;
+    công suất là watt; lực là newton.
+  </div>
 </section>
 
-<section class="card">
-  <h2>5. Moments and Torque / Mô-men lực và mô-men xoắn</h2>
+<section>
+  <h2>8. Moments and Levers – Mômen lực và đòn bẩy</h2>
 
-  <h3>5.1 Moment of a Force / Mô-men lực</h3>
-  <p><strong>English:</strong> The moment of a force is the turning effect produced by a force about a pivot or reference point.</p>
-  <p><strong>Tiếng Việt:</strong> Mô-men lực là tác dụng làm quay của một lực quanh điểm tựa hoặc điểm tham chiếu.</p>
+  <h3>8.1 Moment of a Force – Mômen lực</h3>
+  <p>
+    The moment of a force is its turning effect about a point or axis.
+  </p>
+  <p>
+    Mômen lực là tác dụng làm quay của lực quanh một điểm hoặc trục.
+  </p>
 
   <div class="formula">Moment = Force × Perpendicular distance</div>
-  <p><strong>M = F × d</strong></p>
+  <div class="formula">M = F × d</div>
+
+  <p>Where – Trong đó:</p>
   <ul>
-    <li>M = moment (N·m) / mô-men lực</li>
-    <li>F = force (N) / lực</li>
-    <li>d = perpendicular distance (m) / cánh tay đòn vuông góc</li>
+    <li>M = Moment (N·m) – Mômen lực.</li>
+    <li>F = Force (N) – Lực.</li>
+    <li>d = Perpendicular distance (m) – Cánh tay đòn vuông góc.</li>
   </ul>
 
-  <div class="highlight">
-    <strong>Example / Ví dụ:</strong>
-    <p>A force of 50 N acts at a perpendicular distance of 0.2 m from a pivot.</p>
-    <p>Một lực 50 N tác dụng tại khoảng cách vuông góc 0,2 m so với điểm tựa.</p>
-    <p>M = 50 × 0.2 = <strong>10 N·m</strong></p>
+  <div class="diagram">
+    <svg viewBox="0 0 520 205" role="img" aria-label="Lever moment diagram">
+      <path d="M90 145 L430 145" stroke="#1769aa" stroke-width="8" stroke-linecap="round"/>
+      <path d="M260 145 L235 185 L285 185 Z" fill="#e39a32" stroke="#102b4e"/>
+      <path d="M140 140 L140 45" stroke="#c0392b" stroke-width="4"/>
+      <path d="M132 57 L140 42 L148 57" fill="none" stroke="#c0392b" stroke-width="3"/>
+      <text x="150" y="48" font-size="14" fill="#c0392b">Force (F)</text>
+      <path d="M140 110 L260 110" stroke="#1769aa" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="200" y="100" text-anchor="middle" font-size="13" fill="#1769aa">Distance (d)</text>
+      <text x="260" y="202" text-anchor="middle" font-size="12" fill="#63758a">Pivot / Fulcrum</text>
+    </svg>
+    <small>Lever and moment arm – Đòn bẩy và cánh tay đòn.</small>
   </div>
 
-  <h3>5.2 Torque / Mô-men xoắn</h3>
-  <p>Torque is the turning effect of a force around an axis. It is important in rotating mechanical systems.</p>
-  <p>Mô-men xoắn là tác dụng làm quay của lực quanh một trục. Đại lượng này quan trọng trong các hệ thống cơ khí quay.</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A force of 20 N acts perpendicular to a lever at a distance of 0.5 m
+    from the pivot.
+  </p>
+  <div class="formula">M = 20 × 0.5 = 10 N·m</div>
 
-  <p><strong>Aircraft maintenance application / Ứng dụng bảo dưỡng:</strong></p>
+  <h3>8.2 Levers – Đòn bẩy</h3>
+  <p>
+    A lever is a rigid bar that rotates about a fixed point called
+    a fulcrum or pivot.
+  </p>
+  <p>
+    Đòn bẩy là một thanh cứng quay quanh một điểm cố định gọi là
+    điểm tựa hoặc trục quay.
+  </p>
+
+  <p>Basic lever types – Các loại đòn bẩy cơ bản:</p>
   <ul>
-    <li>Rotating shafts and mechanical drives. / Trục quay và hệ thống truyền động cơ khí.</li>
-    <li>Fastener tightening concepts. / Nguyên lý siết chặt các chi tiết liên kết.</li>
-    <li>Mechanical linkages and control mechanisms. / Cơ cấu liên kết và cơ cấu điều khiển.</li>
+    <li>First-class lever: Fulcrum between effort and load.
+      <br><em>Đòn bẩy loại 1: Điểm tựa nằm giữa lực tác dụng và tải.</em>
+    </li>
+    <li>Second-class lever: Load between fulcrum and effort.
+      <br><em>Đòn bẩy loại 2: Tải nằm giữa điểm tựa và lực tác dụng.</em>
+    </li>
+    <li>Third-class lever: Effort between fulcrum and load.
+      <br><em>Đòn bẩy loại 3: Lực tác dụng nằm giữa điểm tựa và tải.</em>
+    </li>
   </ul>
 
-  <div class="highlight">
-    <strong>Important / Lưu ý:</strong>
-    <p>Torque values for aircraft fasteners must always be obtained from the applicable approved maintenance data. The examples in this lesson are educational only.</p>
-    <p>Giá trị mô-men siết của chi tiết máy bay phải luôn được tra cứu trong tài liệu bảo dưỡng được phê chuẩn tương ứng. Các ví dụ trong bài chỉ phục vụ mục đích đào tạo.</p>
+  <h3>8.3 Equilibrium of Moments – Cân bằng mômen</h3>
+  <p>
+    For rotational equilibrium about a fixed point, the algebraic sum
+    of moments about that point is zero.
+  </p>
+  <div class="formula">ΣM = 0</div>
+  <p>
+    Đối với trạng thái cân bằng quay quanh một điểm cố định,
+    tổng đại số các mômen quanh điểm đó bằng không.
+  </p>
+</section>
+
+<section>
+  <h2>9. Momentum – Động lượng</h2>
+
+  <p>
+    Momentum is the product of an object's mass and velocity.
+  </p>
+  <p>
+    Động lượng là tích của khối lượng và vận tốc của một vật.
+  </p>
+
+  <div class="formula">p = m × v</div>
+
+  <ul>
+    <li>p = Momentum (kg·m/s) – Động lượng.</li>
+    <li>m = Mass (kg) – Khối lượng.</li>
+    <li>v = Velocity (m/s) – Vận tốc.</li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A 5 kg object moves at 4 m/s.
+  </p>
+  <div class="formula">p = 5 × 4 = 20 kg·m/s</div>
+
+  <h3>Conservation of Momentum – Bảo toàn động lượng</h3>
+  <p>
+    In an isolated system with no net external force, total momentum
+    remains constant.
+  </p>
+  <p>
+    Trong một hệ cô lập không có hợp lực bên ngoài, tổng động lượng
+    được bảo toàn.
+  </p>
+</section>
+
+<section>
+  <h2>10. Mechanical Applications in Aircraft Maintenance</h2>
+  <p><em>Ứng dụng cơ học trong bảo dưỡng tàu bay</em></p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Aircraft lifting</h3>
+      <p>
+        Understanding mass, weight, gravity and force is essential
+        when studying lifting and support arrangements.
+      </p>
+      <p><em>Hiểu khối lượng, trọng lượng, trọng lực và lực khi tìm hiểu
+      việc nâng và đỡ tàu bay.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Landing gear and brakes</h3>
+      <p>
+        Mechanics helps explain wheel motion, friction, forces and
+        deceleration.
+      </p>
+      <p><em>Cơ học giúp giải thích chuyển động bánh xe, ma sát,
+      lực và giảm tốc.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Mechanical linkages</h3>
+      <p>
+        Levers, moments and forces help explain mechanical control
+        and linkage principles.
+      </p>
+      <p><em>Đòn bẩy, mômen và lực giúp giải thích nguyên lý cơ cấu
+      điều khiển và liên kết cơ khí.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Engine and propulsion</h3>
+      <p>
+        Newton's laws, momentum and energy help explain thrust
+        and propulsion principles.
+      </p>
+      <p><em>Các định luật Newton, động lượng và năng lượng giúp
+      giải thích nguyên lý lực đẩy và động cơ.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Tools and torque</h3>
+      <p>
+        Force and moment concepts are important when understanding
+        torque and mechanical advantage.
+      </p>
+      <p><em>Khái niệm lực và mômen quan trọng khi tìm hiểu mômen xoắn
+      và lợi thế cơ học.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Aircraft structures</h3>
+      <p>
+        Forces, loads, moments and equilibrium form a foundation
+        for understanding structural mechanics.
+      </p>
+      <p><em>Lực, tải trọng, mômen và cân bằng là nền tảng để tìm hiểu
+      cơ học kết cấu.</em></p>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>Maintenance safety:</strong>
+    The examples in this lesson explain basic scientific principles.
+    They do not provide approved aircraft lifting points, jacking
+    procedures, torque values, structural limits or maintenance
+    instructions. Always use the applicable approved maintenance data.
+    <br><br>
+    <strong>An toàn bảo dưỡng:</strong>
+    Ví dụ trong bài chỉ giải thích nguyên lý khoa học cơ bản.
+    Không sử dụng chúng thay cho vị trí nâng tàu bay, quy trình kích,
+    giá trị mômen siết, giới hạn kết cấu hoặc hướng dẫn bảo dưỡng
+    được phê chuẩn.
   </div>
 </section>
 
-<section class="card">
-  <h2>6. Application in Aircraft Maintenance / Ứng dụng trong bảo dưỡng máy bay</h2>
+<section>
+  <h2>11. Formula Summary – Tổng hợp công thức</h2>
 
   <table>
-    <tr>
-      <th>Aircraft system or component / Hệ thống hoặc chi tiết</th>
-      <th>Mechanics concept / Khái niệm cơ học</th>
-    </tr>
-    <tr>
-      <td>Landing gear / Càng hạ cánh</td>
-      <td>Force, load and moments / Lực, tải trọng và mô-men lực</td>
-    </tr>
-    <tr>
-      <td>Aircraft structure / Kết cấu máy bay</td>
-      <td>Force, acceleration and mechanical loading / Lực, gia tốc và tải trọng cơ học</td>
-    </tr>
-    <tr>
-      <td>Flight control surfaces / Bề mặt điều khiển bay</td>
-      <td>Moments and mechanical linkages / Mô-men lực và cơ cấu liên kết</td>
-    </tr>
-    <tr>
-      <td>Engine rotating components / Các chi tiết quay của động cơ</td>
-      <td>Torque, rotational motion and power / Mô-men xoắn, chuyển động quay và công suất</td>
-    </tr>
-    <tr>
-      <td>Aircraft movement / Chuyển động máy bay</td>
-      <td>Velocity and acceleration / Vận tốc và gia tốc</td>
-    </tr>
+    <tr><th>Quantity</th><th>Formula</th><th>SI Unit</th></tr>
+    <tr><td>Average speed</td><td>v = d / t</td><td>m/s</td></tr>
+    <tr><td>Acceleration</td><td>a = (v - u) / t</td><td>m/s²</td></tr>
+    <tr><td>Force</td><td>F = m × a</td><td>N</td></tr>
+    <tr><td>Weight</td><td>W = m × g</td><td>N</td></tr>
+    <tr><td>Work</td><td>W = F × d × cos θ</td><td>J</td></tr>
+    <tr><td>Kinetic energy</td><td>KE = ½mv²</td><td>J</td></tr>
+    <tr><td>Potential energy</td><td>PE = mgh</td><td>J</td></tr>
+    <tr><td>Power</td><td>P = W / t</td><td>W</td></tr>
+    <tr><td>Moment</td><td>M = F × d</td><td>N·m</td></tr>
+    <tr><td>Momentum</td><td>p = m × v</td><td>kg·m/s</td></tr>
   </table>
+
+  <div class="note">
+    Symbols may have different meanings in different contexts.
+    Always identify the quantity and units before substituting values.
+    <br>
+    Một số ký hiệu có thể mang ý nghĩa khác nhau trong các ngữ cảnh
+    khác nhau. Luôn xác định đại lượng và đơn vị trước khi thay số.
+  </div>
 </section>
 
-<section class="card">
-  <h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
-  <p>Choose the best answer. / Chọn đáp án đúng nhất.</p>
+<section>
+  <h2>12. Knowledge Check – Kiểm tra kiến thức</h2>
+
+  <p>
+    Answer all 10 questions. Select one correct answer for each question.
+    <br>
+    <em>Trả lời 10 câu hỏi. Chọn một đáp án đúng cho mỗi câu.</em>
+  </p>
+
+  <strong>Progress – Tiến độ:</strong>
+  <div class="progress-container"><div id="progress"></div></div>
+  <p id="progressText">0 / 10 questions answered</p>
 
   <form id="quizForm">
 
-    <div class="quiz-question">
-      <p>Question 1. Which formula represents Newton's Second Law?<br>Câu 1. Công thức nào biểu diễn định luật II Newton?</p>
-      <label><input type="radio" name="q1" value="a"> A. F = m × a</label>
-      <label><input type="radio" name="q1" value="b"> B. W = F × d</label>
-      <label><input type="radio" name="q1" value="c"> C. P = W / t</label>
-      <label><input type="radio" name="q1" value="d"> D. M = F / d</label>
-      <div id="feedback1"></div>
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Average speed equals total distance divided by total time.">
+      <p>1. A vehicle travels 120 km in 2 hours. What is its average speed?</p>
+      <label><input type="radio" name="q1" value="a"> A. 30 km/h</label>
+      <label><input type="radio" name="q1" value="b"> B. 60 km/h</label>
+      <label><input type="radio" name="q1" value="c"> C. 120 km/h</label>
+      <label><input type="radio" name="q1" value="d"> D. 240 km/h</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 2. A 10 kg object accelerates at 2 m/s². What is the resultant force?<br>Câu 2. Một vật 10 kg có gia tốc 2 m/s². Hợp lực tác dụng là bao nhiêu?</p>
-      <label><input type="radio" name="q2" value="a"> A. 5 N</label>
-      <label><input type="radio" name="q2" value="b"> B. 12 N</label>
-      <label><input type="radio" name="q2" value="c"> C. 20 N</label>
-      <label><input type="radio" name="q2" value="d"> D. 50 N</label>
-      <div id="feedback2"></div>
+    <div class="quiz-question" data-answer="c"
+      data-explanation="Acceleration = (30 - 10) / 5 = 4 m/s².">
+      <p>2. Velocity increases from 10 m/s to 30 m/s in 5 seconds. What is the acceleration?</p>
+      <label><input type="radio" name="q2" value="a"> A. 2 m/s²</label>
+      <label><input type="radio" name="q2" value="b"> B. 3 m/s²</label>
+      <label><input type="radio" name="q2" value="c"> C. 4 m/s²</label>
+      <label><input type="radio" name="q2" value="d"> D. 5 m/s²</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 3. What is the moment produced by a 50 N force acting at a perpendicular distance of 0.2 m?<br>Câu 3. Mô-men lực do lực 50 N tạo ra với cánh tay đòn vuông góc 0,2 m là bao nhiêu?</p>
-      <label><input type="radio" name="q3" value="a"> A. 2 N·m</label>
-      <label><input type="radio" name="q3" value="b"> B. 10 N·m</label>
-      <label><input type="radio" name="q3" value="c"> C. 25 N·m</label>
-      <label><input type="radio" name="q3" value="d"> D. 100 N·m</label>
-      <div id="feedback3"></div>
+    <div class="quiz-question" data-answer="a"
+      data-explanation="Newton's second law states that resultant force equals mass multiplied by acceleration.">
+      <p>3. Which equation represents Newton's Second Law?</p>
+      <label><input type="radio" name="q3" value="a"> A. F = m × a</label>
+      <label><input type="radio" name="q3" value="b"> B. W = F × d</label>
+      <label><input type="radio" name="q3" value="c"> C. P = W / t</label>
+      <label><input type="radio" name="q3" value="d"> D. p = m / v</label>
+      <div class="feedback"></div>
     </div>
 
-    <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
-    <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
+    <div class="quiz-question" data-answer="d"
+      data-explanation="Weight = mass × gravitational acceleration = 100 × 9.81 = 981 N.">
+      <p>4. What is the approximate weight of a 100 kg mass on Earth?</p>
+      <label><input type="radio" name="q4" value="a"> A. 100 N</label>
+      <label><input type="radio" name="q4" value="b"> B. 9.81 N</label>
+      <label><input type="radio" name="q4" value="c"> C. 1000 kg</label>
+      <label><input type="radio" name="q4" value="d"> D. 981 N</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Friction opposes relative motion or the tendency of relative motion between contacting surfaces.">
+      <p>5. What is the main effect of friction?</p>
+      <label><input type="radio" name="q5" value="a"> A. It always increases speed</label>
+      <label><input type="radio" name="q5" value="b"> B. It opposes relative motion or its tendency</label>
+      <label><input type="radio" name="q5" value="c"> C. It eliminates gravity</label>
+      <label><input type="radio" name="q5" value="d"> D. It creates mass</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="Work = force × displacement = 50 × 4 = 200 J when both directions are the same.">
+      <p>6. A force of 50 N moves an object 4 m in the same direction. What is the work done?</p>
+      <label><input type="radio" name="q6" value="a"> A. 12.5 J</label>
+      <label><input type="radio" name="q6" value="b"> B. 100 J</label>
+      <label><input type="radio" name="q6" value="c"> C. 200 J</label>
+      <label><input type="radio" name="q6" value="d"> D. 400 J</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a"
+      data-explanation="Kinetic energy = ½ × 2 × 3² = 9 J.">
+      <p>7. What is the kinetic energy of a 2 kg object moving at 3 m/s?</p>
+      <label><input type="radio" name="q7" value="a"> A. 9 J</label>
+      <label><input type="radio" name="q7" value="b"> B. 6 J</label>
+      <label><input type="radio" name="q7" value="c"> C. 12 J</label>
+      <label><input type="radio" name="q7" value="d"> D. 18 J</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="d"
+      data-explanation="Power = work / time = 600 / 10 = 60 W.">
+      <p>8. A machine performs 600 J of work in 10 seconds. What is its power?</p>
+      <label><input type="radio" name="q8" value="a"> A. 6 W</label>
+      <label><input type="radio" name="q8" value="b"> B. 10 W</label>
+      <label><input type="radio" name="q8" value="c"> C. 50 W</label>
+      <label><input type="radio" name="q8" value="d"> D. 60 W</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Moment = force × perpendicular distance = 20 × 0.5 = 10 N·m.">
+      <p>9. A 20 N force acts perpendicular to a lever 0.5 m from its pivot. What is the moment?</p>
+      <label><input type="radio" name="q9" value="a"> A. 5 N·m</label>
+      <label><input type="radio" name="q9" value="b"> B. 10 N·m</label>
+      <label><input type="radio" name="q9" value="c"> C. 20 N·m</label>
+      <label><input type="radio" name="q9" value="d"> D. 40 N·m</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="Momentum = mass × velocity = 5 × 4 = 20 kg·m/s.">
+      <p>10. What is the momentum of a 5 kg object moving at 4 m/s?</p>
+      <label><input type="radio" name="q10" value="a"> A. 1.25 kg·m/s</label>
+      <label><input type="radio" name="q10" value="b"> B. 9 kg·m/s</label>
+      <label><input type="radio" name="q10" value="c"> C. 20 kg·m/s</label>
+      <label><input type="radio" name="q10" value="d"> D. 25 kg·m/s</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit Answers</button>
+    <button type="button" onclick="resetQuiz()">Try Again</button>
   </form>
 
-  <div id="result"></div>
+  <div id="result" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2>8. Lesson Summary / Tổng kết bài học</h2>
-  <ul>
-    <li>Force can change the motion or shape of an object. / Lực có thể làm thay đổi chuyển động hoặc hình dạng của vật.</li>
-    <li>Newton's laws explain the relationship between force and motion. / Các định luật Newton giải thích mối quan hệ giữa lực và chuyển động.</li>
-    <li>Work is related to force and displacement. / Công liên quan đến lực và độ dịch chuyển.</li>
-    <li>Energy is the capacity to do work. / Năng lượng là khả năng thực hiện công.</li>
-    <li>Power is the rate of doing work. / Công suất là tốc độ thực hiện công.</li>
-    <li>Moments and torque describe turning effects. / Mô-men lực và mô-men xoắn mô tả tác dụng làm quay.</li>
-  </ul>
+<section>
+  <h2>13. References and Further Study</h2>
+  <ol>
+    <li>
+      EASA Part-66, Appendix I – Basic Knowledge Requirements,
+      Module 2: Physics.
+      <br>
+      <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules"
+         target="_blank" rel="noopener">EASA Easy Access Rules</a>
+    </li>
+    <li>
+      FAA Aviation Mechanic General, Airframe, and Powerplant
+      Airman Certification Standards.
+      <br>
+      <a href="https://www.faa.gov/training_testing/testing/acs"
+         target="_blank" rel="noopener">FAA Aviation Mechanic ACS</a>
+    </li>
+    <li>
+      FAA Aviation Maintenance Technician Handbook – General.
+      <br>
+      <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+         target="_blank" rel="noopener">FAA Aviation Handbooks</a>
+    </li>
+  </ol>
 
-  <div class="highlight">
-    <strong>Key Formulas / Các công thức cần nhớ:</strong>
-    <div class="formula">F = m × a</div>
-    <div class="formula">W = F × d</div>
-    <div class="formula">P = W / t</div>
-    <div class="formula">M = F × d</div>
+  <div class="warning">
+    This is an independent educational resource. It is not an
+    EASA-approved or FAA-approved training course and does not
+    replace official regulatory material.
   </div>
-</section>
-
-<section class="card">
-  <h2>Next Lesson / Bài học tiếp theo</h2>
-  <h3>Lesson 2.3 – Fluid Dynamics / Động lực học chất lưu</h3>
-  <p>Explore pressure, fluid flow and basic fluid principles.</p>
-  <p>Tìm hiểu về áp suất, dòng chảy và các nguyên lý cơ bản của chất lưu.</p>
-  <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
-    Back to Module 2 / Quay lại Module 2 →
-  </a>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
-  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
-  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
-  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
-  <p><a href="../index.html">Home / Trang chủ</a></p>
+  AVIATION TRAINING BY BA VUONG
+  <br>
+  Aircraft Maintenance Knowledge and Training
 </footer>
 
 <script>
-const answers = {
-  q1: "a",
-  q2: "c",
-  q3: "b"
-};
+const questions = document.querySelectorAll(".quiz-question");
+const totalQuestions = questions.length;
 
-const explanations = {
-  q1: "Newton's Second Law: F = m × a. / Định luật II Newton: lực bằng khối lượng nhân gia tốc.",
-  q2: "F = 10 × 2 = 20 N. / Hợp lực = 10 × 2 = 20 N.",
-  q3: "M = 50 × 0.2 = 10 N·m. / Mô-men lực = 50 × 0,2 = 10 N·m."
-};
+function updateProgress(){
+  let answered = 0;
 
-function checkAnswers() {
-  let score = 0;
-  let unanswered = 0;
-
-  for (let i = 1; i <= 3; i++) {
-    const question = "q" + i;
+  questions.forEach((question,index)=>{
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      'input[name="q'+(index+1)+'"]:checked'
     );
-    const feedback = document.getElementById("feedback" + i);
+    if(selected) answered++;
+  });
 
-    if (!selected) {
-      unanswered++;
-      feedback.innerHTML =
-        '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
-    } else if (selected.value === answers[question]) {
-      score++;
-      feedback.innerHTML =
-        '<p class="correct">Correct! ' + explanations[question] + '</p>';
-    } else {
-      feedback.innerHTML =
-        '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
+  document.getElementById("progress").style.width =
+    (answered/totalQuestions*100)+"%";
+
+  document.getElementById("progressText").textContent =
+    answered+" / "+totalQuestions+" questions answered";
+}
+
+document.querySelectorAll('#quizForm input').forEach(input=>{
+  input.addEventListener("change",updateProgress);
+});
+
+function submitQuiz(){
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((question,index)=>{
+    const number = index+1;
+    const selected = document.querySelector(
+      'input[name="q'+number+'"]:checked'
+    );
+
+    const correct = question.dataset.answer;
+    const feedback = question.querySelector(".feedback");
+
+    if(!selected){
+      feedback.textContent = "Not answered. "+question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+      return;
     }
-  }
 
+    answered++;
+
+    if(selected.value===correct){
+      score++;
+      feedback.textContent = "Correct! "+question.dataset.explanation;
+      feedback.className = "feedback correct";
+    }else{
+      feedback.textContent =
+        "Incorrect. Correct answer: "+correct.toUpperCase()+". "+
+        question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+    }
+  });
+
+  const percentage = Math.round(score/totalQuestions*100);
   const result = document.getElementById("result");
+
   result.style.display = "block";
 
-  if (unanswered > 0) {
-    result.innerHTML =
-      "<strong>Please answer all questions.</strong><br>" +
-      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
-  } else {
-    result.innerHTML =
-      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
-      "<p>" + (score === 3
-        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
-        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
-      "</p>";
-  }
+  const message = percentage>=75
+    ? "Good result! You have achieved the practice benchmark."
+    : "Please review the lesson and try again.";
+
+  result.innerHTML =
+    "<h3>Assessment Result</h3>"+
+    "<p><strong>Score: "+score+" / "+totalQuestions+"</strong></p>"+
+    "<p><strong>Percentage: "+percentage+"%</strong></p>"+
+    "<p>"+message+"</p>"+
+    "<p>Questions answered: "+answered+" / "+totalQuestions+"</p>"+
+    "<small>The 75% benchmark is for practice only. It is not an official EASA or FAA pass mark.</small>";
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function resetQuiz() {
+function resetQuiz(){
   document.getElementById("quizForm").reset();
 
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("feedback" + i).innerHTML = "";
-  }
+  questions.forEach(question=>{
+    const feedback = question.querySelector(".feedback");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
 
   document.getElementById("result").style.display = "none";
+  updateProgress();
+
+  document.getElementById("quiz").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
 }
+
+updateProgress();
 </script>
 
 </body>
