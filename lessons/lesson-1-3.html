@@ -4,304 +4,979 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 1.3 - Geometry and Mensuration | Aviation Training</title>
+<title>Lesson 1.3 - Geometry | Aviation Training by Ba Vuong</title>
+
 <style>
 :root {
-  --navy:#102b4e;
-  --blue:#2878c8;
-  --light:#eaf4fc;
-  --text:#26384a;
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #243447;
+  --muted: #60758a;
+  --border: #d6e2ee;
+  --green: #198754;
+  --red: #c0392b;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--text);background:#f4f7fb}
-header{background:var(--navy);padding:18px 6%}
-header a{color:white;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(120deg,#102b4e,#23649c);color:white;padding:45px 6%}
-.hero h1{margin:0 0 8px;font-size:30px}
-.container{max-width:1000px;margin:30px auto;padding:0 20px}
-.card{background:white;padding:24px;margin-bottom:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
-h3{color:var(--blue)}
-.formula{background:var(--light);padding:12px 18px;border-radius:7px;font-weight:bold;margin:12px 0;overflow-wrap:anywhere}
-.example{border-left:4px solid var(--blue);background:#f7faff;padding:12px 18px;margin:15px 0}
-.question{border:1px solid #d8e2ed;padding:16px;border-radius:8px;margin:15px 0}
-.question label{display:block;margin:7px 0;cursor:pointer}
-button{background:var(--blue);color:white;border:0;padding:12px 22px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:bold}
-button:hover{background:var(--navy)}
-#result{font-weight:bold;margin-top:15px}
-.note{background:#fff6df;padding:15px;border-radius:8px}
-footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:45px}
-@media(max-width:600px){.hero h1{font-size:25px}.card{padding:18px}}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fc;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0;
+  color: #d7e8f8;
+}
+
+nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+}
+
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1050px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+section {
+  background: white;
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+h2 {
+  color: var(--navy);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 9px;
+  margin-top: 0;
+}
+
+h3 {
+  color: #1d568b;
+  margin-top: 22px;
+}
+
+.objective {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+
+.formula {
+  background: #f0f5fa;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.example {
+  background: #f8fafc;
+  border-left: 4px solid var(--green);
+  padding: 13px 17px;
+  margin: 12px 0;
+}
+
+.note {
+  background: #fff8e6;
+  border-left: 4px solid #e0a000;
+  padding: 13px 17px;
+  margin: 14px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--light);
+  color: var(--navy);
+}
+
+.quiz-question {
+  padding: 16px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+
+.quiz-question p {
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.quiz-question label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 8px 8px 0;
+}
+
+button:hover { background: var(--navy); }
+
+#result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+}
+
+.correct { color: var(--green); font-weight: bold; }
+.incorrect { color: var(--red); font-weight: bold; }
+
+.progress {
+  height: 9px;
+  background: #e2eaf2;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+
+footer {
+  text-align: center;
+  background: var(--navy);
+  color: white;
+  padding: 20px;
+  margin-top: 35px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media(max-width: 650px) {
+  header h1 { font-size: 22px; }
+  section { padding: 17px; }
+  table { font-size: 14px; }
+  th, td { padding: 7px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="../index.html">← AVIATION TRAINING BY NGUYEN BA VUONG</a>
+  <div class="header-inner">
+    <h1>LESSON 1.3 – GEOMETRY</h1>
+    <p>Module 1: Mathematics | Basic Aircraft Maintenance B1/B2</p>
+    <p>Hình học – Kiến thức hình học cơ bản trong bảo dưỡng tàu bay</p>
+  </div>
 </header>
 
-<section class="hero">
-<h1>LESSON 1.3 – GEOMETRY AND MENSURATION</h1>
-<p>MODULE 1 – MATHEMATICS | BASIC B1.1 / B2</p>
-<p>Bài 1.3 – Hình học và đo lường</p>
+<nav>
+  <div class="header-inner">
+    <a href="../module-1.html">← Back to Module 1 – Mathematics</a>
+  </div>
+</nav>
+
+<main>
+
+<section>
+  <h2>1. Learning Objectives – Mục tiêu bài học</h2>
+
+  <p>After completing this lesson, students should be able to:</p>
+
+  <ul>
+    <li>Identify common geometric shapes and their properties.</li>
+    <li>Understand points, lines, angles and geometric constructions.</li>
+    <li>Calculate perimeter, area and volume of basic shapes.</li>
+    <li>Understand circles, arcs, chords and sectors.</li>
+    <li>Use geometric principles in basic engineering applications.</li>
+  </ul>
+
+  <p><strong>Sau bài học, học viên có thể:</strong></p>
+
+  <ul>
+    <li>Nhận biết các hình hình học thông dụng và đặc điểm của chúng.</li>
+    <li>Hiểu điểm, đường thẳng, góc và các phép dựng hình cơ bản.</li>
+    <li>Tính chu vi, diện tích và thể tích của các hình cơ bản.</li>
+    <li>Hiểu đường tròn, cung tròn, dây cung và hình quạt.</li>
+    <li>Vận dụng nguyên lý hình học trong các ví dụ kỹ thuật cơ bản.</li>
+  </ul>
+
+  <div class="objective">
+    <strong>Regulatory mapping:</strong> EASA Part-66 Appendix I,
+    Module 1.3 – Geometry.
+    <br>
+    <strong>Learning focus:</strong> Simple geometrical constructions
+    and basic geometric principles.
+    <br>
+    <strong>FAA reference:</strong> Aviation Mechanic General mathematics
+    and practical measurement skills.
+  </div>
+
+  <p class="small">
+    This is an independent educational resource, not an approved
+    EASA or FAA training programme.
+  </p>
 </section>
 
-<main class="container">
+<section>
+  <h2>2. Basic Geometrical Elements – Các yếu tố hình học cơ bản</h2>
 
-<section class="card">
-<h2>1. Learning Objectives / Mục tiêu học tập</h2>
-<p>After completing this lesson, learners should be able to:</p>
-<ul>
-<li>Identify basic two-dimensional and three-dimensional shapes.</li>
-<li>Calculate perimeter and circumference.</li>
-<li>Calculate the area of common geometric shapes.</li>
-<li>Calculate the volume of basic solid objects.</li>
-<li>Use appropriate units in simple technical calculations.</li>
-</ul>
-<p><strong>Sau khi hoàn thành bài học, học viên có thể:</strong></p>
-<ul>
-<li>Nhận biết các hình hai chiều và hình khối ba chiều cơ bản.</li>
-<li>Tính chu vi và chu vi đường tròn.</li>
-<li>Tính diện tích các hình học thông dụng.</li>
-<li>Tính thể tích các vật thể cơ bản.</li>
-<li>Sử dụng đúng đơn vị trong các phép tính kỹ thuật đơn giản.</li>
-</ul>
+  <h3>2.1 Point – Điểm</h3>
+
+  <p>
+    A point represents an exact position in space. It has no length,
+    width or height.
+  </p>
+
+  <p>
+    Điểm biểu diễn một vị trí xác định trong không gian và không có
+    chiều dài, chiều rộng hoặc chiều cao.
+  </p>
+
+  <h3>2.2 Line – Đường thẳng</h3>
+
+  <p>
+    A line is a straight path extending indefinitely in both directions.
+    A line segment has two endpoints.
+  </p>
+
+  <p>
+    Đường thẳng kéo dài vô hạn về hai phía. Đoạn thẳng có hai đầu mút.
+  </p>
+
+  <h3>2.3 Parallel and Perpendicular Lines</h3>
+
+  <table>
+    <tr>
+      <th>Term</th>
+      <th>Vietnamese</th>
+      <th>Meaning</th>
+    </tr>
+    <tr>
+      <td>Parallel lines</td>
+      <td>Đường thẳng song song</td>
+      <td>Lines that never intersect.</td>
+    </tr>
+    <tr>
+      <td>Perpendicular lines</td>
+      <td>Đường thẳng vuông góc</td>
+      <td>Lines meeting at 90°.</td>
+    </tr>
+    <tr>
+      <td>Intersecting lines</td>
+      <td>Đường thẳng cắt nhau</td>
+      <td>Lines that cross at a point.</td>
+    </tr>
+  </table>
+
+  <h3>2.4 Angles – Góc</h3>
+
+  <p>An angle is formed by two rays meeting at a common endpoint.</p>
+
+  <table>
+    <tr>
+      <th>Angle</th>
+      <th>Value</th>
+      <th>Vietnamese</th>
+    </tr>
+    <tr>
+      <td>Acute angle</td>
+      <td>Less than 90°</td>
+      <td>Góc nhọn</td>
+    </tr>
+    <tr>
+      <td>Right angle</td>
+      <td>90°</td>
+      <td>Góc vuông</td>
+    </tr>
+    <tr>
+      <td>Obtuse angle</td>
+      <td>Between 90° and 180°</td>
+      <td>Góc tù</td>
+    </tr>
+    <tr>
+      <td>Straight angle</td>
+      <td>180°</td>
+      <td>Góc bẹt</td>
+    </tr>
+    <tr>
+      <td>Full angle</td>
+      <td>360°</td>
+      <td>Góc tròn</td>
+    </tr>
+  </table>
+
+  <div class="formula">
+    Angles in a triangle = 180°
+    <br>
+    Angles around a point = 360°
+  </div>
 </section>
 
-<section class="card">
-<h2>2. Basic Geometric Shapes / Các hình học cơ bản</h2>
-<h3>Two-dimensional shapes / Hình hai chiều</h3>
-<ul>
-<li>Square – Hình vuông</li>
-<li>Rectangle – Hình chữ nhật</li>
-<li>Triangle – Hình tam giác</li>
-<li>Circle – Hình tròn</li>
-</ul>
-<h3>Three-dimensional shapes / Hình khối ba chiều</h3>
-<ul>
-<li>Cube – Hình lập phương</li>
-<li>Rectangular prism – Hình hộp chữ nhật</li>
-<li>Cylinder – Hình trụ</li>
-<li>Sphere – Hình cầu</li>
-</ul>
+<section>
+  <h2>3. Geometrical Shapes – Các hình hình học</h2>
+
+  <h3>3.1 Triangle – Hình tam giác</h3>
+
+  <p>
+    A triangle is a polygon with three sides and three internal angles.
+  </p>
+
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Characteristics</th>
+    </tr>
+    <tr>
+      <td>Equilateral triangle</td>
+      <td>Three equal sides and three 60° angles.</td>
+    </tr>
+    <tr>
+      <td>Isosceles triangle</td>
+      <td>Two equal sides.</td>
+    </tr>
+    <tr>
+      <td>Scalene triangle</td>
+      <td>Three sides of different lengths.</td>
+    </tr>
+    <tr>
+      <td>Right-angled triangle</td>
+      <td>One angle is 90°.</td>
+    </tr>
+  </table>
+
+  <div class="formula">
+    Area = 1/2 × base × height
+    <br>
+    Perimeter = a + b + c
+  </div>
+
+  <h3>3.2 Rectangle – Hình chữ nhật</h3>
+
+  <p>A rectangle has four right angles and opposite sides equal.</p>
+
+  <div class="formula">
+    Area = Length × Width
+    <br>
+    Perimeter = 2 × (Length + Width)
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    Length = 8 cm; Width = 5 cm.
+    <br>
+    Area = 8 × 5 = <strong>40 cm²</strong>.
+    <br>
+    Perimeter = 2 × (8 + 5) = <strong>26 cm</strong>.
+  </div>
+
+  <h3>3.3 Square – Hình vuông</h3>
+
+  <p>A square has four equal sides and four right angles.</p>
+
+  <div class="formula">
+    Area = Side²
+    <br>
+    Perimeter = 4 × Side
+  </div>
+
+  <h3>3.4 Circle – Hình tròn</h3>
+
+  <p>
+    A circle is a plane shape consisting of all points at a fixed
+    distance from its centre.
+  </p>
+
+  <table>
+    <tr>
+      <th>Term</th>
+      <th>Vietnamese</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>Centre</td>
+      <td>Tâm</td>
+      <td>Central point of the circle.</td>
+    </tr>
+    <tr>
+      <td>Radius (r)</td>
+      <td>Bán kính</td>
+      <td>Distance from centre to circumference.</td>
+    </tr>
+    <tr>
+      <td>Diameter (d)</td>
+      <td>Đường kính</td>
+      <td>Distance across the circle through its centre.</td>
+    </tr>
+    <tr>
+      <td>Circumference</td>
+      <td>Chu vi đường tròn</td>
+      <td>Distance around the circle.</td>
+    </tr>
+    <tr>
+      <td>Chord</td>
+      <td>Dây cung</td>
+      <td>Line segment joining two points on the circle.</td>
+    </tr>
+  </table>
+
+  <div class="formula">
+    Diameter: d = 2r
+    <br>
+    Circumference: C = 2πr = πd
+    <br>
+    Area: A = πr²
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong>
+    <br>
+    Radius = 5 cm.
+    <br>
+    Diameter = 2 × 5 = 10 cm.
+    <br>
+    Circumference ≈ 2 × 3.1416 × 5 = 31.42 cm.
+    <br>
+    Area ≈ 3.1416 × 5² = 78.54 cm².
+  </div>
+
+  <h3>3.5 Other Common Shapes</h3>
+
+  <table>
+    <tr>
+      <th>Shape</th>
+      <th>Area</th>
+    </tr>
+    <tr>
+      <td>Parallelogram – Hình bình hành</td>
+      <td>Base × Perpendicular height</td>
+    </tr>
+    <tr>
+      <td>Trapezium – Hình thang</td>
+      <td>1/2 × (a + b) × h</td>
+    </tr>
+    <tr>
+      <td>Rhombus – Hình thoi</td>
+      <td>1/2 × d₁ × d₂</td>
+    </tr>
+  </table>
 </section>
 
-<section class="card">
-<h2>3. Perimeter and Circumference / Chu vi</h2>
-<p>Perimeter is the total length around a two-dimensional shape.</p>
-<p>Chu vi là tổng chiều dài các cạnh bao quanh một hình hai chiều.</p>
+<section>
+  <h2>4. Geometrical Constructions – Dựng hình cơ bản</h2>
 
-<h3>Rectangle / Hình chữ nhật</h3>
-<div class="formula">P = 2 × (Length + Width)</div>
+  <p>
+    Geometrical construction uses mathematical instruments
+    to create accurate geometric shapes and relationships.
+  </p>
 
-<h3>Square / Hình vuông</h3>
-<div class="formula">P = 4 × Side</div>
+  <p>
+    Dựng hình học sử dụng các dụng cụ toán học để tạo ra
+    hình dạng và mối quan hệ hình học chính xác.
+  </p>
 
-<h3>Circle / Hình tròn</h3>
-<p>The circumference is the distance around a circle.</p>
-<p>Chu vi đường tròn là chiều dài đường bao quanh hình tròn.</p>
-<div class="formula">C = 2 × π × r = π × d</div>
-<p>Where / Trong đó:</p>
-<ul>
-<li>r = Radius / Bán kính</li>
-<li>d = Diameter / Đường kính</li>
-<li>π ≈ 3.1416</li>
-</ul>
+  <h3>4.1 Common Instruments</h3>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>A rectangular panel has a length of 5 m and a width of 2 m.</p>
-<p>Một tấm panel hình chữ nhật có chiều dài 5 m và chiều rộng 2 m.</p>
-<p>P = 2 × (5 + 2) = <strong>14 m</strong></p>
-</div>
+  <ul>
+    <li>Ruler – Thước thẳng.</li>
+    <li>Compass – Com-pa.</li>
+    <li>Protractor – Thước đo góc.</li>
+    <li>Set square – Ê-ke.</li>
+    <li>Dividers – Com-pa đo khoảng cách.</li>
+  </ul>
+
+  <h3>4.2 Common Construction Tasks</h3>
+
+  <ol>
+    <li>Drawing a straight line between two points.</li>
+    <li>Constructing a perpendicular line.</li>
+    <li>Bisecting an angle into two equal parts.</li>
+    <li>Constructing a circle with a specified radius.</li>
+    <li>Dividing a line into equal sections.</li>
+  </ol>
+
+  <div class="example">
+    <strong>Example – Constructing a perpendicular line:</strong>
+    <ol>
+      <li>Draw a straight reference line.</li>
+      <li>Mark the required point on the line.</li>
+      <li>Use a set square or suitable geometric construction method.</li>
+      <li>Draw a line at 90° to the reference line.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    Geometrical construction is a mathematical skill.
+    It does not replace aircraft maintenance measurement instructions
+    or approved engineering tolerances.
+  </div>
 </section>
 
-<section class="card">
-<h2>4. Area / Diện tích</h2>
-<p>Area is the amount of surface covered by a two-dimensional shape.</p>
-<p>Diện tích là phần bề mặt được bao phủ bởi một hình hai chiều.</p>
+<section>
+  <h2>5. Perimeter, Area and Volume – Chu vi, diện tích và thể tích</h2>
 
-<h3>Square / Hình vuông</h3>
-<div class="formula">A = Side × Side = s²</div>
+  <h3>5.1 Perimeter – Chu vi</h3>
 
-<h3>Rectangle / Hình chữ nhật</h3>
-<div class="formula">A = Length × Width</div>
+  <p>
+    Perimeter is the total distance around a two-dimensional shape.
+  </p>
 
-<h3>Triangle / Hình tam giác</h3>
-<div class="formula">A = ½ × Base × Height</div>
+  <div class="formula">
+    Rectangle: P = 2(L + W)
+    <br>
+    Square: P = 4a
+    <br>
+    Circle: C = 2πr
+  </div>
 
-<h3>Circle / Hình tròn</h3>
-<div class="formula">A = π × r²</div>
+  <h3>5.2 Area – Diện tích</h3>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>A rectangular access panel is 0.8 m long and 0.5 m wide.</p>
-<p>Một panel tiếp cận hình chữ nhật dài 0,8 m và rộng 0,5 m.</p>
-<p>A = 0.8 × 0.5 = <strong>0.4 m²</strong></p>
-</div>
+  <p>
+    Area is the amount of surface covered by a two-dimensional shape.
+  </p>
+
+  <div class="formula">
+    Rectangle: A = L × W
+    <br>
+    Triangle: A = 1/2 × b × h
+    <br>
+    Circle: A = πr²
+  </div>
+
+  <h3>5.3 Volume – Thể tích</h3>
+
+  <p>
+    Volume measures the space occupied by a three-dimensional object.
+  </p>
+
+  <table>
+    <tr>
+      <th>Solid shape</th>
+      <th>Volume formula</th>
+    </tr>
+    <tr>
+      <td>Cube – Hình lập phương</td>
+      <td>V = a³</td>
+    </tr>
+    <tr>
+      <td>Rectangular prism – Hình hộp chữ nhật</td>
+      <td>V = L × W × H</td>
+    </tr>
+    <tr>
+      <td>Cylinder – Hình trụ</td>
+      <td>V = πr²h</td>
+    </tr>
+    <tr>
+      <td>Sphere – Hình cầu</td>
+      <td>V = 4/3 × πr³</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <strong>Example – Rectangular container:</strong>
+    <br>
+    Length = 4 m; Width = 2 m; Height = 1.5 m.
+    <br><br>
+    V = 4 × 2 × 1.5
+    <br>
+    <strong>V = 12 m³</strong>
+  </div>
 </section>
 
-<section class="card">
-<h2>5. Volume / Thể tích</h2>
-<p>Volume is the amount of three-dimensional space occupied by an object.</p>
-<p>Thể tích là phần không gian ba chiều mà một vật thể chiếm chỗ.</p>
+<section>
+  <h2>6. Geometry in Aircraft Maintenance – Ứng dụng hình học</h2>
 
-<h3>Cube / Hình lập phương</h3>
-<div class="formula">V = Side³</div>
+  <h3>6.1 Circular Components</h3>
 
-<h3>Rectangular Prism / Hình hộp chữ nhật</h3>
-<div class="formula">V = Length × Width × Height</div>
+  <p>
+    Circular geometry is used in understanding dimensions of
+    bearings, bushings, circular openings and other components.
+  </p>
 
-<h3>Cylinder / Hình trụ</h3>
-<div class="formula">V = π × r² × h</div>
+  <div class="example">
+    <strong>Illustrative calculation:</strong>
+    <br>
+    A circular surface has a radius of 10 mm.
+    <br>
+    A = π × 10²
+    <br>
+    <strong>A ≈ 314.16 mm²</strong>
+  </div>
 
-<div class="example">
-<strong>Example / Ví dụ:</strong>
-<p>A rectangular training container has dimensions of 2 m × 1 m × 0.5 m.</p>
-<p>Một thùng chứa dùng trong bài tập có kích thước 2 m × 1 m × 0,5 m.</p>
-<p>V = 2 × 1 × 0.5 = <strong>1 m³</strong></p>
-</div>
+  <h3>6.2 Rectangular Surfaces</h3>
+
+  <p>
+    Area calculations can help students understand surface dimensions
+    in simplified engineering examples.
+  </p>
+
+  <div class="example">
+    Length = 200 mm; Width = 50 mm.
+    <br>
+    Area = 200 × 50
+    <br>
+    <strong>Area = 10,000 mm²</strong>
+  </div>
+
+  <h3>6.3 Angles and Alignment</h3>
+
+  <p>
+    Angles are important mathematical concepts when studying
+    component orientation, geometric relationships and alignment.
+  </p>
+
+  <h3>6.4 Volume and Capacity</h3>
+
+  <p>
+    Volume calculations help students understand the geometric
+    capacity of simplified containers and spaces.
+  </p>
+
+  <div class="note">
+    All examples in this section are illustrative mathematics exercises.
+    Actual component dimensions, clearances, alignment limits and
+    inspection criteria must come from current approved aircraft
+    maintenance data.
+  </div>
 </section>
 
-<section class="card">
-<h2>6. Units of Measurement / Đơn vị đo lường</h2>
-<p>Common units used in basic technical calculations:</p>
-<p>Các đơn vị thường dùng trong tính toán kỹ thuật cơ bản:</p>
-<table style="width:100%;border-collapse:collapse">
-<tr style="background:#eaf4fc">
-<th style="padding:10px;text-align:left">Quantity / Đại lượng</th>
-<th style="padding:10px;text-align:left">Unit / Đơn vị</th>
-</tr>
-<tr><td style="padding:10px;border-bottom:1px solid #ddd">Length / Chiều dài</td><td>m, cm, mm</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid #ddd">Area / Diện tích</td><td>m², cm², mm²</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid #ddd">Volume / Thể tích</td><td>m³, cm³, L</td></tr>
-</table>
-<div class="formula">1 m = 100 cm = 1,000 mm</div>
-<div class="formula">1 m² = 10,000 cm²</div>
-<div class="formula">1 m³ = 1,000 L</div>
-<p>Always convert measurements to compatible units before calculating.</p>
-<p>Luôn chuyển đổi các số đo về đơn vị tương thích trước khi tính toán.</p>
+<section>
+  <h2>7. Units and Dimensional Awareness – Đơn vị đo</h2>
+
+  <table>
+    <tr>
+      <th>Quantity</th>
+      <th>Common units</th>
+    </tr>
+    <tr>
+      <td>Length</td>
+      <td>mm, cm, m, inch, foot</td>
+    </tr>
+    <tr>
+      <td>Area</td>
+      <td>mm², cm², m²</td>
+    </tr>
+    <tr>
+      <td>Volume</td>
+      <td>mm³, cm³, m³, litre</td>
+    </tr>
+    <tr>
+      <td>Angle</td>
+      <td>Degree (°), radian (rad)</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    Remember:
+    <br>
+    Length uses units such as mm or m.
+    <br>
+    Area uses squared units such as mm² or m².
+    <br>
+    Volume uses cubed units such as mm³ or m³.
+  </div>
 </section>
 
-<section class="card">
-<h2>7. Aircraft Maintenance Applications / Ứng dụng trong bảo dưỡng tàu bay</h2>
+<section id="quiz">
+  <h2>8. Knowledge Check – Kiểm tra kiến thức</h2>
 
-<div class="example">
-<h3>Example 1 – Panel Surface Area / Diện tích bề mặt panel</h3>
-<p>A rectangular training panel measures 600 mm × 400 mm.</p>
-<p>Một panel dùng trong bài tập có kích thước 600 mm × 400 mm.</p>
-<p>A = 600 × 400 = <strong>240,000 mm²</strong></p>
-<p>Or / Hoặc: 0.6 × 0.4 = <strong>0.24 m²</strong></p>
-</div>
+  <p>
+    Select one answer for each question. Submit your answers
+    to see your score and explanations.
+  </p>
 
-<div class="example">
-<h3>Example 2 – Circular Surface / Bề mặt hình tròn</h3>
-<p>A circular training plate has a radius of 50 mm.</p>
-<p>Một tấm tròn dùng trong bài tập có bán kính 50 mm.</p>
-<p>A = π × 50² ≈ <strong>7,854 mm²</strong></p>
-</div>
+  <p><strong>Progress:</strong></p>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+  <p id="progressText" class="small">0 of 10 questions answered</p>
 
-<div class="example">
-<h3>Example 3 – Volume / Thể tích</h3>
-<p>A rectangular container measures 400 mm × 300 mm × 200 mm.</p>
-<p>Một thùng hình hộp chữ nhật có kích thước 400 mm × 300 mm × 200 mm.</p>
-<p>V = 400 × 300 × 200 = 24,000,000 mm³</p>
-<p>V = <strong>24,000 cm³ = 24 L</strong></p>
-</div>
+  <div id="questions"></div>
 
-<p>These examples are for mathematical learning only. Actual aircraft dimensions, clearances, areas and volumes must be taken from approved data where applicable.</p>
-<p>Các ví dụ chỉ phục vụ học toán. Kích thước, khe hở, diện tích và thể tích thực tế của tàu bay phải được xác định từ tài liệu được phê chuẩn khi áp dụng.</p>
+  <button type="button" onclick="submitQuiz()">Submit Answers</button>
+  <button type="button" onclick="resetQuiz()">Try Again</button>
+
+  <div id="result"></div>
 </section>
 
-<section class="card">
-<h2>8. Knowledge Check / Kiểm tra kiến thức</h2>
-<p>Select one correct answer for each question.</p>
-<p>Chọn một đáp án đúng cho mỗi câu hỏi.</p>
+<section>
+  <h2>9. Lesson Summary – Tổng kết bài học</h2>
 
-<form id="quiz">
-
-<div class="question">
-<p><strong>Question 1:</strong> What is the area of a rectangle with length 5 m and width 3 m?</p>
-<p><em>Diện tích hình chữ nhật dài 5 m, rộng 3 m là bao nhiêu?</em></p>
-<label><input type="radio" name="q1" value="a"> A. 8 m²</label>
-<label><input type="radio" name="q1" value="b"> B. 15 m²</label>
-<label><input type="radio" name="q1" value="c"> C. 16 m²</label>
-<label><input type="radio" name="q1" value="d"> D. 30 m²</label>
-</div>
-
-<div class="question">
-<p><strong>Question 2:</strong> What is the circumference of a circle with a diameter of 10 cm? Use π = 3.14.</p>
-<p><em>Chu vi đường tròn có đường kính 10 cm là bao nhiêu? Lấy π = 3,14.</em></p>
-<label><input type="radio" name="q2" value="a"> A. 15.7 cm</label>
-<label><input type="radio" name="q2" value="b"> B. 20 cm</label>
-<label><input type="radio" name="q2" value="c"> C. 31.4 cm</label>
-<label><input type="radio" name="q2" value="d"> D. 100 cm</label>
-</div>
-
-<div class="question">
-<p><strong>Question 3:</strong> What is the volume of a rectangular container measuring 2 m × 1 m × 0.5 m?</p>
-<p><em>Thể tích thùng hình hộp chữ nhật kích thước 2 m × 1 m × 0,5 m là bao nhiêu?</em></p>
-<label><input type="radio" name="q3" value="a"> A. 0.5 m³</label>
-<label><input type="radio" name="q3" value="b"> B. 1 m³</label>
-<label><input type="radio" name="q3" value="c"> C. 2 m³</label>
-<label><input type="radio" name="q3" value="d"> D. 3 m³</label>
-</div>
-
-<button type="button" onclick="checkQuiz()">Submit Answers / Nộp bài</button>
-<p id="result" aria-live="polite"></p>
-</form>
+  <ul>
+    <li>Geometric elements include points, lines and angles.</li>
+    <li>Triangles, rectangles, squares and circles have specific properties.</li>
+    <li>Geometrical constructions use instruments such as rulers and compasses.</li>
+    <li>Perimeter measures distance around a shape.</li>
+    <li>Area measures a two-dimensional surface.</li>
+    <li>Volume measures three-dimensional space.</li>
+    <li>Correct units are essential in engineering calculations.</li>
+  </ul>
 </section>
 
-<section class="card note">
-<h2>Important Note / Lưu ý</h2>
-<p>This lesson is for educational purposes only. Numerical examples are illustrative and must not be treated as approved aircraft maintenance limits or procedures.</p>
-<p>Bài học chỉ phục vụ mục đích đào tạo. Các ví dụ số liệu chỉ mang tính minh họa, không được xem là giới hạn hoặc quy trình bảo dưỡng tàu bay được phê chuẩn.</p>
-</section>
+<section>
+  <h2>10. References – Tài liệu tham khảo</h2>
 
-<p><a href="../module-1.html">← Back to Module 1 / Quay lại Module 1</a></p>
+  <ul>
+    <li>EASA Part-66, Appendix I – Basic Knowledge Requirements, Module 1.3 Geometry.</li>
+    <li>FAA Aviation Mechanic General – Mathematics and measurement-related knowledge.</li>
+    <li>FAA Aviation Maintenance Technician Handbook – General, relevant mathematics and measurement topics.</li>
+  </ul>
+
+  <p class="small">
+    Consult the current applicable EASA and FAA publications when
+    developing a formal training syllabus.
+  </p>
+</section>
 
 </main>
 
 <footer>
-<p>AVIATION TRAINING BY NGUYEN BA VUONG</p>
-<p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
+  <strong>AVIATION TRAINING BY BA VUONG</strong>
+  <p>Aircraft Maintenance Training | B1 / B2</p>
 </footer>
 
 <script>
-function checkQuiz() {
-  const answers = {q1:"b", q2:"c", q3:"b"};
-  let score = 0;
-  let unanswered = 0;
-
-  for (const question in answers) {
-    const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
-    );
-
-    if (!selected) {
-      unanswered++;
-    } else if (selected.value === answers[question]) {
-      score++;
-    }
+const quizData = [
+  {
+    q: "How many degrees are in a right angle?",
+    options: ["45°", "90°", "180°", "360°"],
+    answer: 1,
+    explanation: "A right angle is exactly 90°."
+  },
+  {
+    q: "What is the sum of the internal angles of a triangle?",
+    options: ["90°", "180°", "270°", "360°"],
+    answer: 1,
+    explanation: "The internal angles of every triangle add up to 180°."
+  },
+  {
+    q: "What is the area of a rectangle with length 8 cm and width 5 cm?",
+    options: ["13 cm²", "26 cm²", "40 cm²", "80 cm²"],
+    answer: 2,
+    explanation: "Area = length × width = 8 × 5 = 40 cm²."
+  },
+  {
+    q: "What is the diameter of a circle with radius 6 cm?",
+    options: ["3 cm", "6 cm", "12 cm", "36 cm"],
+    answer: 2,
+    explanation: "Diameter = 2 × radius = 12 cm."
+  },
+  {
+    q: "Which formula calculates the circumference of a circle?",
+    options: ["πr²", "2πr", "r³", "2r²"],
+    answer: 1,
+    explanation: "Circumference = 2πr or πd."
+  },
+  {
+    q: "What is the volume of a cube with side length 3 cm?",
+    options: ["9 cm³", "18 cm³", "27 cm³", "36 cm³"],
+    answer: 2,
+    explanation: "Volume = side³ = 3 × 3 × 3 = 27 cm³."
+  },
+  {
+    q: "Which instrument is commonly used to measure an angle?",
+    options: ["Ruler", "Protractor", "Compass", "Divider"],
+    answer: 1,
+    explanation: "A protractor is used to measure angles."
+  },
+  {
+    q: "What is the area of a circle with radius 2 cm? Use π ≈ 3.14.",
+    options: ["6.28 cm²", "9.42 cm²", "12.56 cm²", "15.70 cm²"],
+    answer: 2,
+    explanation: "A = πr² = 3.14 × 2² = 12.56 cm²."
+  },
+  {
+    q: "Which unit is suitable for measuring area?",
+    options: ["mm", "m", "mm²", "kg"],
+    answer: 2,
+    explanation: "Area is measured in squared units such as mm² or m²."
+  },
+  {
+    q: "Two perpendicular lines meet at which angle?",
+    options: ["45°", "60°", "90°", "180°"],
+    answer: 2,
+    explanation: "Perpendicular lines meet at 90°."
   }
+];
 
-  const result = document.getElementById("result");
+const questionsElement = document.getElementById("questions");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const resultElement = document.getElementById("result");
 
-  if (unanswered > 0) {
-    result.textContent =
-      "Please answer all questions. / Vui lòng trả lời tất cả câu hỏi.";
-    result.style.color = "#b45309";
+function renderQuiz() {
+  questionsElement.innerHTML = "";
+
+  quizData.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "quiz-question";
+
+    const question = document.createElement("p");
+    question.textContent = `${index + 1}. ${item.q}`;
+    div.appendChild(question);
+
+    item.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+
+      radio.type = "radio";
+      radio.name = `question${index}`;
+      radio.value = optionIndex;
+      radio.addEventListener("change", updateProgress);
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(" " + option));
+      div.appendChild(label);
+    });
+
+    questionsElement.appendChild(div);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  let answered = 0;
+
+  quizData.forEach((item, index) => {
+    if (document.querySelector(`input[name="question${index}"]:checked`)) {
+      answered++;
+    }
+  });
+
+  progressBar.style.width = (answered / quizData.length * 100) + "%";
+  progressText.textContent =
+    `${answered} of ${quizData.length} questions answered`;
+}
+
+function submitQuiz() {
+  if (document.querySelectorAll(".quiz-question .feedback").length > 0) {
     return;
   }
 
-  result.textContent =
-    "Your score: " + score + "/3 – " +
-    (score === 3 ? "Excellent! / Xuất sắc!" :
-    score === 2 ? "Good work! / Làm tốt!" :
-    "Please review the lesson. / Hãy ôn tập lại bài học.");
+  let score = 0;
+  let unanswered = 0;
 
-  result.style.color = score >= 2 ? "green" : "#b91c1c";
+  const questionBlocks =
+    document.querySelectorAll(".quiz-question");
+
+  questionBlocks.forEach((block, index) => {
+    const selected = document.querySelector(
+      `input[name="question${index}"]:checked`
+    );
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.style.marginTop = "10px";
+
+    if (!selected) {
+      unanswered++;
+      feedback.innerHTML =
+        `<span class="incorrect">Not answered.</span> ${quizData[index].explanation}`;
+    } else if (Number(selected.value) === quizData[index].answer) {
+      score++;
+      feedback.innerHTML =
+        `<span class="correct">Correct!</span> ${quizData[index].explanation}`;
+    } else {
+      feedback.innerHTML =
+        `<span class="incorrect">Incorrect.</span> Correct answer: ${quizData[index].options[quizData[index].answer]}. ${quizData[index].explanation}`;
+    }
+
+    block.appendChild(feedback);
+  });
+
+  const percentage =
+    Math.round(score / quizData.length * 100);
+
+  resultElement.style.display = "block";
+  resultElement.style.background = "#eaf4fc";
+
+  resultElement.innerHTML = `
+    <h3>Quiz Result</h3>
+    <p><strong>Score: ${score} / ${quizData.length} (${percentage}%)</strong></p>
+    <p>Unanswered questions: ${unanswered}</p>
+    <p>${percentage >= 75
+      ? "Good work! Review the explanations to strengthen your knowledge."
+      : "Please review the lesson and try again."}</p>
+    <p class="small">75% is a practice benchmark only, not an official EASA or FAA pass mark.</p>
+  `;
+
+  document.querySelectorAll("#quiz input").forEach(input => {
+    input.disabled = true;
+  });
+
+  resultElement.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
+
+function resetQuiz() {
+  renderQuiz();
+  resultElement.style.display = "none";
+  resultElement.innerHTML = "";
+}
+
+renderQuiz();
 </script>
 
 </body>
