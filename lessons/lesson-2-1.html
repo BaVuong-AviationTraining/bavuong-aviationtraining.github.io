@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2.1 - Matter | Aviation Training by Ba Vuong</title>
+
+<style>
+:root {
+  --navy: #102b4e;
+  --blue: #2878c8;
+  --light: #eaf4fc;
+  --white: #ffffff;
+  --text: #263445;
+  --muted: #64748b;
+  --green: #16834a;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fc;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
+}
+
+.header-content {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header a {
+  color: #b9dcff;
+  text-decoration: none;
+}
+
+header h1 {
+  margin: 12px 0 5px;
+  font-size: 30px;
+}
+
+header p {
+  margin: 5px 0;
+  color: #dcecff;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(16, 43, 78, 0.07);
+}
+
+h2 {
+  color: var(--navy);
+  border-bottom: 2px solid #d8eafa;
+  padding-bottom: 9px;
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--blue);
+  margin-top: 22px;
+}
+
+.highlight {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  padding: 14px 18px;
+  margin: 16px 0;
+  border-radius: 5px;
+}
+
+.formula {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 17px;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+
+th, td {
+  border: 1px solid #d6e0eb;
+  padding: 11px;
+  text-align: left;
+}
+
+th {
+  background: var(--light);
+  color: var(--navy);
+}
+
+.quiz-question {
+  padding: 16px 0;
+  border-bottom: 1px solid #e1e8f0;
+}
+
+.quiz-question p {
+  font-weight: bold;
+}
+
+.quiz-question label {
+  display: block;
+  padding: 7px 10px;
+  margin: 5px 0;
+  background: #f5f8fc;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.quiz-question label:hover {
+  background: var(--light);
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: var(--navy);
+}
+
+#result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+}
+
+.correct {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.incorrect {
+  color: var(--red);
+  font-weight: bold;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #b9dcff;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
+    <h1>Lesson 2.1 – Matter</h1>
+    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
+    <p><strong>Bài 2.1 – Vật chất | Kiến thức Vật lý cơ bản</strong></p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>1. Learning Objectives / Mục tiêu bài học</h2>
+
+    <p>After completing this lesson, learners should be able to:</p>
+    <p>Sau khi hoàn thành bài học, học viên có thể:</p>
+
+    <ul>
+      <li>Define matter, mass and volume. / Định nghĩa vật chất, khối lượng và thể tích.</li>
+      <li>Identify the three common states of matter. / Nhận biết ba trạng thái phổ biến của vật chất.</li>
+      <li>Explain density and perform basic density calculations. / Giải thích khối lượng riêng và thực hiện phép tính cơ bản.</li>
+      <li>Describe important physical properties of materials. / Mô tả các tính chất vật lý quan trọng của vật liệu.</li>
+      <li>Relate matter to aircraft maintenance applications. / Liên hệ kiến thức về vật chất với công việc bảo dưỡng máy bay.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. What is Matter? / Vật chất là gì?</h2>
+
+    <p><strong>English:</strong> Matter is anything that has mass and occupies space. All physical objects and substances are made of matter.</p>
+
+    <p><strong>Tiếng Việt:</strong> Vật chất là mọi thứ có khối lượng và chiếm một khoảng không gian nhất định. Tất cả các vật thể và chất đều được cấu tạo từ vật chất.</p>
+
+    <div class="highlight">
+      <strong>Examples / Ví dụ:</strong>
+      <ul>
+        <li>Aircraft structure – Kết cấu máy bay.</li>
+        <li>Hydraulic fluid – Chất lỏng thủy lực.</li>
+        <li>Air inside a pneumatic system – Không khí trong hệ thống khí nén.</li>
+        <li>Aircraft fuel – Nhiên liệu máy bay.</li>
+      </ul>
+    </div>
+
+    <h3>2.1 Mass and Volume / Khối lượng và thể tích</h3>
+
+    <p><strong>Mass (m) – Khối lượng:</strong> The amount of matter in an object.</p>
+    <p>Là lượng vật chất chứa trong một vật thể. Đơn vị SI là kilogram (kg).</p>
+
+    <p><strong>Volume (V) – Thể tích:</strong> The amount of space occupied by an object or substance.</p>
+    <p>Là khoảng không gian mà một vật thể hoặc chất chiếm giữ. Đơn vị SI là cubic metre (m³).</p>
+
+    <div class="highlight">
+      <strong>Important distinction / Phân biệt quan trọng:</strong>
+      <p>Mass is not the same as weight.</p>
+      <p>Khối lượng không giống trọng lượng. Khối lượng là lượng vật chất, trong khi trọng lượng là lực hấp dẫn tác dụng lên vật thể.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. States of Matter / Các trạng thái của vật chất</h2>
+
+    <p>Matter commonly exists in three states: solid, liquid and gas.</p>
+    <p>Vật chất thường tồn tại ở ba trạng thái: rắn, lỏng và khí.</p>
+
+    <table>
+      <tr>
+        <th>State / Trạng thái</th>
+        <th>Characteristics / Đặc điểm</th>
+        <th>Aviation examples / Ví dụ hàng không</th>
+      </tr>
+      <tr>
+        <td><strong>Solid</strong><br>Rắn</td>
+        <td>Has a fixed shape and volume.<br>Có hình dạng và thể tích xác định.</td>
+        <td>Aircraft structure, bolts, metal components.<br>Kết cấu, bu lông và chi tiết kim loại.</td>
+      </tr>
+      <tr>
+        <td><strong>Liquid</strong><br>Lỏng</td>
+        <td>Has a fixed volume but takes the shape of its container.<br>Có thể tích xác định nhưng nhận hình dạng của vật chứa.</td>
+        <td>Fuel, hydraulic fluid, lubricating oil.<br>Nhiên liệu, dầu thủy lực, dầu bôi trơn.</td>
+      </tr>
+      <tr>
+        <td><strong>Gas</strong><br>Khí</td>
+        <td>Has no fixed shape or volume; expands to fill its container.<br>Không có hình dạng và thể tích cố định; giãn nở để chiếm đầy vật chứa.</td>
+        <td>Air, nitrogen and oxygen.<br>Không khí, nitơ và oxy.</td>
+      </tr>
+    </table>
+
+    <h3>3.1 Changes of State / Sự chuyển thể</h3>
+
+    <table>
+      <tr>
+        <th>Change / Sự chuyển thể</th>
+        <th>Description / Mô tả</th>
+      </tr>
+      <tr>
+        <td>Melting / Nóng chảy</td>
+        <td>Solid → Liquid / Rắn → Lỏng</td>
+      </tr>
+      <tr>
+        <td>Freezing / Đông đặc</td>
+        <td>Liquid → Solid / Lỏng → Rắn</td>
+      </tr>
+      <tr>
+        <td>Evaporation / Bay hơi</td>
+        <td>Liquid → Gas / Lỏng → Khí</td>
+      </tr>
+      <tr>
+        <td>Condensation / Ngưng tụ</td>
+        <td>Gas → Liquid / Khí → Lỏng</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Aircraft maintenance application / Ứng dụng bảo dưỡng:</strong>
+      <p>Water vapour in the air can condense into liquid water when it contacts a sufficiently cold surface.</p>
+      <p>Hơi nước trong không khí có thể ngưng tụ thành nước lỏng khi tiếp xúc với bề mặt đủ lạnh. Hiện tượng này có liên quan đến độ ẩm và sự hình thành nước ngưng tụ trong môi trường máy bay.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Density / Khối lượng riêng</h2>
+
+    <p><strong>English:</strong> Density is the mass of a substance per unit volume.</p>
+    <p><strong>Tiếng Việt:</strong> Khối lượng riêng là khối lượng của một chất trên một đơn vị thể tích.</p>
+
+    <div class="formula">
+      ρ = m / V
+    </div>
+
+    <p>Where / Trong đó:</p>
+    <ul>
+      <li>ρ (rho) = Density / Khối lượng riêng (kg/m³)</li>
+      <li>m = Mass / Khối lượng (kg)</li>
+      <li>V = Volume / Thể tích (m³)</li>
+    </ul>
+
+    <h3>Worked Example / Ví dụ minh họa</h3>
+
+    <p>A material has a mass of 12 kg and a volume of 0.004 m³. Calculate its density.</p>
+    <p>Một vật liệu có khối lượng 12 kg và thể tích 0,004 m³. Hãy tính khối lượng riêng.</p>
+
+    <div class="highlight">
+      <p><strong>Solution / Lời giải:</strong></p>
+      <p>ρ = m / V</p>
+      <p>ρ = 12 / 0.004</p>
+      <p><strong>ρ = 3,000 kg/m³</strong></p>
+    </div>
+
+    <p><strong>Aircraft application / Ứng dụng hàng không:</strong></p>
+    <p>Density is important when considering material properties, fuel quantity and the relationship between mass and volume.</p>
+    <p>Khối lượng riêng quan trọng khi xem xét đặc tính vật liệu, lượng nhiên liệu và mối quan hệ giữa khối lượng với thể tích.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Physical Properties of Matter / Các tính chất vật lý của vật chất</h2>
+
+    <h3>5.1 Viscosity / Độ nhớt</h3>
+    <p><strong>English:</strong> Viscosity describes a fluid's resistance to flow.</p>
+    <p><strong>Tiếng Việt:</strong> Độ nhớt thể hiện mức độ cản trở dòng chảy của chất lỏng hoặc chất khí.</p>
+    <p><strong>Example:</strong> Lubricating oil has viscosity that affects its flow and lubrication characteristics.</p>
+    <p><strong>Ví dụ:</strong> Dầu bôi trơn có độ nhớt ảnh hưởng đến khả năng chảy và đặc tính bôi trơn.</p>
+
+    <h3>5.2 Compressibility / Tính chịu nén</h3>
+    <p><strong>English:</strong> Compressibility describes how much a substance can decrease in volume under pressure.</p>
+    <p><strong>Tiếng Việt:</strong> Tính chịu nén mô tả khả năng giảm thể tích của một chất khi chịu tác dụng của áp suất.</p>
+    <p>Gases are generally much more compressible than liquids.</p>
+    <p>Chất khí thường dễ bị nén hơn chất lỏng rất nhiều.</p>
+
+    <h3>5.3 Thermal Expansion / Sự giãn nở vì nhiệt</h3>
+    <p><strong>English:</strong> Most materials expand when heated and contract when cooled.</p>
+    <p><strong>Tiếng Việt:</strong> Hầu hết vật liệu giãn nở khi nóng lên và co lại khi lạnh đi.</p>
+    <p><strong>Example:</strong> Aircraft structural materials experience dimensional changes when temperature changes.</p>
+    <p><strong>Ví dụ:</strong> Vật liệu kết cấu máy bay có thể thay đổi kích thước khi nhiệt độ thay đổi.</p>
+
+    <h3>5.4 Conductivity / Tính dẫn điện và dẫn nhiệt</h3>
+    <p><strong>English:</strong> Conductivity describes how easily a material transfers heat or electrical current.</p>
+    <p><strong>Tiếng Việt:</strong> Tính dẫn điện hoặc dẫn nhiệt thể hiện khả năng truyền dòng điện hoặc nhiệt của vật liệu.</p>
+    <p>Metals are generally good conductors of heat and electricity.</p>
+    <p>Kim loại thường dẫn nhiệt và dẫn điện tốt.</p>
+
+    <h3>5.5 Melting Point and Boiling Point / Điểm nóng chảy và điểm sôi</h3>
+    <ul>
+      <li><strong>Melting point:</strong> Temperature at which a solid changes into a liquid.<br>Điểm nóng chảy: Nhiệt độ tại đó chất rắn chuyển thành chất lỏng.</li>
+      <li><strong>Boiling point:</strong> Temperature at which a liquid boils under a specified pressure.<br>Điểm sôi: Nhiệt độ tại đó chất lỏng sôi ở một áp suất xác định.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>6. Application in Aircraft Maintenance / Ứng dụng trong bảo dưỡng máy bay</h2>
+
+    <table>
+      <tr>
+        <th>Aircraft item / Hạng mục</th>
+        <th>Relevant property / Tính chất liên quan</th>
+      </tr>
+      <tr>
+        <td>Aircraft structure / Kết cấu máy bay</td>
+        <td>Mass, density, strength and thermal expansion.<br>Khối lượng, khối lượng riêng, độ bền và giãn nở nhiệt.</td>
+      </tr>
+      <tr>
+        <td>Hydraulic fluid / Dầu thủy lực</td>
+        <td>Viscosity and temperature effects.<br>Độ nhớt và ảnh hưởng của nhiệt độ.</td>
+      </tr>
+      <tr>
+        <td>Pneumatic systems / Hệ thống khí nén</td>
+        <td>Gas pressure and compressibility.<br>Áp suất khí và tính chịu nén.</td>
+      </tr>
+      <tr>
+        <td>Fuel / Nhiên liệu</td>
+        <td>Density and volume.<br>Khối lượng riêng và thể tích.</td>
+      </tr>
+      <tr>
+        <td>Electrical components / Thiết bị điện</td>
+        <td>Electrical and thermal conductivity.<br>Tính dẫn điện và dẫn nhiệt.</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Important note / Lưu ý:</strong>
+      <p>Understanding material properties helps aircraft maintenance personnel understand technical systems and components. Actual maintenance tasks must always follow approved maintenance data.</p>
+      <p>Hiểu các tính chất vật liệu giúp nhân viên bảo dưỡng nắm được nguyên lý hoạt động của hệ thống và chi tiết máy bay. Các công việc bảo dưỡng thực tế luôn phải tuân thủ tài liệu bảo dưỡng được phê chuẩn.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>7. Knowledge Check / Kiểm tra kiến thức</h2>
+
+    <p>Choose the best answer for each question. / Chọn đáp án đúng nhất cho mỗi câu hỏi.</p>
+
+    <form id="quizForm">
+
+      <div class="quiz-question">
+        <p>Question 1. Which statement best defines matter?<br>Câu 1. Phát biểu nào định nghĩa đúng nhất về vật chất?</p>
+
+        <label><input type="radio" name="q1" value="a"> A. Anything that produces light / Bất cứ thứ gì phát ra ánh sáng</label>
+        <label><input type="radio" name="q1" value="b"> B. Anything that has mass and occupies space / Mọi thứ có khối lượng và chiếm không gian</label>
+        <label><input type="radio" name="q1" value="c"> C. Anything that has temperature / Mọi thứ có nhiệt độ</label>
+        <label><input type="radio" name="q1" value="d"> D. Only solid materials / Chỉ các vật liệu ở trạng thái rắn</label>
+
+        <div id="feedback1"></div>
+      </div>
+
+      <div class="quiz-question">
+        <p>Question 2. A material has a mass of 12 kg and a volume of 0.004 m³. What is its density?<br>Câu 2. Một vật liệu có khối lượng 12 kg và thể tích 0,004 m³. Khối lượng riêng là bao nhiêu?</p>
+
+        <label><input type="radio" name="q2" value="a"> A. 300 kg/m³</label>
+        <label><input type="radio" name="q2" value="b"> B. 1,200 kg/m³</label>
+        <label><input type="radio" name="q2" value="c"> C. 3,000 kg/m³</label>
+        <label><input type="radio" name="q2" value="d"> D. 4,000 kg/m³</label>
+
+        <div id="feedback2"></div>
+      </div>
+
+      <div class="quiz-question">
+        <p>Question 3. Which state of matter is generally the most compressible?<br>Câu 3. Trạng thái vật chất nào thường có tính chịu nén cao nhất?</p>
+
+        <label><input type="radio" name="q3" value="a"> A. Solid / Rắn</label>
+        <label><input type="radio" name="q3" value="b"> B. Liquid / Lỏng</label>
+        <label><input type="radio" name="q3" value="c"> C. Gas / Khí</label>
+        <label><input type="radio" name="q3" value="d"> D. All are equally compressible / Tất cả có tính chịu nén như nhau</label>
+
+        <div id="feedback3"></div>
+      </div>
+
+      <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
+      <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
+
+    </form>
+
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>8. Lesson Summary / Tổng kết bài học</h2>
+
+    <ul>
+      <li>Matter has mass and occupies space. / Vật chất có khối lượng và chiếm không gian.</li>
+      <li>Matter commonly exists as solid, liquid and gas. / Vật chất thường tồn tại ở trạng thái rắn, lỏng và khí.</li>
+      <li>Density is mass divided by volume. / Khối lượng riêng bằng khối lượng chia cho thể tích.</li>
+      <li>Important properties include viscosity, compressibility, thermal expansion and conductivity. / Các tính chất quan trọng gồm độ nhớt, tính chịu nén, giãn nở nhiệt và tính dẫn điện, dẫn nhiệt.</li>
+      <li>Material properties are important in aircraft maintenance. / Tính chất vật liệu có vai trò quan trọng trong bảo dưỡng máy bay.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Key Formula / Công thức cần nhớ:</strong>
+      <div class="formula">ρ = m / V</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Next Lesson / Bài học tiếp theo</h2>
+    <h3>Lesson 2.2 – Mechanics / Cơ học</h3>
+    <p>Explore force, motion, work, energy and power.</p>
+    <p>Tìm hiểu về lực, chuyển động, công, năng lượng và công suất.</p>
+
+    <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
+      Back to Module 2 / Quay lại Module 2 →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
+  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
+  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
+  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
+  <p><a href="../index.html">Home / Trang chủ</a></p>
+</footer>
+
+<script>
+const answers = {
+  q1: "b",
+  q2: "c",
+  q3: "c"
+};
+
+const explanations = {
+  q1: "Correct. Matter has mass and occupies space. / Chính xác. Vật chất có khối lượng và chiếm không gian.",
+  q2: "Correct. Density = 12 / 0.004 = 3,000 kg/m³. / Chính xác. Khối lượng riêng = 12 / 0,004 = 3.000 kg/m³.",
+  q3: "Correct. Gases are generally much more compressible than solids and liquids. / Chính xác. Chất khí thường dễ bị nén hơn chất rắn và chất lỏng."
+};
+
+function checkAnswers() {
+  let score = 0;
+  let unanswered = 0;
+
+  for (let i = 1; i <= 3; i++) {
+    const question = "q" + i;
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    const feedback = document.getElementById("feedback" + i);
+
+    if (!selected) {
+      unanswered++;
+      feedback.innerHTML = '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
+    } else if (selected.value === answers[question]) {
+      score++;
+      feedback.innerHTML = '<p class="correct">Correct! ' + explanations[question] + '</p>';
+    } else {
+      feedback.innerHTML = '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
+    }
+  }
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+
+  if (unanswered > 0) {
+    result.innerHTML =
+      "<strong>Please answer all questions.</strong><br>" +
+      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
+  } else {
+    result.innerHTML =
+      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
+      "<p>" + (score === 3
+        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
+        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
+      "</p>";
+  }
+}
+
+function resetQuiz() {
+  document.getElementById("quizForm").reset();
+
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById("feedback" + i).innerHTML = "";
+  }
+
+  document.getElementById("result").style.display = "none";
+}
+</script>
+
+</body>
+</html>
