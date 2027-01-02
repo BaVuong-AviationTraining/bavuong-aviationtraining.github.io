@@ -147,21 +147,20 @@ footer {
 
 <header>
   
-<header>
-  <a href="a320-type-rating.html" class="back-top">
-    ← BACK TO TYPE RATING COURSE
-  </a>
 
+<header>
   <h1>ATA 34 – NAVIGATION</h1>
-  <p>AIRBUS A320 FAMILY</p>
-  <p>TYPE RATING COURSE</p>
-</header>
   <p>AIRBUS A320 FAMILY</p>
   <p>TYPE RATING COURSE</p>
 </header>
 
 <main class="container">
 
+  <div class="back-course">
+    <a href="a320-type-rating.html">
+      ← BACK TO TYPE RATING COURSE
+    </a>
+  </div>
   <div class="intro">
     <h2>Navigation Systems</h2>
     <p>
@@ -173,6 +172,7 @@ footer {
 
   <h2 class="section-title">LEARNING CONTENT</h2>
   
+
 <section id="materials" class="materials-section">
 
   <h2 class="section-title">01. TRAINING MATERIALS</h2>
@@ -184,9 +184,21 @@ footer {
       <span>TRAINING DOCUMENT</span>
     </div>
 
-    <div class="pdf-viewer">
+    <div class="document-item">
+      <div>
+        <h4>ATA 34 – Navigation Training Material</h4>
+        <p>PDF Training Document</p>
+      </div>
+
+      <button class="view-document"
+        onclick="openTrainingDocument()">
+        VIEW DOCUMENT →
+      </button>
+    </div>
+
+    <div id="pdf-container" class="pdf-viewer" style="display:none;">
       <iframe
-        src="https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview"
+        id="training-pdf"
         width="100%"
         height="650"
         allow="autoplay"
@@ -198,23 +210,73 @@ footer {
 
 </section>
 
+<script>
+function openTrainingDocument() {
+  const viewer = document.getElementById("pdf-container");
+  const pdf = document.getElementById("training-pdf");
+
+  pdf.src = "https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview";
+
+  viewer.style.display = "block";
+  viewer.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+
 <style>
 
-.back-top {
-  display: inline-block;
-  color: #ffffff;
-  text-decoration: none;
-  border: 1px solid #8eb9df;
-  padding: 10px 16px;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 22px;
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 18px;
+  margin-top: 15px;
+  background: #f4f8fc;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
 }
 
-.back-top:hover {
-  background: #2878c8;
+.document-item h4 {
+  color: #102b4e;
+  margin: 0 0 6px;
 }
+
+.document-item p {
+  color: #66788a;
+  margin: 0;
+  font-size: 13px;
+}
+
+.view-document {
+  background: #2878c8;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.view-document:hover {
+  background: #102b4e;
+}
+
+.pdf-viewer {
+  margin-top: 20px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #dce5ef;
+  border-radius: 6px;
+}
+
+.pdf-viewer iframe {
+  display: block;
+  border: 0;
+}
+
 
 </style>
 
