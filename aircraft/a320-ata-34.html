@@ -11,9 +11,12 @@
 :root {
   --navy: #102b4e;
   --blue: #2878c8;
-  --light: #eaf4fc;
+  --light-blue: #dceeff;
+  --pale-blue: #f2f7fc;
   --white: #ffffff;
   --text: #26384a;
+  --muted: #718096;
+  --border: #dce5ef;
 }
 
 * {
@@ -22,131 +25,343 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   background: #f4f7fb;
   color: var(--text);
+  line-height: 1.6;
 }
 
+/* HEADER */
+
 header {
-  background: var(--navy);
-  color: var(--white);
-  padding: 35px 20px;
+  background: linear-gradient(135deg, #102b4e, #174d7e);
+  color: white;
   text-align: center;
+  padding: 35px 20px;
 }
 
 header h1 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 30px;
+  letter-spacing: 1px;
 }
 
 header p {
-  margin: 6px 0;
-  color: #d7eaff;
+  margin: 4px 0;
+  color: #d5e8fa;
+  font-size: 14px;
 }
+
+/* MAIN CONTENT */
 
 .container {
-  max-width: 1100px;
+  max-width: 1150px;
   margin: 35px auto;
-  padding: 0 20px;
+  padding: 0 22px;
 }
 
-.intro {
-  background: var(--white);
-  padding: 22px;
-  border-left: 5px solid var(--blue);
-  border-radius: 8px;
-  margin-bottom: 28px;
+/* BACK BUTTON */
+
+.back-course {
+  margin-bottom: 22px;
 }
+
+.back-course a {
+  display: inline-flex;
+  align-items: center;
+  background: var(--light-blue);
+  color: #174e80;
+  border: 1px solid #b8d8f2;
+  border-radius: 6px;
+  padding: 9px 17px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-course a:hover {
+  background: var(--blue);
+  color: white;
+}
+
+/* INTRO */
+
+.intro {
+  background: white;
+  padding: 25px 28px;
+  border-radius: 10px;
+  border-left: 5px solid var(--blue);
+  box-shadow: 0 3px 12px rgba(16,43,78,0.06);
+  margin-bottom: 35px;
+}
+
+.intro h2 {
+  color: var(--navy);
+  margin: 0 0 10px;
+  font-size: 25px;
+}
+
+.intro p {
+  margin: 0;
+  color: #596b7d;
+}
+
+/* SECTION TITLE */
 
 .section-title {
   color: var(--navy);
-  margin-bottom: 20px;
+  font-size: 21px;
+  border-bottom: 2px solid #c8dced;
+  padding-bottom: 10px;
+  margin: 35px 0 20px;
 }
+
+/* LEARNING MENU */
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
 }
 
 .menu-card {
-  background: var(--white);
-  border-radius: 10px;
-  padding: 25px;
-  border-top: 5px solid var(--blue);
-  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-  transition: transform 0.2s;
+  display: block;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 3px 10px rgba(16,43,78,0.04);
+  transition: 0.2s;
 }
 
 .menu-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: 0 7px 18px rgba(16,43,78,0.10);
 }
 
-.menu-card .number {
-  color: var(--blue);
+.card-number {
+  display: inline-block;
+  background: var(--light-blue);
+  color: #174e80;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
   font-weight: bold;
-  font-size: 14px;
+  margin-bottom: 10px;
 }
 
-.menu-card h2 {
+.menu-card h3 {
   color: var(--navy);
-  font-size: 19px;
-  margin: 12px 0;
+  font-size: 16px;
+  margin: 0 0 7px;
 }
 
 .menu-card p {
-  line-height: 1.6;
-  min-height: 65px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
 }
 
-.menu-card a {
-  display: inline-block;
-  margin-top: 10px;
-  background: var(--blue);
-  color: var(--white);
-  padding: 10px 18px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
+/* CONTENT SECTIONS */
+
+.content-section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(16,43,78,0.04);
+  scroll-margin-top: 20px;
 }
 
-.menu-card a:hover {
-  background: var(--navy);
+.content-section h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 0 0 18px;
 }
 
-.back-link {
-  display: inline-block;
-  margin: 30px 0;
-  color: var(--blue);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-footer {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-  padding: 20px;
-  margin-top: 40px;
+.section-description {
+  color: var(--muted);
   font-size: 14px;
 }
 
-@media (max-width: 600px) {
+/* DOCUMENT CARD */
+
+.document-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--pale-blue);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 20px;
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pdf-icon {
+  width: 48px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #e9f1fb;
+  color: #c83d3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid #d5e2ef;
+}
+
+.document-info h3 {
+  color: var(--navy);
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.document-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.view-button,
+.close-button {
+  display: inline-block;
+  border: none;
+  border-radius: 5px;
+  padding: 11px 18px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.view-button {
+  background: var(--blue);
+  color: white;
+  white-space: nowrap;
+}
+
+.view-button:hover {
+  background: var(--navy);
+}
+
+.close-button {
+  background: #e8edf3;
+  color: var(--navy);
+}
+
+.close-button:hover {
+  background: #d4e0ec;
+}
+
+/* PDF VIEWER */
+
+.pdf-viewer {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.pdf-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--navy);
+  color: white;
+}
+
+.pdf-toolbar span {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.pdf-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+}
+
+/* COMING SOON */
+
+.coming-soon {
+  background: var(--pale-blue);
+  border: 1px dashed #b9cde0;
+  border-radius: 7px;
+  padding: 18px;
+  color: #66788a;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: #d5e8fa;
+  text-align: center;
+  padding: 22px 15px;
+  margin-top: 50px;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  header {
+    padding: 28px 15px;
+  }
+
   header h1 {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .container {
-    margin-top: 22px;
+    margin: 22px auto;
+    padding: 0 14px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .document-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .view-button {
+    width: 100%;
+  }
+
+  .pdf-viewer iframe {
+    height: 480px;
+  }
+
+  .intro {
+    padding: 20px;
   }
 }
 </style>
 </head>
 
 <body>
-
-<header>
-  
 
 <header>
   <h1>ATA 34 – NAVIGATION</h1>
@@ -161,8 +376,9 @@ footer {
       ← BACK TO TYPE RATING COURSE
     </a>
   </div>
+
   <div class="intro">
-    <h2>Navigation Systems</h2>
+    <h2>NAVIGATION SYSTEM</h2>
     <p>
       Study the aircraft navigation systems, their components,
       operating principles, system interfaces and maintenance
@@ -171,178 +387,160 @@ footer {
   </div>
 
   <h2 class="section-title">LEARNING CONTENT</h2>
-  
-
-<section id="materials" class="materials-section">
-
-  <h2 class="section-title">01. TRAINING MATERIALS</h2>
-
-  <div class="material-card">
-
-    <div class="material-header">
-      <h3>ATA 34 – NAVIGATION</h3>
-      <span>TRAINING DOCUMENT</span>
-    </div>
-
-    <div class="document-item">
-      <div>
-        <h4>ATA 34 – Navigation Training Material</h4>
-        <p>PDF Training Document</p>
-      </div>
-
-      <button class="view-document"
-        onclick="openTrainingDocument()">
-        VIEW DOCUMENT →
-      </button>
-    </div>
-
-    <div id="pdf-container" class="pdf-viewer" style="display:none;">
-      <iframe
-        id="training-pdf"
-        width="100%"
-        height="650"
-        allow="autoplay"
-        title="ATA 34 Navigation Training Material">
-      </iframe>
-    </div>
-
-  </div>
-
-</section>
-
-<script>
-function openTrainingDocument() {
-  const viewer = document.getElementById("pdf-container");
-  const pdf = document.getElementById("training-pdf");
-
-  pdf.src = "https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview";
-
-  viewer.style.display = "block";
-  viewer.scrollIntoView({ behavior: "smooth" });
-}
-</script>
-
-
-<style>
-
-
-.document-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  padding: 18px;
-  margin-top: 15px;
-  background: #f4f8fc;
-  border: 1px solid #dce5ef;
-  border-radius: 8px;
-}
-
-.document-item h4 {
-  color: #102b4e;
-  margin: 0 0 6px;
-}
-
-.document-item p {
-  color: #66788a;
-  margin: 0;
-  font-size: 13px;
-}
-
-.view-document {
-  background: #2878c8;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.view-document:hover {
-  background: #102b4e;
-}
-
-.pdf-viewer {
-  margin-top: 20px;
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid #dce5ef;
-  border-radius: 6px;
-}
-
-.pdf-viewer iframe {
-  display: block;
-  border: 0;
-}
-
-
-</style>
 
   <div class="menu-grid">
 
-    <div class="menu-card">
-      <div class="number">01</div>
-      <h2>TRAINING MATERIALS</h2>
-      <p>
-        Reference documents, training manuals and
-        supporting technical materials.
-      </p>
-      <a href="#materials">Explore Materials</a>
-    </div>
+    <a href="#materials" class="menu-card">
+      <span class="card-number">01</span>
+      <h3>TRAINING MATERIALS</h3>
+      <p>Training documents and reference materials.</p>
+    </a>
 
-    <div class="menu-card">
-      <div class="number">02</div>
-      <h2>LESSONS</h2>
-      <p>
-        Detailed lessons explaining system descriptions,
-        components and operating principles.
-      </p>
-      <a href="#lessons">Explore Lessons</a>
-    </div>
+    <a href="#lessons" class="menu-card">
+      <span class="card-number">02</span>
+      <h3>LESSONS</h3>
+      <p>Structured lessons and technical explanations.</p>
+    </a>
 
-    <div class="menu-card">
-      <div class="number">03</div>
-      <h2>KNOWLEDGE TEST</h2>
-      <p>
-        Review questions and knowledge assessments
-        to check your understanding.
-      </p>
-      <a href="#test">Start Learning</a>
-    </div>
+    <a href="#test" class="menu-card">
+      <span class="card-number">03</span>
+      <h3>KNOWLEDGE TEST</h3>
+      <p>Knowledge review, questions and exercises.</p>
+    </a>
 
-    <div class="menu-card">
-      <div class="number">04</div>
-      <h2>MAINTENANCE &amp; PRACTICE</h2>
-      <p>
-        Aircraft maintenance knowledge, practical
-        topics and equipment familiarization.
-      </p>
-      <a href="#maintenance">Explore Content</a>
-    </div>
+    <a href="#maintenance" class="menu-card">
+      <span class="card-number">04</span>
+      <h3>MAINTENANCE &amp; PRACTICE</h3>
+      <p>Maintenance knowledge and practical activities.</p>
+    </a>
 
-    <div class="menu-card">
-      <div class="number">05</div>
-      <h2>TECHNICAL CASE STUDIES</h2>
-      <p>
-        Technical cases, fault symptoms and
-        troubleshooting knowledge.
-      </p>
-      <a href="#cases">Explore Cases</a>
-    </div>
+    <a href="#cases" class="menu-card">
+      <span class="card-number">05</span>
+      <h3>TECHNICAL CASE STUDIES</h3>
+      <p>Technical cases and troubleshooting experience.</p>
+    </a>
 
   </div>
 
-  <a class="back-link" href="a320-type-rating.html">
-    ← Back to A320 Type Rating Course
-  </a>
+  <!-- 01 TRAINING MATERIALS -->
+
+  <section id="materials" class="content-section">
+
+    <h2>01. TRAINING MATERIALS</h2>
+
+    <p class="section-description">
+      Select a training document below to view its contents.
+    </p>
+
+    <div class="document-card">
+
+      <div class="document-info">
+        <div class="pdf-icon">PDF</div>
+
+        <div>
+          <h3>ATA 34 – Navigation Training Material</h3>
+          <p>Training Document | PDF</p>
+        </div>
+      </div>
+
+      <button class="view-button" onclick="openTrainingDocument()">
+        VIEW DOCUMENT →
+      </button>
+
+    </div>
+
+    <div id="pdf-viewer" class="pdf-viewer" hidden>
+
+      <div class="pdf-toolbar">
+        <span>ATA 34 – NAVIGATION</span>
+
+        <button class="close-button" onclick="closeTrainingDocument()">
+          CLOSE DOCUMENT ✕
+        </button>
+      </div>
+
+      <iframe
+        id="training-pdf"
+        title="ATA 34 Navigation Training Material"
+        allow="autoplay">
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- 02 LESSONS -->
+
+  <section id="lessons" class="content-section">
+    <h2>02. LESSONS</h2>
+    <div class="coming-soon">
+      Lessons and detailed technical explanations will be developed
+      based on the training materials.
+    </div>
+  </section>
+
+  <!-- 03 KNOWLEDGE TEST -->
+
+  <section id="test" class="content-section">
+    <h2>03. KNOWLEDGE TEST</h2>
+    <div class="coming-soon">
+      Knowledge questions, exercises and assessments will be added here.
+    </div>
+  </section>
+
+  <!-- 04 MAINTENANCE & PRACTICE -->
+
+  <section id="maintenance" class="content-section">
+    <h2>04. MAINTENANCE &amp; PRACTICE</h2>
+    <div class="coming-soon">
+      Maintenance knowledge and practical training activities
+      will be developed in this section.
+    </div>
+  </section>
+
+  <!-- 05 TECHNICAL CASE STUDIES -->
+
+  <section id="cases" class="content-section">
+    <h2>05. TECHNICAL CASE STUDIES</h2>
+    <div class="coming-soon">
+      Technical cases, fault symptoms and troubleshooting
+      experiences will be presented here.
+    </div>
+  </section>
 
 </main>
 
 <footer>
   AVIATION TRAINING BY BA VUONG
+  <br>
+  AIRBUS A320 FAMILY – ATA 34 NAVIGATION
 </footer>
+
+<script>
+function openTrainingDocument() {
+  const viewer = document.getElementById("pdf-viewer");
+  const pdf = document.getElementById("training-pdf");
+
+  if (!pdf.src) {
+    pdf.src = "https://drive.google.com/file/d/1KI5byeh7LZw-T9qk3bNPestBp92c6lbN/preview";
+  }
+
+  viewer.hidden = false;
+
+  viewer.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeTrainingDocument() {
+  const viewer = document.getElementById("pdf-viewer");
+  const pdf = document.getElementById("training-pdf");
+
+  viewer.hidden = true;
+  pdf.src = "";
+}
+</script>
 
 </body>
 </html>
