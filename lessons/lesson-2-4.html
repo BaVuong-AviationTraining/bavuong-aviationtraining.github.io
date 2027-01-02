@@ -7,114 +7,93 @@
 <title>Lesson 2.4 - Thermodynamics | Aviation Training by Ba Vuong</title>
 
 <style>
-:root {
-  --navy: #102b4e;
-  --blue: #2878c8;
-  --light: #eaf4fc;
-  --white: #ffffff;
-  --text: #263445;
-  --green: #16834a;
-  --red: #c0392b;
+:root{
+  --navy:#102b4e;
+  --blue:#1769aa;
+  --light:#eaf4fc;
+  --bg:#f4f8fc;
+  --text:#263445;
+  --muted:#63758a;
+  --border:#d8e3ee;
+  --green:#16834b;
+  --red:#c0392b;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8fc;
-  color: var(--text);
-  line-height: 1.7;
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 28px 20px;
+header{
+  background:linear-gradient(120deg,#102b4e,#1769aa);
+  color:white;padding:35px 20px
 }
-.header-content, .container {
-  max-width: 1000px;
-  margin: auto;
+.header-inner,main{max-width:1050px;margin:auto}
+header h1{margin:0 0 8px;font-size:29px}
+header p{margin:5px 0}
+nav{background:white;padding:12px 20px;border-bottom:1px solid var(--border)}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold}
+main{padding:25px 18px 55px}
+section{
+  background:white;padding:24px;margin-bottom:20px;
+  border-radius:12px;border:1px solid var(--border)
 }
-header a { color: #b9dcff; text-decoration: none; }
-header h1 { margin: 12px 0 5px; font-size: 30px; }
-header p { margin: 5px 0; color: #dcecff; }
-.container { margin: 28px auto; padding: 0 18px; }
-.card {
-  background: white;
-  padding: 24px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(16,43,78,.07);
+h2{color:var(--navy);margin-top:0;border-bottom:2px solid var(--light);padding-bottom:9px}
+h3{color:var(--blue)}
+.tag{
+  display:inline-block;background:var(--light);color:var(--navy);
+  padding:5px 10px;border-radius:5px;font-size:13px;margin:3px
 }
-h2 {
-  color: var(--navy);
-  border-bottom: 2px solid #d8eafa;
-  padding-bottom: 9px;
-  margin-top: 0;
+.note,.warning{
+  padding:14px 17px;margin:15px 0;border-radius:5px
 }
-h3 { color: var(--blue); margin-top: 22px; }
-.highlight {
-  background: var(--light);
-  border-left: 4px solid var(--blue);
-  padding: 14px 18px;
-  margin: 16px 0;
-  border-radius: 5px;
+.note{background:var(--light);border-left:4px solid var(--blue)}
+.warning{background:#fff5e8;border-left:4px solid #e39a32}
+.formula{
+  background:#f2f7fc;border:1px solid var(--border);
+  border-radius:8px;padding:13px;margin:12px 0;
+  text-align:center;font-weight:bold;color:var(--navy);font-size:19px;
+  overflow-wrap:anywhere
 }
-.formula {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 17px;
-  border-radius: 8px;
-  font-size: 21px;
-  font-weight: bold;
-  margin: 16px 0;
-  overflow-wrap: anywhere;
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--light);color:var(--navy)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;margin:15px 0
 }
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-th, td { border: 1px solid #d6e0eb; padding: 11px; text-align: left; }
-th { background: var(--light); color: var(--navy); }
-.quiz-question { padding: 16px 0; border-bottom: 1px solid #e1e8f0; }
-.quiz-question p { font-weight: bold; }
-.quiz-question label {
-  display: block;
-  padding: 7px 10px;
-  margin: 5px 0;
-  background: #f5f8fc;
-  border-radius: 5px;
-  cursor: pointer;
+.card{background:#f6faff;border:1px solid var(--border);border-radius:9px;padding:15px}
+.card h3{margin-top:0}
+.diagram{
+  background:#f8fbfe;border:1px solid var(--border);
+  padding:18px;border-radius:9px;margin:15px 0;text-align:center
 }
-.quiz-question label:hover { background: var(--light); }
-button {
-  background: var(--blue);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  margin: 15px 8px 0 0;
+.diagram svg{max-width:100%;height:auto}
+.quiz-question{border:1px solid var(--border);border-radius:9px;padding:17px;margin:17px 0}
+.quiz-question p{font-weight:bold}
+.quiz-question label{
+  display:block;padding:8px 10px;margin:5px 0;
+  background:#f6f9fc;border-radius:5px;cursor:pointer
 }
-button:hover { background: var(--navy); }
-#result {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 8px;
-  display: none;
-  background: var(--light);
+.quiz-question label:hover{background:var(--light)}
+.quiz-question input{margin-right:8px}
+.feedback{margin-top:8px;font-size:14px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+button{
+  background:var(--navy);color:white;border:0;border-radius:7px;
+  padding:12px 22px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 7px 0
 }
-.correct { color: var(--green); font-weight: bold; }
-.incorrect { color: var(--red); font-weight: bold; }
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 40px;
-}
-footer a { color: #b9dcff; text-decoration: none; }
-@media(max-width:600px) {
-  header h1 { font-size: 24px; }
-  .card { padding: 17px; }
-  table { font-size: 14px; }
+button:hover{background:var(--blue)}
+.progress-container{height:10px;background:#e4ebf2;border-radius:10px;overflow:hidden;margin:15px 0}
+#progress{width:0;height:100%;background:var(--blue);transition:width .3s}
+#result{display:none;padding:20px;margin-top:20px;border-radius:9px;background:var(--light)}
+footer{text-align:center;padding:22px;background:var(--navy);color:white;font-size:13px}
+@media(max-width:600px){
+  header h1{font-size:23px}
+  section{padding:17px}
+  main{padding:15px 10px 35px}
+  table{font-size:13px}
+  th,td{padding:7px}
 }
 </style>
 </head>
@@ -122,440 +101,979 @@ footer a { color: #b9dcff; text-decoration: none; }
 <body>
 
 <header>
-  <div class="header-content">
-    <a href="../module-2.html">← Back to Module 2 / Quay lại Module 2</a>
-    <h1>Lesson 2.4 – Thermodynamics</h1>
-    <p>Module 2 – Physics | Basic Aircraft Maintenance Training</p>
-    <p><strong>Bài 2.4 – Nhiệt động lực học</strong></p>
+  <div class="header-inner">
+    <p>AVIATION TRAINING BY BA VUONG</p>
+    <h1>MODULE 2 – PHYSICS</h1>
+    <h2 style="color:white;border:none;padding:0;margin:5px 0">
+      LESSON 2.4 – THERMODYNAMICS
+    </h2>
+    <p>NHIỆT ĐỘNG LỰC HỌC</p>
+    <p>Basic Aircraft Maintenance Training – B1.1 / B2</p>
   </div>
 </header>
 
-<main class="container">
+<nav>
+  <div class="header-inner">
+    <a href="../module-2.html">← Back to Module 2</a>
+  </div>
+</nav>
 
-<section class="card">
-  <h2>1. Learning Objectives / Mục tiêu bài học</h2>
-  <p>After completing this lesson, learners should be able to:</p>
-  <p>Sau khi hoàn thành bài học, học viên có thể:</p>
-  <ul>
-    <li>Distinguish temperature, heat and internal energy. / Phân biệt nhiệt độ, nhiệt lượng và nội năng.</li>
-    <li>Explain the three methods of heat transfer. / Giải thích ba phương thức truyền nhiệt.</li>
-    <li>Understand thermal expansion. / Hiểu sự giãn nở vì nhiệt.</li>
-    <li>Apply basic gas laws. / Vận dụng các định luật chất khí cơ bản.</li>
-    <li>Relate thermodynamics to aircraft systems. / Liên hệ nhiệt động lực học với các hệ thống máy bay.</li>
-  </ul>
-</section>
+<main>
 
-<section class="card">
-  <h2>2. Temperature, Heat and Internal Energy / Nhiệt độ, nhiệt lượng và nội năng</h2>
+<section>
+  <h2>1. Lesson Information – Thông tin bài học</h2>
+  <span class="tag">EASA Part-66 Module 2 – Physics</span>
+  <span class="tag">B1.1 / B2</span>
+  <span class="tag">Thermodynamics</span>
+  <span class="tag">FAA General Knowledge</span>
 
-  <h3>2.1 Temperature / Nhiệt độ</h3>
-  <p><strong>English:</strong> Temperature is a physical quantity that indicates how hot or cold a substance is. It is related to the average kinetic energy of the particles in a substance.</p>
-  <p><strong>Tiếng Việt:</strong> Nhiệt độ là đại lượng vật lý biểu thị mức độ nóng hoặc lạnh của một chất. Nó có liên quan đến động năng trung bình của các hạt cấu tạo nên chất đó.</p>
+  <p><strong>Subject:</strong> Thermodynamics – Nhiệt động lực học</p>
+  <p><strong>Training level:</strong> Basic Aircraft Maintenance</p>
 
-  <table>
-    <tr>
-      <th>Scale / Thang đo</th>
-      <th>Symbol / Ký hiệu</th>
-      <th>Unit / Đơn vị</th>
-    </tr>
-    <tr>
-      <td>Celsius</td>
-      <td>°C</td>
-      <td>Degree Celsius</td>
-    </tr>
-    <tr>
-      <td>Kelvin</td>
-      <td>K</td>
-      <td>Kelvin</td>
-    </tr>
-    <tr>
-      <td>Fahrenheit</td>
-      <td>°F</td>
-      <td>Degree Fahrenheit</td>
-    </tr>
-  </table>
-
-  <div class="formula">T(K) = t(°C) + 273.15</div>
-
-  <p><strong>Example / Ví dụ:</strong> 25°C = 298.15 K.</p>
-
-  <h3>2.2 Heat / Nhiệt lượng</h3>
-  <p><strong>English:</strong> Heat is energy transferred from one body to another because of a temperature difference.</p>
-  <p><strong>Tiếng Việt:</strong> Nhiệt lượng là năng lượng được truyền từ vật này sang vật khác do sự chênh lệch nhiệt độ.</p>
-
-  <p>Heat is measured in Joules (J). / Nhiệt lượng được đo bằng Joule (J).</p>
-
-  <h3>2.3 Internal Energy / Nội năng</h3>
-  <p>Internal energy is the microscopic energy stored within a substance, including the kinetic and potential energy of its particles.</p>
-  <p>Nội năng là năng lượng vi mô bên trong một chất, bao gồm động năng và thế năng của các hạt cấu tạo nên chất đó.</p>
-
-  <div class="highlight">
-    <strong>Important distinction / Phân biệt quan trọng:</strong>
-    <ul>
-      <li>Temperature indicates thermal condition. / Nhiệt độ biểu thị trạng thái nhiệt.</li>
-      <li>Heat is energy transferred due to a temperature difference. / Nhiệt lượng là năng lượng truyền do chênh lệch nhiệt độ.</li>
-      <li>Internal energy is energy stored within the substance. / Nội năng là năng lượng tồn tại bên trong chất.</li>
-    </ul>
+  <div class="note">
+    This lesson introduces temperature, heat, thermal expansion,
+    heat transfer, gas laws and the first law of thermodynamics.
+    It supports basic physics learning for aircraft maintenance.
+    The lesson structure is educational and is not an official
+    regulatory syllabus mapping.
+    <br><br>
+    Bài học giới thiệu nhiệt độ, nhiệt lượng, giãn nở vì nhiệt,
+    truyền nhiệt, các định luật chất khí và định luật thứ nhất
+    nhiệt động lực học. Đây là nội dung học tập vật lý cơ bản,
+    không phải cấu trúc đề cương chính thức của cơ quan quản lý.
   </div>
 </section>
 
-<section class="card">
-  <h2>3. Heat Transfer / Truyền nhiệt</h2>
-
-  <p>Heat can be transferred in three main ways.</p>
-  <p>Nhiệt có thể được truyền theo ba phương thức chính.</p>
-
-  <h3>3.1 Conduction / Dẫn nhiệt</h3>
-  <p><strong>English:</strong> Heat transfer through a material or between bodies in direct contact, without bulk movement of the material.</p>
-  <p><strong>Tiếng Việt:</strong> Sự truyền nhiệt qua vật liệu hoặc giữa các vật tiếp xúc trực tiếp, không có sự chuyển động tổng thể của vật liệu.</p>
-  <p><strong>Example / Ví dụ:</strong> Heat transfer through an aircraft metal structure.</p>
-  <p>Truyền nhiệt qua kết cấu kim loại của máy bay.</p>
-
-  <h3>3.2 Convection / Đối lưu</h3>
-  <p><strong>English:</strong> Heat transfer by the movement of a fluid, such as air or liquid.</p>
-  <p><strong>Tiếng Việt:</strong> Sự truyền nhiệt nhờ chuyển động của chất lưu như không khí hoặc chất lỏng.</p>
-  <p><strong>Example / Ví dụ:</strong> Airflow removing heat from a heat exchanger.</p>
-  <p>Dòng không khí mang nhiệt ra khỏi bộ trao đổi nhiệt.</p>
-
-  <h3>3.3 Radiation / Bức xạ nhiệt</h3>
-  <p><strong>English:</strong> Heat transfer by electromagnetic waves. It does not require a material medium.</p>
-  <p><strong>Tiếng Việt:</strong> Sự truyền nhiệt bằng sóng điện từ. Không cần môi trường vật chất để truyền nhiệt.</p>
-  <p><strong>Example / Ví dụ:</strong> Heat received from the Sun by an aircraft on the ground.</p>
-  <p>Nhiệt từ Mặt Trời truyền đến máy bay khi đỗ ngoài trời.</p>
-
-  <table>
-    <tr>
-      <th>Method / Phương thức</th>
-      <th>Mechanism / Cơ chế</th>
-      <th>Example / Ví dụ</th>
-    </tr>
-    <tr>
-      <td>Conduction / Dẫn nhiệt</td>
-      <td>Direct transfer / Truyền trực tiếp</td>
-      <td>Metal structure / Kết cấu kim loại</td>
-    </tr>
-    <tr>
-      <td>Convection / Đối lưu</td>
-      <td>Fluid movement / Chuyển động chất lưu</td>
-      <td>Heat exchanger / Bộ trao đổi nhiệt</td>
-    </tr>
-    <tr>
-      <td>Radiation / Bức xạ</td>
-      <td>Electromagnetic waves / Sóng điện từ</td>
-      <td>Solar heating / Nhiệt từ Mặt Trời</td>
-    </tr>
-  </table>
+<section>
+  <h2>2. Learning Objectives – Mục tiêu học tập</h2>
+  <p>After completing this lesson, students should be able to:</p>
+  <ol>
+    <li>Distinguish between temperature and heat.
+      <br><em>Phân biệt nhiệt độ và nhiệt lượng.</em></li>
+    <li>Convert between Celsius, Fahrenheit and Kelvin.
+      <br><em>Chuyển đổi giữa các thang nhiệt độ Celsius, Fahrenheit và Kelvin.</em></li>
+    <li>Explain thermal expansion and specific heat capacity.
+      <br><em>Giải thích sự giãn nở vì nhiệt và nhiệt dung riêng.</em></li>
+    <li>Describe changes of state and latent heat.
+      <br><em>Mô tả sự chuyển thể và nhiệt ẩn.</em></li>
+    <li>Explain conduction, convection and radiation.
+      <br><em>Giải thích dẫn nhiệt, đối lưu và bức xạ nhiệt.</em></li>
+    <li>Apply basic gas laws to simple problems.
+      <br><em>Áp dụng các định luật chất khí vào bài toán cơ bản.</em></li>
+    <li>Explain the first law of thermodynamics.
+      <br><em>Giải thích định luật thứ nhất nhiệt động lực học.</em></li>
+    <li>Relate thermal principles to aircraft systems.
+      <br><em>Liên hệ nguyên lý nhiệt với các hệ thống trên tàu bay.</em></li>
+  </ol>
 </section>
 
-<section class="card">
-  <h2>4. Specific Heat Capacity / Nhiệt dung riêng</h2>
+<section>
+  <h2>3. Temperature and Heat – Nhiệt độ và nhiệt lượng</h2>
 
-  <p><strong>English:</strong> Specific heat capacity is the amount of heat required to raise the temperature of 1 kg of a substance by 1 K (or 1°C).</p>
-  <p><strong>Tiếng Việt:</strong> Nhiệt dung riêng là lượng nhiệt cần thiết để làm tăng nhiệt độ của 1 kg chất lên 1 K (hoặc 1°C).</p>
+  <h3>3.1 Temperature – Nhiệt độ</h3>
+  <p>
+    Temperature is a physical quantity that indicates how hot or cold
+    a substance is. At the microscopic level, it is related to the
+    average kinetic energy of the particles.
+  </p>
+  <p>
+    Nhiệt độ là đại lượng vật lý thể hiện mức độ nóng hoặc lạnh
+    của một chất. Ở cấp độ vi mô, nhiệt độ liên quan đến động năng
+    trung bình của các hạt cấu tạo nên vật chất.
+  </p>
+
+  <h3>3.2 Heat – Nhiệt lượng</h3>
+  <p>
+    Heat is energy transferred from one body or system to another
+    because of a temperature difference.
+  </p>
+  <p>
+    Nhiệt lượng là năng lượng được truyền từ vật hoặc hệ này sang
+    vật hoặc hệ khác do sự chênh lệch nhiệt độ.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Temperature</h3>
+      <p>Indicates the thermal condition of a body.</p>
+      <p><em>Cho biết trạng thái nhiệt của vật.</em></p>
+      <p>SI unit: Kelvin (K).</p>
+    </div>
+    <div class="card">
+      <h3>Heat</h3>
+      <p>Energy transferred due to temperature difference.</p>
+      <p><em>Năng lượng truyền do chênh lệch nhiệt độ.</em></p>
+      <p>SI unit: Joule (J).</p>
+    </div>
+  </div>
+
+  <div class="note">
+    Heat flows spontaneously from a higher-temperature region
+    to a lower-temperature region until thermal equilibrium
+    is approached.
+    <br>
+    Nhiệt tự truyền từ vùng có nhiệt độ cao sang vùng có nhiệt độ thấp
+    cho đến khi tiến gần trạng thái cân bằng nhiệt.
+  </div>
+
+  <h3>Thermal Equilibrium – Cân bằng nhiệt</h3>
+  <p>
+    Two bodies are in thermal equilibrium when there is no net
+    heat transfer between them due to temperature difference.
+  </p>
+  <p>
+    Hai vật ở trạng thái cân bằng nhiệt khi không còn sự truyền
+    nhiệt thuần giữa chúng do chênh lệch nhiệt độ.
+  </p>
+</section>
+
+<section>
+  <h2>4. Temperature Scales – Các thang đo nhiệt độ</h2>
+
+  <p>Three commonly used temperature scales are:</p>
+  <ul>
+    <li>Celsius (°C) – Độ Celsius.</li>
+    <li>Fahrenheit (°F) – Độ Fahrenheit.</li>
+    <li>Kelvin (K) – Kelvin, thang nhiệt độ tuyệt đối.</li>
+  </ul>
+
+  <table>
+    <tr><th>Reference point</th><th>Celsius</th><th>Fahrenheit</th><th>Kelvin</th></tr>
+    <tr><td>Water freezing point (approximately at standard pressure)</td><td>0°C</td><td>32°F</td><td>273.15 K</td></tr>
+    <tr><td>Water boiling point (approximately at standard pressure)</td><td>100°C</td><td>212°F</td><td>373.15 K</td></tr>
+    <tr><td>Absolute zero</td><td>-273.15°C</td><td>-459.67°F</td><td>0 K</td></tr>
+  </table>
+
+  <h3>Conversion formulas – Công thức chuyển đổi</h3>
+
+  <div class="formula">°F = (°C × 9/5) + 32</div>
+  <div class="formula">°C = (°F − 32) × 5/9</div>
+  <div class="formula">K = °C + 273.15</div>
+  <div class="formula">°C = K − 273.15</div>
+
+  <p><strong>Example 1 – Ví dụ 1:</strong></p>
+  <p>Convert 20°C to Fahrenheit.</p>
+  <div class="formula">°F = (20 × 9/5) + 32 = 68°F</div>
+
+  <p><strong>Example 2 – Ví dụ 2:</strong></p>
+  <p>Convert 25°C to Kelvin.</p>
+  <div class="formula">K = 25 + 273.15 = 298.15 K</div>
+
+  <div class="note">
+    Kelvin is written as K, not °K. A temperature interval of
+    1 K is equal in magnitude to an interval of 1°C.
+    <br>
+    Kelvin được viết là K, không phải °K. Khoảng chênh lệch 1 K
+    có độ lớn bằng khoảng chênh lệch 1°C.
+  </div>
+</section>
+
+<section>
+  <h2>5. Thermal Expansion – Sự giãn nở vì nhiệt</h2>
+
+  <p>
+    Most materials expand when heated and contract when cooled.
+    The amount of expansion depends on the material, its original
+    dimensions and the temperature change.
+  </p>
+  <p>
+    Phần lớn vật liệu giãn nở khi được nung nóng và co lại khi làm lạnh.
+    Mức độ giãn nở phụ thuộc vào vật liệu, kích thước ban đầu
+    và sự thay đổi nhiệt độ.
+  </p>
+
+  <h3>5.1 Linear Expansion – Giãn nở dài</h3>
+  <div class="formula">ΔL = α × L₀ × ΔT</div>
+  <p>Where – Trong đó:</p>
+  <ul>
+    <li>ΔL = Change in length (m) – Độ thay đổi chiều dài.</li>
+    <li>α = Linear expansion coefficient (1/K) – Hệ số giãn nở dài.</li>
+    <li>L₀ = Original length (m) – Chiều dài ban đầu.</li>
+    <li>ΔT = Temperature change (K or °C interval) – Độ thay đổi nhiệt độ.</li>
+  </ul>
+
+  <h3>5.2 Area and Volume Expansion – Giãn nở diện tích và thể tích</h3>
+  <p>For an isotropic solid and small temperature changes:</p>
+  <div class="formula">ΔA ≈ 2α × A₀ × ΔT</div>
+  <div class="formula">ΔV ≈ 3α × V₀ × ΔT</div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 520 175" role="img" aria-label="Thermal expansion illustration">
+      <rect x="55" y="65" width="165" height="25" fill="#9cc9eb" stroke="#1769aa" stroke-width="2"/>
+      <rect x="290" y="65" width="190" height="25" fill="#e39a32" stroke="#b56c17" stroke-width="2"/>
+      <path d="M55 45 H220 M55 40 V50 M220 40 V50" stroke="#102b4e" stroke-width="2"/>
+      <path d="M290 45 H480 M290 40 V50 M480 40 V50" stroke="#102b4e" stroke-width="2"/>
+      <path d="M220 77 H265 M255 69 L265 77 L255 85" fill="none" stroke="#c0392b" stroke-width="2"/>
+      <text x="137" y="120" text-anchor="middle" font-size="13" fill="#102b4e">Original length</text>
+      <text x="385" y="120" text-anchor="middle" font-size="13" fill="#102b4e">Expanded length</text>
+      <text x="260" y="155" text-anchor="middle" font-size="12" fill="#63758a">Conceptual illustration – Minh họa nguyên lý</text>
+    </svg>
+  </div>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A metal rod has an original length of 2 m.
+    Its linear expansion coefficient is 12 × 10⁻⁶ /K.
+    The temperature increases by 50 K.
+    Calculate the change in length.
+  </p>
+
+  <div class="formula">
+    ΔL = 12 × 10⁻⁶ × 2 × 50
+  </div>
+  <div class="formula">ΔL = 0.0012 m = 1.2 mm</div>
+
+  <div class="note">
+    Aircraft structures and components are designed with thermal
+    effects in mind. Thermal expansion is important when considering
+    material dimensions, clearances and temperature limits.
+    <br>
+    Kết cấu và bộ phận tàu bay được thiết kế có tính đến ảnh hưởng nhiệt.
+    Giãn nở vì nhiệt quan trọng khi xem xét kích thước vật liệu,
+    khe hở và giới hạn nhiệt độ.
+  </div>
+</section>
+
+<section>
+  <h2>6. Specific Heat Capacity – Nhiệt dung riêng</h2>
+
+  <p>
+    Specific heat capacity is the amount of heat energy required
+    to raise the temperature of one kilogram of a substance by
+    one kelvin, without a change of state.
+  </p>
+  <p>
+    Nhiệt dung riêng là lượng nhiệt cần thiết để làm tăng nhiệt độ
+    của một kilogram chất lên một kelvin mà không xảy ra sự chuyển thể.
+  </p>
 
   <div class="formula">Q = m × c × ΔT</div>
 
   <ul>
-    <li>Q = heat transferred / nhiệt lượng (J)</li>
-    <li>m = mass / khối lượng (kg)</li>
-    <li>c = specific heat capacity / nhiệt dung riêng (J/kg·K)</li>
-    <li>ΔT = temperature change / độ thay đổi nhiệt độ (K hoặc °C)</li>
+    <li>Q = Heat energy (J) – Nhiệt lượng.</li>
+    <li>m = Mass (kg) – Khối lượng.</li>
+    <li>c = Specific heat capacity (J/kg·K) – Nhiệt dung riêng.</li>
+    <li>ΔT = Temperature change (K) – Độ thay đổi nhiệt độ.</li>
   </ul>
 
-  <h3>Worked Example / Ví dụ minh họa</h3>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A 2 kg sample of material has a specific heat capacity
+    of 900 J/kg·K. Its temperature increases by 10 K.
+    Calculate the heat absorbed.
+  </p>
 
-  <p>A 2 kg material has a specific heat capacity of 500 J/kg·K. Its temperature increases by 10 K. Calculate the heat absorbed.</p>
-  <p>Một vật liệu có khối lượng 2 kg và nhiệt dung riêng 500 J/kg·K. Nhiệt độ tăng 10 K. Tính nhiệt lượng hấp thụ.</p>
+  <div class="formula">Q = 2 × 900 × 10 = 18,000 J</div>
 
-  <div class="highlight">
-    <p>Q = m × c × ΔT</p>
-    <p>Q = 2 × 500 × 10</p>
-    <p><strong>Q = 10,000 J</strong></p>
+  <h3>Comparison of specific heat capacity – So sánh nhiệt dung riêng</h3>
+  <table>
+    <tr><th>Material</th><th>Approximate specific heat capacity</th></tr>
+    <tr><td>Water</td><td>4,180 J/kg·K</td></tr>
+    <tr><td>Aluminium</td><td>900 J/kg·K</td></tr>
+    <tr><td>Iron</td><td>450 J/kg·K</td></tr>
+    <tr><td>Copper</td><td>385 J/kg·K</td></tr>
+  </table>
+  <p><small>Values are approximate and depend on temperature and material condition.</small></p>
+</section>
+
+<section>
+  <h2>7. Change of State and Latent Heat</h2>
+  <p><em>Sự chuyển thể và nhiệt ẩn</em></p>
+
+  <p>
+    Matter can change between solid, liquid and gas when energy
+    is transferred. During a phase change of a pure substance
+    at constant pressure, temperature remains approximately
+    constant while latent heat is absorbed or released.
+  </p>
+  <p>
+    Vật chất có thể chuyển đổi giữa thể rắn, lỏng và khí khi
+    năng lượng được truyền. Trong quá trình chuyển thể của
+    chất tinh khiết ở áp suất không đổi, nhiệt độ gần như
+    không đổi trong khi nhiệt ẩn được hấp thụ hoặc giải phóng.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Melting – Nóng chảy</h3>
+      <p>Solid → Liquid</p>
+      <p><em>Rắn → Lỏng</em></p>
+      <p>Heat is absorbed.</p>
+    </div>
+    <div class="card">
+      <h3>Freezing – Đông đặc</h3>
+      <p>Liquid → Solid</p>
+      <p><em>Lỏng → Rắn</em></p>
+      <p>Heat is released.</p>
+    </div>
+    <div class="card">
+      <h3>Vaporisation – Hóa hơi</h3>
+      <p>Liquid → Gas</p>
+      <p><em>Lỏng → Khí</em></p>
+      <p>Heat is absorbed.</p>
+    </div>
+    <div class="card">
+      <h3>Condensation – Ngưng tụ</h3>
+      <p>Gas → Liquid</p>
+      <p><em>Khí → Lỏng</em></p>
+      <p>Heat is released.</p>
+    </div>
+    <div class="card">
+      <h3>Sublimation – Thăng hoa</h3>
+      <p>Solid → Gas</p>
+      <p><em>Rắn → Khí</em></p>
+      <p>Heat is absorbed.</p>
+    </div>
+    <div class="card">
+      <h3>Deposition – Ngưng kết</h3>
+      <p>Gas → Solid</p>
+      <p><em>Khí → Rắn</em></p>
+      <p>Heat is released.</p>
+    </div>
+  </div>
+
+  <h3>Latent Heat Formula – Công thức nhiệt ẩn</h3>
+  <div class="formula">Q = m × L</div>
+
+  <ul>
+    <li>Q = Heat energy (J) – Nhiệt lượng.</li>
+    <li>m = Mass (kg) – Khối lượng.</li>
+    <li>L = Specific latent heat (J/kg) – Nhiệt ẩn riêng.</li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    Calculate the energy required to melt 0.5 kg of ice at
+    its melting point. Use latent heat of fusion = 334,000 J/kg.
+  </p>
+  <div class="formula">Q = 0.5 × 334,000 = 167,000 J</div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 520 205" role="img" aria-label="Changes of state diagram">
+      <rect x="30" y="55" width="125" height="75" rx="8" fill="#d9eaf7" stroke="#1769aa"/>
+      <rect x="195" y="55" width="125" height="75" rx="8" fill="#b9d9ef" stroke="#1769aa"/>
+      <rect x="360" y="55" width="125" height="75" rx="8" fill="#f9e4c5" stroke="#d18b31"/>
+      <text x="92" y="88" text-anchor="middle" font-size="17" fill="#102b4e">SOLID</text>
+      <text x="92" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Rắn</text>
+      <text x="257" y="88" text-anchor="middle" font-size="17" fill="#102b4e">LIQUID</text>
+      <text x="257" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Lỏng</text>
+      <text x="422" y="88" text-anchor="middle" font-size="17" fill="#102b4e">GAS</text>
+      <text x="422" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Khí</text>
+      <path d="M155 75 H195 M187 68 L195 75 L187 82" stroke="#16834b" stroke-width="2" fill="none"/>
+      <path d="M320 75 H360 M352 68 L360 75 L352 82" stroke="#16834b" stroke-width="2" fill="none"/>
+      <path d="M195 115 H155 M163 108 L155 115 L163 122" stroke="#c0392b" stroke-width="2" fill="none"/>
+      <path d="M360 115 H320 M328 108 L320 115 L328 122" stroke="#c0392b" stroke-width="2" fill="none"/>
+      <text x="175" y="47" text-anchor="middle" font-size="11" fill="#16834b">Melting</text>
+      <text x="340" y="47" text-anchor="middle" font-size="11" fill="#16834b">Vaporisation</text>
+      <text x="175" y="148" text-anchor="middle" font-size="11" fill="#c0392b">Freezing</text>
+      <text x="340" y="148" text-anchor="middle" font-size="11" fill="#c0392b">Condensation</text>
+      <text x="260" y="185" text-anchor="middle" font-size="12" fill="#63758a">Simplified phase-change diagram</text>
+    </svg>
   </div>
 </section>
 
-<section class="card">
-  <h2>5. Thermal Expansion / Sự giãn nở vì nhiệt</h2>
+<section>
+  <h2>8. Heat Transfer – Truyền nhiệt</h2>
 
-  <p><strong>English:</strong> Most materials expand when heated and contract when cooled.</p>
-  <p><strong>Tiếng Việt:</strong> Hầu hết vật liệu giãn nở khi được làm nóng và co lại khi được làm lạnh.</p>
+  <p>
+    Heat can be transferred by three main mechanisms:
+    conduction, convection and radiation.
+  </p>
+  <p>
+    Nhiệt có thể được truyền theo ba cơ chế chính:
+    dẫn nhiệt, đối lưu và bức xạ nhiệt.
+  </p>
 
-  <h3>5.1 Linear Expansion / Giãn nở dài</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>8.1 Conduction – Dẫn nhiệt</h3>
+      <p>
+        Transfer of heat through a material or between bodies
+        in direct contact, without bulk movement of the material.
+      </p>
+      <p><em>Truyền nhiệt qua vật liệu hoặc giữa các vật tiếp xúc trực tiếp,
+      không cần sự chuyển động tổng thể của vật liệu.</em></p>
+      <p>Example: Heat transfer through a metal structure.</p>
+      <p><em>Ví dụ: Nhiệt truyền qua kết cấu kim loại.</em></p>
+    </div>
 
-  <div class="formula">ΔL = α × L₀ × ΔT</div>
+    <div class="card">
+      <h3>8.2 Convection – Đối lưu</h3>
+      <p>
+        Transfer of heat by the movement of a fluid such as air or liquid.
+      </p>
+      <p><em>Truyền nhiệt nhờ sự chuyển động của chất lưu như không khí
+      hoặc chất lỏng.</em></p>
+      <p>Example: Cooling by airflow over a surface.</p>
+      <p><em>Ví dụ: Làm mát bằng luồng khí đi qua bề mặt.</em></p>
+    </div>
 
-  <ul>
-    <li>ΔL = change in length / độ thay đổi chiều dài (m)</li>
-    <li>α = coefficient of linear expansion / hệ số giãn nở dài (K⁻¹)</li>
-    <li>L₀ = original length / chiều dài ban đầu (m)</li>
-    <li>ΔT = temperature change / độ thay đổi nhiệt độ (K)</li>
-  </ul>
-
-  <h3>Example / Ví dụ</h3>
-  <p>A metal bar is 2 m long. Its coefficient of linear expansion is 12 × 10⁻⁶ K⁻¹. Its temperature increases by 50 K.</p>
-  <p>Một thanh kim loại dài 2 m có hệ số giãn nở dài 12 × 10⁻⁶ K⁻¹. Nhiệt độ tăng 50 K.</p>
-
-  <div class="highlight">
-    <p>ΔL = 12 × 10⁻⁶ × 2 × 50</p>
-    <p><strong>ΔL = 0.0012 m = 1.2 mm</strong></p>
+    <div class="card">
+      <h3>8.3 Radiation – Bức xạ nhiệt</h3>
+      <p>
+        Transfer of energy by electromagnetic waves.
+        It does not require a material medium.
+      </p>
+      <p><em>Truyền năng lượng bằng sóng điện từ.
+      Không cần môi trường vật chất để truyền.</em></p>
+      <p>Example: Heat received from the Sun.</p>
+      <p><em>Ví dụ: Nhiệt nhận được từ Mặt Trời.</em></p>
+    </div>
   </div>
 
-  <h3>5.2 Aircraft Application / Ứng dụng hàng không</h3>
-  <ul>
-    <li>Aircraft structures experience dimensional changes due to temperature variations. / Kết cấu máy bay thay đổi kích thước khi nhiệt độ thay đổi.</li>
-    <li>Different materials may expand at different rates. / Các vật liệu khác nhau có thể giãn nở với tốc độ khác nhau.</li>
-    <li>Thermal expansion is an important consideration in engineering design. / Giãn nở nhiệt là yếu tố quan trọng trong thiết kế kỹ thuật.</li>
-  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 520 190" role="img" aria-label="Three methods of heat transfer">
+      <rect x="25" y="60" width="135" height="65" rx="8" fill="#d9eaf7" stroke="#1769aa"/>
+      <rect x="192" y="60" width="135" height="65" rx="8" fill="#eaf4fc" stroke="#1769aa"/>
+      <rect x="359" y="60" width="135" height="65" rx="8" fill="#f9e4c5" stroke="#d18b31"/>
+      <text x="92" y="88" text-anchor="middle" font-size="14" fill="#102b4e">CONDUCTION</text>
+      <text x="92" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Dẫn nhiệt</text>
+      <text x="259" y="88" text-anchor="middle" font-size="14" fill="#102b4e">CONVECTION</text>
+      <text x="259" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Đối lưu</text>
+      <text x="426" y="88" text-anchor="middle" font-size="14" fill="#102b4e">RADIATION</text>
+      <text x="426" y="108" text-anchor="middle" font-size="12" fill="#102b4e">Bức xạ</text>
+      <path d="M55 35 H130 M65 28 V42 M90 28 V42 M115 28 V42" stroke="#c0392b" stroke-width="3"/>
+      <path d="M215 35 Q195 15 215 5 M260 35 Q280 15 260 5 M305 35 Q285 15 305 5" stroke="#1769aa" stroke-width="2" fill="none"/>
+      <path d="M395 25 L380 10 M426 25 V5 M457 25 L472 10" stroke="#d18b31" stroke-width="3"/>
+      <text x="260" y="165" text-anchor="middle" font-size="12" fill="#63758a">Illustrative comparison – Minh họa so sánh</text>
+    </svg>
+  </div>
+
+  <div class="note">
+    In real aircraft systems, these mechanisms can occur simultaneously.
+    <br>
+    Trong các hệ thống tàu bay thực tế, các cơ chế truyền nhiệt
+    có thể xảy ra đồng thời.
+  </div>
 </section>
 
-<section class="card">
-  <h2>6. Gas Laws / Các định luật chất khí</h2>
+<section>
+  <h2>9. Gas Laws – Các định luật chất khí</h2>
 
-  <p>Gas laws describe the relationship between pressure, volume and temperature of a gas.</p>
-  <p>Các định luật chất khí mô tả mối quan hệ giữa áp suất, thể tích và nhiệt độ của chất khí.</p>
-
-  <div class="highlight">
-    <strong>Important / Lưu ý:</strong>
-    <p>Gas-law calculations use absolute temperature (Kelvin) and absolute pressure. Always use consistent units.</p>
-    <p>Các phép tính định luật chất khí sử dụng nhiệt độ tuyệt đối (Kelvin) và áp suất tuyệt đối. Luôn sử dụng các đơn vị nhất quán.</p>
+  <div class="note">
+    The following basic gas laws assume an ideal gas.
+    Always check the conditions and assumptions before applying them.
+    <br>
+    Các định luật chất khí cơ bản dưới đây giả thiết chất khí lý tưởng.
+    Luôn kiểm tra điều kiện và giả thiết trước khi áp dụng.
   </div>
 
-  <h3>6.1 Boyle's Law / Định luật Boyle</h3>
+  <h3>9.1 Boyle's Law – Định luật Boyle</h3>
+  <p>
+    For a fixed mass of gas at constant temperature,
+    pressure is inversely proportional to volume.
+  </p>
+  <p>
+    Đối với một lượng khí xác định ở nhiệt độ không đổi,
+    áp suất tỷ lệ nghịch với thể tích.
+  </p>
 
-  <p>For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume.</p>
-  <p>Đối với một lượng khí xác định ở nhiệt độ không đổi, áp suất tỷ lệ nghịch với thể tích.</p>
+  <div class="formula">P₁V₁ = P₂V₂</div>
 
-  <div class="formula">P₁ × V₁ = P₂ × V₂</div>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A gas has a volume of 4 L at 100 kPa.
+    Its volume is reduced to 2 L at constant temperature.
+    Calculate the final pressure.
+  </p>
+  <div class="formula">P₂ = (100 × 4) / 2 = 200 kPa</div>
 
-  <p>When volume decreases, pressure increases, provided temperature remains constant.</p>
-  <p>Khi thể tích giảm, áp suất tăng nếu nhiệt độ không đổi.</p>
-
-  <h3>6.2 Charles's Law / Định luật Charles</h3>
-
-  <p>For a fixed mass of gas at constant pressure, volume is directly proportional to absolute temperature.</p>
-  <p>Đối với một lượng khí xác định ở áp suất không đổi, thể tích tỷ lệ thuận với nhiệt độ tuyệt đối.</p>
+  <h3>9.2 Charles's Law – Định luật Charles</h3>
+  <p>
+    For a fixed mass of gas at constant pressure,
+    volume is directly proportional to absolute temperature.
+  </p>
+  <p>
+    Đối với một lượng khí xác định ở áp suất không đổi,
+    thể tích tỷ lệ thuận với nhiệt độ tuyệt đối.
+  </p>
 
   <div class="formula">V₁ / T₁ = V₂ / T₂</div>
 
-  <p>Temperature must be expressed in Kelvin.</p>
-  <p>Nhiệt độ phải được biểu diễn bằng Kelvin.</p>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A gas has a volume of 2 L at 300 K.
+    It is heated to 450 K at constant pressure.
+    Calculate the new volume.
+  </p>
+  <div class="formula">V₂ = 2 × 450 / 300 = 3 L</div>
 
-  <h3>6.3 Pressure Law / Định luật áp suất</h3>
-
-  <p>For a fixed mass of gas at constant volume, pressure is directly proportional to absolute temperature.</p>
-  <p>Đối với một lượng khí xác định ở thể tích không đổi, áp suất tỷ lệ thuận với nhiệt độ tuyệt đối.</p>
+  <h3>9.3 Pressure Law – Định luật áp suất</h3>
+  <p>
+    For a fixed mass of gas at constant volume,
+    pressure is directly proportional to absolute temperature.
+  </p>
+  <p>
+    Đối với một lượng khí xác định ở thể tích không đổi,
+    áp suất tỷ lệ thuận với nhiệt độ tuyệt đối.
+  </p>
 
   <div class="formula">P₁ / T₁ = P₂ / T₂</div>
 
-  <h3>6.4 Ideal Gas Equation / Phương trình khí lý tưởng</h3>
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A gas has an absolute pressure of 100 kPa at 300 K.
+    Its temperature increases to 360 K at constant volume.
+  </p>
+  <div class="formula">P₂ = 100 × 360 / 300 = 120 kPa</div>
 
-  <div class="formula">P × V = n × R × T</div>
+  <h3>9.4 Combined Gas Law – Định luật khí kết hợp</h3>
+  <p>
+    For a fixed mass of ideal gas undergoing a change in pressure,
+    volume and temperature:
+  </p>
+  <p><em>Đối với một lượng khí lý tưởng xác định khi áp suất,
+  thể tích và nhiệt độ cùng thay đổi:</em></p>
+
+  <div class="formula">P₁V₁ / T₁ = P₂V₂ / T₂</div>
+
+  <h3>9.5 Ideal Gas Equation – Phương trình khí lý tưởng</h3>
+  <div class="formula">PV = nRT</div>
 
   <ul>
-    <li>P = absolute pressure / áp suất tuyệt đối (Pa)</li>
-    <li>V = volume / thể tích (m³)</li>
-    <li>n = amount of substance / số mol (mol)</li>
-    <li>R = universal gas constant / hằng số khí lý tưởng</li>
-    <li>T = absolute temperature / nhiệt độ tuyệt đối (K)</li>
+    <li>P = Absolute pressure (Pa) – Áp suất tuyệt đối.</li>
+    <li>V = Volume (m³) – Thể tích.</li>
+    <li>n = Amount of substance (mol) – Số mol.</li>
+    <li>R = Universal gas constant (8.314 J/mol·K).</li>
+    <li>T = Absolute temperature (K) – Nhiệt độ tuyệt đối.</li>
   </ul>
 
-  <h3>6.5 Worked Example / Ví dụ minh họa</h3>
-
-  <p>A gas has an initial volume of 2 litres at 300 K. Its temperature increases to 450 K at constant pressure. Calculate the final volume.</p>
-  <p>Một lượng khí có thể tích ban đầu 2 lít ở 300 K. Nhiệt độ tăng lên 450 K trong điều kiện áp suất không đổi. Tính thể tích cuối cùng.</p>
-
-  <div class="highlight">
-    <p>V₁ / T₁ = V₂ / T₂</p>
-    <p>V₂ = V₁ × T₂ / T₁</p>
-    <p>V₂ = 2 × 450 / 300</p>
-    <p><strong>V₂ = 3 litres</strong></p>
+  <div class="warning">
+    Gas law calculations require absolute pressure and absolute temperature.
+    Do not substitute gauge pressure or Celsius temperature directly.
+    <br>
+    Tính toán định luật chất khí yêu cầu áp suất tuyệt đối và nhiệt độ
+    tuyệt đối. Không thay trực tiếp áp suất dư hoặc nhiệt độ Celsius
+    vào các công thức này.
   </div>
 </section>
 
-<section class="card">
-  <h2>7. Aircraft Applications / Ứng dụng trong máy bay</h2>
+<section>
+  <h2>10. First Law of Thermodynamics</h2>
+  <p><em>Định luật thứ nhất nhiệt động lực học</em></p>
+
+  <p>
+    The first law of thermodynamics is a statement of conservation
+    of energy. Energy cannot be created or destroyed; it can only
+    be transferred or transformed.
+  </p>
+  <p>
+    Định luật thứ nhất nhiệt động lực học là biểu hiện của định luật
+    bảo toàn năng lượng. Năng lượng không tự sinh ra hoặc mất đi;
+    nó chỉ có thể được truyền hoặc chuyển hóa.
+  </p>
+
+  <p>
+    For a closed system, using the convention that work done
+    by the system is positive:
+  </p>
+  <p><em>Đối với hệ kín, sử dụng quy ước công do hệ thực hiện
+  là dương:</em></p>
+
+  <div class="formula">ΔU = Q − W</div>
+
+  <ul>
+    <li>ΔU = Change in internal energy (J) – Độ thay đổi nội năng.</li>
+    <li>Q = Heat added to the system (J) – Nhiệt truyền vào hệ.</li>
+    <li>W = Work done by the system (J) – Công do hệ thực hiện.</li>
+  </ul>
+
+  <p><strong>Example – Ví dụ:</strong></p>
+  <p>
+    A system receives 500 J of heat and performs 200 J of work.
+    Calculate the change in internal energy.
+  </p>
+  <div class="formula">ΔU = 500 − 200 = 300 J</div>
+
+  <div class="note">
+    The internal energy increases by 300 J.
+    <br>
+    Nội năng của hệ tăng thêm 300 J.
+  </div>
+
+  <h3>Applications – Ứng dụng</h3>
+  <ul>
+    <li>Energy conversion in engines – Chuyển hóa năng lượng trong động cơ.</li>
+    <li>Compression and expansion of gases – Nén và giãn nở chất khí.</li>
+    <li>Heat exchange in air-conditioning systems – Trao đổi nhiệt trong hệ thống điều hòa.</li>
+    <li>Thermal management – Quản lý nhiệt.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>11. Aircraft Maintenance Applications</h2>
+  <p><em>Ứng dụng trong bảo dưỡng tàu bay</em></p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Engine Systems</h3>
+      <p>
+        Combustion, compression, expansion, exhaust and heat transfer
+        are important thermodynamic processes.
+      </p>
+      <p><em>Quá trình cháy, nén, giãn nở, xả và truyền nhiệt
+      là các quá trình nhiệt động lực học quan trọng.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Environmental Control System (ECS)</h3>
+      <p>
+        Temperature, pressure, compression, expansion and heat exchange
+        are fundamental to air-conditioning principles.
+      </p>
+      <p><em>Nhiệt độ, áp suất, nén, giãn nở và trao đổi nhiệt
+      là nền tảng của nguyên lý điều hòa không khí.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Cooling Systems</h3>
+      <p>
+        Heat transfer and fluid circulation help explain
+        cooling-system operation.
+      </p>
+      <p><em>Truyền nhiệt và tuần hoàn chất lưu giúp giải thích
+      hoạt động của hệ thống làm mát.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Lubrication Systems</h3>
+      <p>
+        Temperature and viscosity affect oil flow and lubrication.
+      </p>
+      <p><em>Nhiệt độ và độ nhớt ảnh hưởng đến dòng chảy dầu
+      và quá trình bôi trơn.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Aircraft Structures</h3>
+      <p>
+        Thermal expansion can affect dimensions, clearances
+        and material behaviour.
+      </p>
+      <p><em>Giãn nở nhiệt có thể ảnh hưởng đến kích thước,
+      khe hở và đặc tính vật liệu.</em></p>
+    </div>
+
+    <div class="card">
+      <h3>Electrical and Avionics Cooling</h3>
+      <p>
+        Heat generated by electrical equipment must be managed
+        through suitable cooling arrangements.
+      </p>
+      <p><em>Nhiệt sinh ra từ thiết bị điện cần được quản lý
+      thông qua các giải pháp làm mát phù hợp.</em></p>
+    </div>
+  </div>
+
+  <div class="warning">
+    This lesson explains general scientific principles only.
+    Actual aircraft operating limits, temperature limits,
+    fluid specifications, servicing and maintenance procedures
+    must be obtained from applicable approved maintenance data.
+    <br><br>
+    Bài học chỉ giải thích các nguyên lý khoa học tổng quát.
+    Giới hạn vận hành, giới hạn nhiệt độ, yêu cầu chất lỏng,
+    công việc phục vụ và quy trình bảo dưỡng thực tế phải căn cứ
+    vào tài liệu bảo dưỡng được phê chuẩn áp dụng.
+  </div>
+</section>
+
+<section>
+  <h2>12. Formula Summary – Tổng hợp công thức</h2>
 
   <table>
-    <tr>
-      <th>Aircraft system / Hệ thống máy bay</th>
-      <th>Thermodynamic concept / Khái niệm nhiệt động lực học</th>
-    </tr>
-    <tr>
-      <td>Air Conditioning System / Hệ thống điều hòa không khí</td>
-      <td>Heat transfer, temperature and gas properties / Truyền nhiệt, nhiệt độ và tính chất khí</td>
-    </tr>
-    <tr>
-      <td>Engine / Động cơ</td>
-      <td>Combustion, temperature and energy conversion / Quá trình cháy, nhiệt độ và chuyển hóa năng lượng</td>
-    </tr>
-    <tr>
-      <td>Bleed Air System / Hệ thống khí trích</td>
-      <td>Pressure and temperature changes / Thay đổi áp suất và nhiệt độ</td>
-    </tr>
-    <tr>
-      <td>Anti-icing Systems / Hệ thống chống đóng băng</td>
-      <td>Heat transfer and phase changes / Truyền nhiệt và chuyển thể</td>
-    </tr>
-    <tr>
-      <td>Cabin Pressurization / Hệ thống điều áp cabin</td>
-      <td>Gas pressure, temperature and volume relationships / Quan hệ giữa áp suất, nhiệt độ và thể tích khí</td>
-    </tr>
+    <tr><th>Topic – Chủ đề</th><th>Formula – Công thức</th></tr>
+    <tr><td>Celsius to Fahrenheit</td><td>°F = (°C × 9/5) + 32</td></tr>
+    <tr><td>Fahrenheit to Celsius</td><td>°C = (°F − 32) × 5/9</td></tr>
+    <tr><td>Celsius to Kelvin</td><td>K = °C + 273.15</td></tr>
+    <tr><td>Kelvin to Celsius</td><td>°C = K − 273.15</td></tr>
+    <tr><td>Linear expansion</td><td>ΔL = αL₀ΔT</td></tr>
+    <tr><td>Area expansion</td><td>ΔA ≈ 2αA₀ΔT</td></tr>
+    <tr><td>Volume expansion</td><td>ΔV ≈ 3αV₀ΔT</td></tr>
+    <tr><td>Specific heat</td><td>Q = mcΔT</td></tr>
+    <tr><td>Latent heat</td><td>Q = mL</td></tr>
+    <tr><td>Boyle's Law</td><td>P₁V₁ = P₂V₂</td></tr>
+    <tr><td>Charles's Law</td><td>V₁/T₁ = V₂/T₂</td></tr>
+    <tr><td>Pressure Law</td><td>P₁/T₁ = P₂/T₂</td></tr>
+    <tr><td>Combined Gas Law</td><td>P₁V₁/T₁ = P₂V₂/T₂</td></tr>
+    <tr><td>Ideal Gas Equation</td><td>PV = nRT</td></tr>
+    <tr><td>First Law</td><td>ΔU = Q − W</td></tr>
   </table>
 
-  <div class="highlight">
-    <strong>Maintenance reminder / Nhắc nhở bảo dưỡng:</strong>
-    <p>These examples explain scientific principles only. Actual aircraft operating limits, servicing and maintenance procedures must follow applicable approved aircraft documentation.</p>
-    <p>Các ví dụ chỉ giải thích nguyên lý khoa học. Giới hạn vận hành, công việc phục vụ kỹ thuật và quy trình bảo dưỡng thực tế phải tuân thủ tài liệu máy bay được phê chuẩn.</p>
+  <div class="note">
+    Remember: use Kelvin in gas law equations, absolute pressure
+    for ideal gas calculations, and consistent units throughout.
+    <br>
+    Lưu ý: sử dụng Kelvin trong các phương trình chất khí,
+    áp suất tuyệt đối trong phương trình khí lý tưởng và
+    đơn vị nhất quán trong toàn bộ phép tính.
   </div>
 </section>
 
-<section class="card">
-  <h2>8. Knowledge Check / Kiểm tra kiến thức</h2>
-  <p>Choose the best answer. / Chọn đáp án đúng nhất.</p>
+<section>
+  <h2>13. Knowledge Check – Kiểm tra kiến thức</h2>
+
+  <p>
+    Answer all 10 questions. Select one correct answer for each question.
+    <br>
+    <em>Trả lời 10 câu hỏi. Chọn một đáp án đúng cho mỗi câu.</em>
+  </p>
+
+  <strong>Progress – Tiến độ:</strong>
+  <div class="progress-container"><div id="progress"></div></div>
+  <p id="progressText">0 / 10 questions answered</p>
 
   <form id="quizForm">
 
-    <div class="quiz-question">
-      <p>Question 1. Which method of heat transfer does not require a material medium?<br>Câu 1. Phương thức truyền nhiệt nào không cần môi trường vật chất?</p>
-      <label><input type="radio" name="q1" value="a"> A. Conduction / Dẫn nhiệt</label>
-      <label><input type="radio" name="q1" value="b"> B. Convection / Đối lưu</label>
-      <label><input type="radio" name="q1" value="c"> C. Radiation / Bức xạ nhiệt</label>
-      <label><input type="radio" name="q1" value="d"> D. All three / Cả ba</label>
-      <div id="feedback1"></div>
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Temperature indicates the thermal condition of a substance, while heat is energy transferred due to a temperature difference.">
+      <p>1. What does temperature indicate?</p>
+      <label><input type="radio" name="q1" value="a"> A. The total mass of a body</label>
+      <label><input type="radio" name="q1" value="b"> B. The thermal condition of a substance</label>
+      <label><input type="radio" name="q1" value="c"> C. The volume of a substance</label>
+      <label><input type="radio" name="q1" value="d"> D. The amount of pressure only</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 2. Which gas law describes the relationship between pressure and volume at constant temperature?<br>Câu 2. Định luật chất khí nào mô tả mối quan hệ giữa áp suất và thể tích khi nhiệt độ không đổi?</p>
-      <label><input type="radio" name="q2" value="a"> A. Boyle's Law / Định luật Boyle</label>
-      <label><input type="radio" name="q2" value="b"> B. Charles's Law / Định luật Charles</label>
-      <label><input type="radio" name="q2" value="c"> C. Pressure Law / Định luật áp suất</label>
-      <label><input type="radio" name="q2" value="d"> D. Newton's Law / Định luật Newton</label>
-      <div id="feedback2"></div>
+    <div class="quiz-question" data-answer="c"
+      data-explanation="F = (20 × 9/5) + 32 = 68°F.">
+      <p>2. Convert 20°C to Fahrenheit.</p>
+      <label><input type="radio" name="q2" value="a"> A. 20°F</label>
+      <label><input type="radio" name="q2" value="b"> B. 52°F</label>
+      <label><input type="radio" name="q2" value="c"> C. 68°F</label>
+      <label><input type="radio" name="q2" value="d"> D. 100°F</label>
+      <div class="feedback"></div>
     </div>
 
-    <div class="quiz-question">
-      <p>Question 3. What is 25°C expressed in Kelvin?<br>Câu 3. 25°C tương đương bao nhiêu Kelvin?</p>
-      <label><input type="radio" name="q3" value="a"> A. 248.15 K</label>
+    <div class="quiz-question" data-answer="a"
+      data-explanation="K = 25 + 273.15 = 298.15 K.">
+      <p>3. What is 25°C in Kelvin?</p>
+      <label><input type="radio" name="q3" value="a"> A. 298.15 K</label>
       <label><input type="radio" name="q3" value="b"> B. 273.15 K</label>
-      <label><input type="radio" name="q3" value="c"> C. 298.15 K</label>
-      <label><input type="radio" name="q3" value="d"> D. 325.15 K</label>
-      <div id="feedback3"></div>
+      <label><input type="radio" name="q3" value="c"> C. 248.15 K</label>
+      <label><input type="radio" name="q3" value="d"> D. 325 K</label>
+      <div class="feedback"></div>
     </div>
 
-    <button type="button" onclick="checkAnswers()">Submit Answers / Nộp bài</button>
-    <button type="button" onclick="resetQuiz()">Try Again / Làm lại</button>
+    <div class="quiz-question" data-answer="d"
+      data-explanation="ΔL = αL₀ΔT = 12 × 10⁻⁶ × 2 × 50 = 0.0012 m = 1.2 mm.">
+      <p>4. A 2 m metal rod has α = 12 × 10⁻⁶ /K. Its temperature increases by 50 K. What is the expansion?</p>
+      <label><input type="radio" name="q4" value="a"> A. 12 mm</label>
+      <label><input type="radio" name="q4" value="b"> B. 5 mm</label>
+      <label><input type="radio" name="q4" value="c"> C. 0.12 mm</label>
+      <label><input type="radio" name="q4" value="d"> D. 1.2 mm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="Q = mcΔT = 2 × 900 × 10 = 18,000 J.">
+      <p>5. A 2 kg material has a specific heat capacity of 900 J/kg·K. Its temperature rises by 10 K. How much heat is absorbed?</p>
+      <label><input type="radio" name="q5" value="a"> A. 900 J</label>
+      <label><input type="radio" name="q5" value="b"> B. 18,000 J</label>
+      <label><input type="radio" name="q5" value="c"> C. 9,000 J</label>
+      <label><input type="radio" name="q5" value="d"> D. 180 J</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="Q = mL = 0.5 × 334,000 = 167,000 J.">
+      <p>6. How much energy is required to melt 0.5 kg of ice at its melting point? Use L = 334,000 J/kg.</p>
+      <label><input type="radio" name="q6" value="a"> A. 16,700 J</label>
+      <label><input type="radio" name="q6" value="b"> B. 334,000 J</label>
+      <label><input type="radio" name="q6" value="c"> C. 167,000 J</label>
+      <label><input type="radio" name="q6" value="d"> D. 668,000 J</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a"
+      data-explanation="Conduction is heat transfer through a material or between bodies in direct contact without bulk movement of the material.">
+      <p>7. Which method of heat transfer occurs through direct contact without bulk movement of the material?</p>
+      <label><input type="radio" name="q7" value="a"> A. Conduction</label>
+      <label><input type="radio" name="q7" value="b"> B. Convection</label>
+      <label><input type="radio" name="q7" value="c"> C. Radiation</label>
+      <label><input type="radio" name="q7" value="d"> D. Evaporation only</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="d"
+      data-explanation="P₂ = P₁V₁/V₂ = 100 × 4/2 = 200 kPa.">
+      <p>8. A gas has a volume of 4 L at 100 kPa. Its volume is reduced to 2 L at constant temperature. What is the final pressure?</p>
+      <label><input type="radio" name="q8" value="a"> A. 50 kPa</label>
+      <label><input type="radio" name="q8" value="b"> B. 100 kPa</label>
+      <label><input type="radio" name="q8" value="c"> C. 150 kPa</label>
+      <label><input type="radio" name="q8" value="d"> D. 200 kPa</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b"
+      data-explanation="V₂ = V₁T₂/T₁ = 2 × 450/300 = 3 L.">
+      <p>9. A gas has a volume of 2 L at 300 K. It is heated to 450 K at constant pressure. What is the new volume?</p>
+      <label><input type="radio" name="q9" value="a"> A. 1.5 L</label>
+      <label><input type="radio" name="q9" value="b"> B. 3 L</label>
+      <label><input type="radio" name="q9" value="c"> C. 4 L</label>
+      <label><input type="radio" name="q9" value="d"> D. 6 L</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c"
+      data-explanation="ΔU = Q − W = 500 − 200 = 300 J.">
+      <p>10. A system receives 500 J of heat and performs 200 J of work. What is the change in internal energy?</p>
+      <label><input type="radio" name="q10" value="a"> A. 700 J decrease</label>
+      <label><input type="radio" name="q10" value="b"> B. 200 J increase</label>
+      <label><input type="radio" name="q10" value="c"> C. 300 J increase</label>
+      <label><input type="radio" name="q10" value="d"> D. 500 J decrease</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit Answers</button>
+    <button type="button" onclick="resetQuiz()">Try Again</button>
   </form>
 
-  <div id="result"></div>
+  <div id="result" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2>9. Lesson Summary / Tổng kết bài học</h2>
+<section>
+  <h2>14. References and Further Study</h2>
+  <ol>
+    <li>
+      EASA Part-66, Appendix I – Basic Knowledge Requirements,
+      Module 2: Physics.
+      <br>
+      <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules"
+         target="_blank" rel="noopener">EASA Easy Access Rules</a>
+    </li>
+    <li>
+      FAA Aviation Mechanic General, Airframe and Powerplant
+      Airman Certification Standards.
+      <br>
+      <a href="https://www.faa.gov/training_testing/testing/acs"
+         target="_blank" rel="noopener">FAA Aviation Mechanic ACS</a>
+    </li>
+    <li>
+      FAA Aviation Maintenance Technician Handbook – General.
+      <br>
+      <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+         target="_blank" rel="noopener">FAA Aviation Handbooks</a>
+    </li>
+  </ol>
 
-  <ul>
-    <li>Temperature describes the thermal condition of a substance. / Nhiệt độ biểu thị trạng thái nhiệt của một chất.</li>
-    <li>Heat is energy transferred because of a temperature difference. / Nhiệt lượng là năng lượng truyền do chênh lệch nhiệt độ.</li>
-    <li>Heat transfer occurs by conduction, convection and radiation. / Truyền nhiệt diễn ra qua dẫn nhiệt, đối lưu và bức xạ.</li>
-    <li>Materials generally expand when heated. / Vật liệu thường giãn nở khi nóng lên.</li>
-    <li>Gas laws describe relationships between pressure, volume and temperature. / Các định luật chất khí mô tả quan hệ giữa áp suất, thể tích và nhiệt độ.</li>
-  </ul>
-
-  <div class="highlight">
-    <strong>Key Formulas / Các công thức cần nhớ:</strong>
-    <div class="formula">T(K) = t(°C) + 273.15</div>
-    <div class="formula">Q = m × c × ΔT</div>
-    <div class="formula">ΔL = α × L₀ × ΔT</div>
-    <div class="formula">P₁V₁ = P₂V₂</div>
-    <div class="formula">V₁/T₁ = V₂/T₂</div>
-    <div class="formula">P₁/T₁ = P₂/T₂</div>
-    <div class="formula">PV = nRT</div>
+  <div class="warning">
+    This is an independent educational resource. It is not an
+    EASA-approved or FAA-approved training course and does not
+    replace official regulatory material.
+    <br><br>
+    Đây là tài liệu học tập độc lập, không phải khóa đào tạo
+    được EASA hoặc FAA phê chuẩn và không thay thế tài liệu
+    chính thức của các cơ quan quản lý.
   </div>
-</section>
-
-<section class="card">
-  <h2>Next Lesson / Bài học tiếp theo</h2>
-  <h3>Lesson 2.5 – Optics and Waves / Quang học và sóng</h3>
-  <p>Explore light, reflection, refraction, sound and wave properties.</p>
-  <p>Tìm hiểu về ánh sáng, phản xạ, khúc xạ, âm thanh và các đặc tính của sóng.</p>
-  <a href="../module-2.html" style="color:#2878c8;font-weight:bold;">
-    Back to Module 2 / Quay lại Module 2 →
-  </a>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>AVIATION TRAINING BY BA VUONG</strong></p>
-  <p>Basic Aircraft Maintenance Training – Module 2: Physics</p>
-  <p>Educational content only. Not approved aircraft maintenance data or procedures.</p>
-  <p>Nội dung phục vụ đào tạo. Không thay thế tài liệu hoặc quy trình bảo dưỡng được phê chuẩn.</p>
-  <p><a href="../index.html">Home / Trang chủ</a></p>
+  AVIATION TRAINING BY BA VUONG
+  <br>
+  Aircraft Maintenance Knowledge and Training
 </footer>
 
 <script>
-const answers = {
-  q1: "c",
-  q2: "a",
-  q3: "c"
-};
+const questions = document.querySelectorAll(".quiz-question");
+const totalQuestions = questions.length;
 
-const explanations = {
-  q1: "Correct. Radiation transfers energy by electromagnetic waves and does not require a material medium. / Chính xác. Bức xạ truyền năng lượng bằng sóng điện từ và không cần môi trường vật chất.",
-  q2: "Correct. Boyle's Law applies to a fixed mass of gas at constant temperature. / Chính xác. Định luật Boyle áp dụng cho một lượng khí xác định ở nhiệt độ không đổi.",
-  q3: "Correct. T(K) = 25 + 273.15 = 298.15 K. / Chính xác. 25 + 273,15 = 298,15 K."
-};
+function updateProgress(){
+  let answered = 0;
 
-function checkAnswers() {
-  let score = 0;
-  let unanswered = 0;
-
-  for (let i = 1; i <= 3; i++) {
-    const question = "q" + i;
+  questions.forEach((question,index)=>{
     const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
+      'input[name="q'+(index+1)+'"]:checked'
     );
-    const feedback = document.getElementById("feedback" + i);
+    if(selected) answered++;
+  });
 
-    if (!selected) {
-      unanswered++;
-      feedback.innerHTML =
-        '<p class="incorrect">Please select an answer. / Vui lòng chọn đáp án.</p>';
-    } else if (selected.value === answers[question]) {
-      score++;
-      feedback.innerHTML =
-        '<p class="correct">Correct! ' + explanations[question] + '</p>';
-    } else {
-      feedback.innerHTML =
-        '<p class="incorrect">Incorrect. ' + explanations[question] + '</p>';
+  document.getElementById("progress").style.width =
+    (answered/totalQuestions*100)+"%";
+
+  document.getElementById("progressText").textContent =
+    answered+" / "+totalQuestions+" questions answered";
+}
+
+document.querySelectorAll('#quizForm input').forEach(input=>{
+  input.addEventListener("change",updateProgress);
+});
+
+function submitQuiz(){
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((question,index)=>{
+    const number = index+1;
+    const selected = document.querySelector(
+      'input[name="q'+number+'"]:checked'
+    );
+
+    const correct = question.dataset.answer;
+    const feedback = question.querySelector(".feedback");
+
+    if(!selected){
+      feedback.textContent =
+        "Not answered. "+question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+      return;
     }
-  }
 
+    answered++;
+
+    if(selected.value===correct){
+      score++;
+      feedback.textContent =
+        "Correct! "+question.dataset.explanation;
+      feedback.className = "feedback correct";
+    }else{
+      feedback.textContent =
+        "Incorrect. Correct answer: "+correct.toUpperCase()+". "+
+        question.dataset.explanation;
+      feedback.className = "feedback incorrect";
+    }
+  });
+
+  const percentage = Math.round(score/totalQuestions*100);
   const result = document.getElementById("result");
+
   result.style.display = "block";
 
-  if (unanswered > 0) {
-    result.innerHTML =
-      "<strong>Please answer all questions.</strong><br>" +
-      "Bạn cần trả lời tất cả câu hỏi trước khi hoàn thành bài kiểm tra.";
-  } else {
-    result.innerHTML =
-      "<h3>Your Score / Kết quả: " + score + "/3</h3>" +
-      "<p>" + (score === 3
-        ? "Excellent! Well done! / Xuất sắc! Làm rất tốt!"
-        : "Review the explanations and try again. / Hãy xem lại phần giải thích và thử lại.") +
-      "</p>";
-  }
+  const message = percentage>=75
+    ? "Good result! You have achieved the practice benchmark."
+    : "Please review the lesson and try again.";
+
+  result.innerHTML =
+    "<h3>Assessment Result</h3>"+
+    "<p><strong>Score: "+score+" / "+totalQuestions+"</strong></p>"+
+    "<p><strong>Percentage: "+percentage+"%</strong></p>"+
+    "<p>"+message+"</p>"+
+    "<p>Questions answered: "+answered+" / "+totalQuestions+"</p>"+
+    "<small>The 75% benchmark is for practice only. It is not an official EASA or FAA pass mark.</small>";
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function resetQuiz() {
+function resetQuiz(){
   document.getElementById("quizForm").reset();
 
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("feedback" + i).innerHTML = "";
-  }
+  questions.forEach(question=>{
+    const feedback = question.querySelector(".feedback");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
 
   document.getElementById("result").style.display = "none";
+  updateProgress();
+
+  document.getElementById("quizForm").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
 }
+
+updateProgress();
 </script>
 
 </body>
